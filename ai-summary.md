@@ -25,8 +25,8 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [C 200 AVANTGARDE](https://benzyoo.kr/?car=C%20200%20AVANTGARDE&y=MY26) | 2026 | 6,510만원 | 5,859만원 (−10%) | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [C 200 AMG Line Special Edition](https://benzyoo.kr/?car=C%20200%20AMG%20Line%20Special%20Edition&y=MY26) | 2026 | 6,630만원 | 5,967만원 (−10%) | — | 재고 있음 | 가능 | 셀레나이트 그레이, 옵시디안 블랙, 폴라 화이트 |
+| [C 200 AVANTGARDE](https://benzyoo.kr/?car=C%20200%20AVANTGARDE&y=MY26) | 2026 | 6,510만원 | 5,859만원 (−10%) | 5,533만원 | 재고 있음 | 가능 | 폴라 화이트 |
+| [C 200 AMG Line Special Edition](https://benzyoo.kr/?car=C%20200%20AMG%20Line%20Special%20Edition&y=MY26) | 2026 | 6,630만원 | 5,967만원 (−10%) | 5,635만원 | 재고 있음 | 가능 | 셀레나이트 그레이, 옵시디안 블랙, 폴라 화이트 |
 
 ## CLE
 
@@ -44,15 +44,15 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [E 200 EXCLUSIVE](https://benzyoo.kr/?car=E%20200%20EXCLUSIVE&y=MY27) | 2027 | 7,750만원 | 6,665만원 (−14%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
-| [E 200 EXCLUSIVE](https://benzyoo.kr/?car=E%20200%20EXCLUSIVE&y=MY26) | 2026 | 7,750만원 | 6,587만원 (−15%) | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [E 200 AMG Line](https://benzyoo.kr/?car=E%20200%20AMG%20Line&y=MY27) | 2027 | 8,100만원 | 6,966만원 (−14%) | — | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 노틱 블루, 폴라 화이트, 알파인 그레이 |
+| [E 200 EXCLUSIVE](https://benzyoo.kr/?car=E%20200%20EXCLUSIVE&y=MY27) | 2027 | 7,750만원 | 6,665만원 (−14%) | 6,355만원 | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
+| [E 200 EXCLUSIVE](https://benzyoo.kr/?car=E%20200%20EXCLUSIVE&y=MY26) | 2026 | 7,750만원 | 6,587만원 (−15%) | 6,200만원 | 재고 있음 | 가능 | 폴라 화이트 |
+| [E 200 AMG Line](https://benzyoo.kr/?car=E%20200%20AMG%20Line&y=MY27) | 2027 | 8,100만원 | 6,966만원 (−14%) | 6,723만원 | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 노틱 블루, 폴라 화이트, 알파인 그레이 |
 | [E 220 d 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20220%20d%204MATIC%20EXCLUSIVE&y=MY26) | 2026 | 8,720만원 | 7,673만원 (−12%) | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [E 300 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20300%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 9,480만원 | 8,532만원 (−10%) | — | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 베르데 실버, 옵시디안 블랙, 폴라 화이트, 알파인 그레이 |
-| [E 300 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20300%204MATIC%20EXCLUSIVE&y=MY26) | 2026 | 9,480만원 | 8,532만원 (−10%) | — | 재고 있음 | 가능 | 폴라 화이트 |
+| [E 300 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20300%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 9,480만원 | 8,532만원 (−10%) | 8,152만원 | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 베르데 실버, 옵시디안 블랙, 폴라 화이트, 알파인 그레이 |
+| [E 300 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20300%204MATIC%20EXCLUSIVE&y=MY26) | 2026 | 9,480만원 | 8,532만원 (−10%) | 8,152만원 | 재고 있음 | 가능 | 폴라 화이트 |
 | [E 350 e 4MATIC EXCLUSIVE with EQ Hybrid Technology](https://benzyoo.kr/?car=E%20350%20e%204MATIC%20EXCLUSIVE%20with%20EQ%20Hybrid%20Technology&y=MY26) | 2026 | 1억원 | 8,600만원 (−14%) | — | 재고 있음 | 상담 후 | 폴라 화이트 |
-| [E 300 4MATIC AMG Line](https://benzyoo.kr/?car=E%20300%204MATIC%20AMG%20Line&y=MY27) | 2027 | 1억 10만원 | 9,009만원 (−10%) | — | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 노틱 블루, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
-| [E 300 4MATIC AMG Line](https://benzyoo.kr/?car=E%20300%204MATIC%20AMG%20Line&y=MY26) | 2026 | 9,900만원 | 8,910만원 (−10%) | — | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 알파인 그레이 |
+| [E 300 4MATIC AMG Line](https://benzyoo.kr/?car=E%20300%204MATIC%20AMG%20Line&y=MY27) | 2027 | 1억 10만원 | 9,009만원 (−10%) | 8,608만원 | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 노틱 블루, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
+| [E 300 4MATIC AMG Line](https://benzyoo.kr/?car=E%20300%204MATIC%20AMG%20Line&y=MY26) | 2026 | 9,900만원 | 8,910만원 (−10%) | 8,514만원 | 재고 있음 | 가능 | 그라파이트 그레이 메탈릭, 알파인 그레이 |
 | [E 450 4MATIC AMG Line (KR9)](https://benzyoo.kr/?car=E%20450%204MATIC%20AMG%20Line%20(KR9)&y=MY27) | 2027 | 1억 1,220만원 | 1억 98만원 (−10%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
 | [E 450 4MATIC AMG Line (KR7)](https://benzyoo.kr/?car=E%20450%204MATIC%20AMG%20Line%20(KR7)&y=MY27) | 2027 | 1억 1,720만원 | 1억 548만원 (−10%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 노틱 블루, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
 | [E 450 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20450%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 1억 2,950만원 | 1억 1,655만원 (−10%) | — | 재고 있음 | 상담 후 | 폴라 화이트, 알파인 그레이 |
@@ -77,25 +77,25 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [GLA 250 4MATIC](https://benzyoo.kr/?car=GLA%20250%204MATIC&y=MY27) | 2027 | 7,080만원 | 6,442만원 (−9%) | — | 재고 있음 | 가능 | 마운틴 그레이 메탈릭, 제트 블랙, 폴라 화이트 |
+| [GLA 250 4MATIC](https://benzyoo.kr/?car=GLA%20250%204MATIC&y=MY27) | 2027 | 7,080만원 | 6,442만원 (−9%) | 6,159만원 | 재고 있음 | 가능 | 마운틴 그레이 메탈릭, 제트 블랙, 폴라 화이트 |
 
 ## GLB
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
 | [GLB 250+ electric](https://benzyoo.kr/?car=GLB%20250%2B%20electric&y=MY27) | 2027 | 6,990만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
-| [Mercedes-AMG GLB 35 4MATIC](https://benzyoo.kr/?car=Mercedes-AMG%20GLB%2035%204MATIC&y=MY26) | 2026 | 7,950만원 | 7,234만원 (−9%) | — | 재고 있음 | 상담 후 | 마운틴 그레이 메탈릭, 제트 블랙, 코스모스 블랙, 폴라 화이트 |
+| [Mercedes-AMG GLB 35 4MATIC](https://benzyoo.kr/?car=Mercedes-AMG%20GLB%2035%204MATIC&y=MY26) | 2026 | 7,950만원 | 7,234만원 (−9%) | 6,916만원 | 재고 있음 | 상담 후 | 마운틴 그레이 메탈릭, 제트 블랙, 코스모스 블랙, 폴라 화이트 |
 
 ## GLC
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [GLC 300 4MATIC](https://benzyoo.kr/?car=GLC%20300%204MATIC&y=MY27) | 2027 | 7,700만원 | 6,853만원 (−11%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
+| [GLC 300 4MATIC](https://benzyoo.kr/?car=GLC%20300%204MATIC&y=MY27) | 2027 | 7,700만원 | 6,853만원 (−11%) | 6,776만원 | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
 | [GLC 220 d 4MATIC](https://benzyoo.kr/?car=GLC%20220%20d%204MATIC&y=MY27) | 2027 | 8,220만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [GLC 300 4MATIC AVANTGARDE](https://benzyoo.kr/?car=GLC%20300%204MATIC%20AVANTGARDE&y=MY27) | 2027 | 8,250만원 | 7,342만원 (−11%) | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [GLC 300 4MATIC Coupé AVANTGARDE](https://benzyoo.kr/?car=GLC%20300%204MATIC%20Coup%C3%A9%20AVANTGARDE&y=MY27) | 2027 | 8,660만원 | 7,707만원 (−11%) | — | 재고 있음 | 가능 | 폴라 화이트 |
-| [GLC 300 4MATIC AMG Line AIRMATIC®](https://benzyoo.kr/?car=GLC%20300%204MATIC%20AMG%20Line%20AIRMATIC%C2%AE&y=MY27) | 2027 | 9,550만원 | 8,499만원 (−11%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버 |
-| [GLC 300 4MATIC Coupé AMG Line (MY27 초기 생산분)](https://benzyoo.kr/?car=GLC%20300%204MATIC%20Coup%C3%A9%20AMG%20Line%20(MY27%20%EC%B4%88%EA%B8%B0%20%EC%83%9D%EC%82%B0%EB%B6%84)&y=MY27) | 2027 | 9,690만원 | 8,624만원 (−11%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
+| [GLC 300 4MATIC AVANTGARDE](https://benzyoo.kr/?car=GLC%20300%204MATIC%20AVANTGARDE&y=MY27) | 2027 | 8,250만원 | 7,342만원 (−11%) | 7,260만원 | 재고 있음 | 가능 | 폴라 화이트 |
+| [GLC 300 4MATIC Coupé AVANTGARDE](https://benzyoo.kr/?car=GLC%20300%204MATIC%20Coup%C3%A9%20AVANTGARDE&y=MY27) | 2027 | 8,660만원 | 7,707만원 (−11%) | 7,620만원 | 재고 있음 | 가능 | 폴라 화이트 |
+| [GLC 300 4MATIC AMG Line AIRMATIC®](https://benzyoo.kr/?car=GLC%20300%204MATIC%20AMG%20Line%20AIRMATIC%C2%AE&y=MY27) | 2027 | 9,550만원 | 8,499만원 (−11%) | 8,404만원 | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버 |
+| [GLC 300 4MATIC Coupé AMG Line (MY27 초기 생산분)](https://benzyoo.kr/?car=GLC%20300%204MATIC%20Coup%C3%A9%20AMG%20Line%20(MY27%20%EC%B4%88%EA%B8%B0%20%EC%83%9D%EC%82%B0%EB%B6%84)&y=MY27) | 2027 | 9,690만원 | 8,624만원 (−11%) | 8,527만원 | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
 | [Mercedes-AMG GLC 43 4MATIC](https://benzyoo.kr/?car=Mercedes-AMG%20GLC%2043%204MATIC&y=MY26) | 2026 | 1억 360만원 | 9,634만원 (−7%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
 | [Mercedes-AMG GLC 53 4MATIC+](https://benzyoo.kr/?car=Mercedes-AMG%20GLC%2053%204MATIC%2B&y=MY27) | 2027 | 1억 510만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 옵시디안 블랙, 폴라 화이트, 알파인 그레이 솔리드 |
 
@@ -106,7 +106,7 @@
 | [GLE 350 4MATIC](https://benzyoo.kr/?car=GLE%20350%204MATIC&y=MY26) | 2026 | 1억 1,800만원 | 1억 620만원 (−10%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
 | [GLE 450 d 4MATIC Coupé AMG Line](https://benzyoo.kr/?car=GLE%20450%20d%204MATIC%20Coup%C3%A9%20AMG%20Line&y=MY26) | 2026 | 1억 3,400만원 | 1억 1,792만원 (−12%) | — | 재고 있음 | 상담 후 | 셀레나이트 그레이, 옵시디안 블랙, 폴라 화이트 |
 | [GLE 450 4MATIC AMG Line](https://benzyoo.kr/?car=GLE%20450%204MATIC%20AMG%20Line&y=MY27) | 2027 | 1억 3,670만원 | 1억 2,986만원 (−5%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트, 하이 테크 실버 |
-| [GLE 450 4MATIC Coupé AMG Line](https://benzyoo.kr/?car=GLE%20450%204MATIC%20Coup%C3%A9%20AMG%20Line&y=MY26) | 2026 | 1억 4,250만원 | 1억 2,112만원 (−15%) | — | 재고 있음 | 상담 후 | 옵시디안 블랙 |
+| [GLE 450 4MATIC Coupé AMG Line](https://benzyoo.kr/?car=GLE%20450%204MATIC%20Coup%C3%A9%20AMG%20Line&y=MY26) | 2026 | 1억 4,250만원 | 1억 2,112만원 (−15%) | 1억 1,542만원 | 재고 있음 | 상담 후 | 옵시디안 블랙 |
 | [Mercedes-AMG GLE 53 4MATIC+](https://benzyoo.kr/?car=Mercedes-AMG%20GLE%2053%204MATIC%2B&y=MY26) | 2026 | 1억 6,600만원 | 1억 5,272만원 (−8%) | — | 재고 있음 | 가능 | 옵시디안 블랙, 폴라 화이트 |
 | [Mercedes-AMG GLE 53 4MATIC+ Coupé](https://benzyoo.kr/?car=Mercedes-AMG%20GLE%2053%204MATIC%2B%20Coup%C3%A9&y=MY26) | 2026 | 1억 7,000만원 | 1억 6,150만원 (−5%) | — | 재고 있음 | 상담 후 | 셀레나이트 그레이, 옵시디안 블랙, 폴라 화이트 |
 
@@ -132,7 +132,7 @@
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
 | [EQS 400](https://benzyoo.kr/?car=EQS%20400&y=MY27) | 2027 | 1억 5,900만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 옵시디안 블랙, 폴라 화이트 |
-| [EQS 580 4MATIC SUV](https://benzyoo.kr/?car=EQS%20580%204MATIC%20SUV&y=MY26) | 2026 | 1억 9,200만원 | 1억 7,280만원 (−10%) | — | 재고 있음 | 상담 후 | 옵시디안 블랙, 폴라 화이트 |
+| [EQS 580 4MATIC SUV](https://benzyoo.kr/?car=EQS%20580%204MATIC%20SUV&y=MY26) | 2026 | 1억 9,200만원 | 1억 7,280만원 (−10%) | 1억 7,088만원 | 재고 있음 | 상담 후 | 옵시디안 블랙, 폴라 화이트 |
 | [Mercedes-Maybach EQS 680 SUV](https://benzyoo.kr/?car=Mercedes-Maybach%20EQS%20680%20SUV&y=MY26) | 2026 | 2억 3,500만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 옵시디안 블랙, 폴라 화이트, 하이테크 실버 |
 
 ## AMG GT
