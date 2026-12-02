@@ -122,6 +122,7 @@
   // ★할인 후 가격 수식 한 곳(10/31 · 가격계산 할인후() 와 같음): 정가 × (100 − Σ%) ÷ 100 → 원 단위 반올림 · 화면은 S.man 이 만 원 아래 버림 · 전산 견적값은 안 씀
   S.after = function (p) { var s = 0; for (var i = 1; i < arguments.length; i++) s += Number(arguments[i]) || 0; return Math.round(p * (100 - s) / 100); };
   S.priceRow = function (r, promo) {   // 정가 줄 + (있으면) 이달 조건 → .row
+    if (r.가격상담) { var rw = el('div', 'row'), nn = el('div', 'n'); nn.appendChild(el('b', '', '가격 상담')); rw.appendChild(el('div', 'c', r.모델)); rw.appendChild(nn); return rw; }   // 12/2 J1202-08: site_config '가격숨김' 줄(홈페이지_구성.py 가 prices.json 에 표시) = 금액 없이 '가격 상담'
     var row = el('div', 'row'), c = el('div', 'c', r.모델), n = el('div', 'n', S.man(r.가격)), x = S.promoFor(promo, r);
     n.textContent = ''; n.appendChild(el('i', 'plab', x && x.할인율 ? '현금가' : '정가')); n.appendChild(el('b', '', S.man(r.가격)));   // 11/12 시인성 2: 값마다 이름표(현금가 = 정가 × (1−이달 기본 할인율) · 정가 = 권장 소비자가격)
     if (x && x.할인율) { var bd = el('span', 's'); bd.appendChild(el('em', 'rate', '이달 ' + x.할인율 + '%')); if (x.조건) bd.appendChild(document.createTextNode(' · ' + x.조건)); c.appendChild(bd); n.lastChild.textContent = S.man(S.after(r.가격, x.할인율)); /* 10/31 차장님 "공식 가격표가 맞아": 가격표 정가 × (1−%) 수식만(전산값 안 씀) · 원 단위 반올림 뒤 만원 절삭 = 가격계산.py */ }
