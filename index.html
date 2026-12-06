@@ -39,13 +39,13 @@
 <section class="aA" id="aA">
   <figure class="aA-photo" aria-hidden="true"><img src="img/og.jpg" alt="" width="1200" height="630" loading="lazy"></figure><!-- J1206-17: PC만 · 공유 그림(og.jpg)의 차장님 사진 부분만 잘라 보임(새 파일 없음) -->
   <p class="aA-who">메르세데스-벤츠 한성자동차 서초전시장 <b>유현종 차장</b></p>
-  <h1 class="aA-h">벤츠 사실 때 처음부터 출고 뒤까지 챙겨 드립니다</h1>
+  <h1 class="aA-h">차 선택부터 출고 후까지, 끝까지 챙겨 드립니다</h1>
 <!-- J1206-17: 맨 위 안내 줄('아래 단추로 …볼 수 있습니다') 뺌 — 말 적게 -->
   <div class="aA-btns">
     <!-- J1206-17 디자인: 단추 = 왼쪽 그림 칸(56) + 이름 20 + 한 줄 16 + › · 이름 짧게 -->
     <!-- J1206-19(본부): 차 값 + 재고 = '차 고르기' 하나 · 둘째 = 새로 나온 차(신차·사전예약) · 옛 두 단추 = 차 값 보기(price.html · 정가와 이달 할인) · 지금 살 수 있는 차(stock.html · 재고 차와 색) -->
-    <a class="aA-b" href="price.html" data-track="price"><em class="aA-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 14.5l2-5.2A2 2 0 0 1 7.4 8h9.2a2 2 0 0 1 1.9 1.3l2 5.2V18a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1zM3.5 14.5h17M7 12h.01M17 12h.01"/></svg></em><b>차 고르기</b><span>정가와 이달 할인 · 있는 색</span><i aria-hidden="true"></i></a>
-    <a class="aA-b" href="new.html" data-track="new"><em class="aA-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></em><b>새로 나온 차</b><span>신차 · 사전예약</span><i aria-hidden="true"></i></a>
+    <a class="aA-b" href="price.html" data-track="price"><em class="aA-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 14.5l2-5.2A2 2 0 0 1 7.4 8h9.2a2 2 0 0 1 1.9 1.3l2 5.2V18a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1zM3.5 14.5h17M7 12h.01M17 12h.01"/></svg></em><b>차 고르기</b><span>정가 · 이달 할인 · 재고 색상</span><i aria-hidden="true"></i></a>
+    <a class="aA-b" href="new.html" data-track="new"><em class="aA-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9zM18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></em><b>신차 · 사전예약</b><span>새로 나온 차</span><i aria-hidden="true"></i></a>
     <button class="aA-b aA-ask" type="button" data-sheet="about"><em class="aA-ic aA-me" aria-hidden="true"><img src="img/me.webp" alt="" width="56" height="56" onerror="this.remove()"></em><b>차장님께 물어보기</b><span>카톡 · 전화 · 문자</span><i aria-hidden="true"></i></button>
   </div>
   <button class="aA-more" type="button" id="aAmore" aria-expanded="false" aria-controls="homeV">더 보기 <small>모든 차종 · 이달의 추천 · 신차 소식</small></button>
@@ -91,10 +91,10 @@
       <div class="fin" id="dFin" hidden></div>
       <p class="base" id="dBase"></p>
       <div id="dYr"></div>
-      <details class="calc" id="dCalc"><summary id="dCalcS">가격 계산 보기</summary><div class="rows num" id="dLines"></div><div class="extra" id="dNote"></div></details>
+      <details class="calc" id="dCalc"><summary id="dCalcS">가격 내역 보기</summary><div class="rows num" id="dLines"></div><div class="extra" id="dNote"></div></details>
     </section>
     <h2 class="h2b">색 고르기 <em id="dColCap"></em></h2>
-    <p class="hint2" id="dColHint">안 골라도 견적 받을 수 있어요 · 고르면 견적에 같이 담겨요</p>
+    <p class="hint2" id="dColHint">색상은 정하지 않으셔도 됩니다.<br>선택하신 색상은 견적 요청에 함께 담깁니다.</p>
     <div id="dColors"></div>
     <p class="pick" id="dPick" hidden></p>
     <h2 class="h2b">더 보기</h2>
@@ -116,7 +116,7 @@
 <section class="more">
   <h2 class="serif">더 알아보기</h2><!-- 11/12 시인성 3 -->
   <div class="card">
-    <button class="li" data-sheet="news"><div class="t"><b>신차 · 사전예약 소식</b><span id="newsCap">블로그에서 자동으로</span></div><span class="chev"></span></button>
+    <button class="li" data-sheet="news"><div class="t"><b>신차 · 사전예약 소식</b><span id="newsCap"></span></div><span class="chev"></span></button>
     <button class="li" data-sheet="promo"><div class="t"><b>이달 조건 안내</b><span id="promoCap"></span></div><span class="chev"></span></button>
     <button class="li" data-sheet="alert"><div class="t"><b>재고 알림 신청</b><span>찾는 차가 없으면 — 들어오면 문자로 알려 드려요</span></div><span class="chev"></span></button>
     <!-- 12/6 J1206-11 숨김(제휴 목록 mou.json 생기면 되살림): <button class="li" data-sheet="mou"><div class="t"><b>제휴(MOU) 확인</b><span>회사명으로 검색</span></div><span class="chev"></span></button> -->
@@ -127,19 +127,19 @@
 <details class="care-card fold" id="careFold"><summary>
   <h1 class="care-h serif" id="careH">출고 준비부터 차량 사용까지 안내합니다</h1></summary>
   <ol class="care">
-    <li><b>계약·출고</b><span>단계마다 진행 과정과 준비할 것을 안내합니다</span></li>
-    <li><b>차량 사용</b><span>직접 만든 차종별 사용 설명서로 안내합니다 <a data-track="manual" id="careManual" href="https://manual.benzyoo.kr/" target="_blank" rel="noopener">설명서 보기</a></span></li>
-    <li><b>출고 이후</b><span>정기점검과 보증 만료 시점을 안내합니다</span></li>
+    <li><b>계약·출고</b><span>진행 상황과 준비 사항을 안내해 드립니다.</span></li>
+    <li><b>차량 사용</b><span>차종별 사용 설명서로 안내해 드립니다. <a data-track="manual" id="careManual" href="https://manual.benzyoo.kr/" target="_blank" rel="noopener">설명서 보기</a></span></li>
+    <li><b>출고 이후</b><span>정기점검과 보증 만료 시점을 안내해 드립니다.</span></li>
   </ol>
 </details>
-<footer><!-- J1206-15 8번: 한 줄에 정보 하나 · J1206-19: '조건·재고는 기준일에 확인한 값' 안쪽 말 뺌 · 기준 = 날짜 한 줄 -->유현종 차장 · 메르세데스-벤츠 공식 딜러 한성자동차 서초전시장<br>서울 서초구 반포대로 52 · 발렛파킹 가능<br>개인 영업 상담 페이지입니다. 회사 공식 사이트가 아닙니다.<br>가격은 권장 소비자가격(부가세 포함 · 개별소비세 5%)입니다.<br>실제 배정과 최종 견적은 상담으로 알려 드립니다.<br><span id="asof"></span></footer>
+<footer><!-- J1206-15 8번: 한 줄에 정보 하나 · J1206-19: '조건·재고는 기준일에 확인한 값' 안쪽 말 뺌 · 기준 = 날짜 한 줄 -->유현종 차장 · 메르세데스-벤츠 공식 딜러 한성자동차 서초전시장<br>서울 서초구 반포대로 52 · 발렛파킹 가능<br>개인 영업 상담 페이지입니다. 회사 공식 사이트가 아닙니다.<br>정가는 권장 소비자가격(부가세 포함 · 개별소비세 5%)입니다.<br>실제 배정과 최종 견적은 상담으로 확인해 드립니다.<br><span id="asof"></span></footer>
 </div>
 
 <div class="dock"><div id="dock"></div></div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1206u"></script>
+<script src="site.js?v=1206v"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -159,7 +159,7 @@
   // 이름 맞춤(가격표 ↔ 조건표): 대소문자·띄어쓰기·Coupé/Coupe·괄호 꼬리 '(Launch Edition)'·Mercedes-AMG/AMG·오타 MANUFKATUR 까지 같은 것으로
   function nm(s) { return String(s || '').toLowerCase().replace(/[éèê]/g, 'e').replace(/mercedes-amg|m-amg/g, 'amg').replace(/mercedes-maybach/g, 'maybach').replace(/manufkatur/g, 'manufaktur').replace(/rof ed\.?/g, 'rof edition').replace(/[^a-z0-9+가-힣]/g, ''); }   // 에디션 꼬리(RoF·140주년)는 따로 둔다 — 기본 모델과 섞이면 가격이 틀림
   function promoYear(fam, t) { var ys = years(t); for (var i = 0; i < ys.length; i++) if (promoOf(fam, t, ys[i])) return ys[i]; return null; }   // 이달 조건이 있는 가장 새 연식
-  // 가격 계산: 정가(가격표 개소세 5%) × (1 − 현금%) · 금융 = × (1 − 현금% − MBM%) — 조건표의 금액은 안 쓰고 %만 쓴다(차장님 10/26 "%를 알면 금액은 계산")
+  // 가격 계산: 정가(가격표 개별소비세 5%) × (1 − 현금%) · 금융 = × (1 − 현금% − MBM%) — 조건표의 금액은 안 쓰고 %만 쓴다(차장님 10/26 "%를 알면 금액은 계산")
   function calc(t, y, pm) {   // 제작방이 넣은 최대할인율·최대가(전산 캠페인 반영)가 있고 정가가 같으면 그 값을 우선 — 매일 갱신 때 숫자가 저절로 따라옴 · 없으면 정가 × (1−현금%) · 금융 −MBM%
     var pr = priceOf(t, y) || (pm && pm.정가) || null; if (!pr) return null; var r = pm ? (pm.할인율 || 0) : 0, m = pm ? (pm.금융할인율 || 0) : 0, o = { 정가: pr, 할인율: r, 최종가: S.after(pr, r), 금융할인율: m, 금융최종가: m ? S.after(pr, r, m) : null }; o.할인액 = pr - o.최종가;
     if (pm && pm.최대할인율 && (!pm.정가 || pm.정가 === pr) && pm.최대할인율 > r) { o.금융할인율 = Math.round((pm.최대할인율 - r) * 10) / 10; o.금융최종가 = S.after(pr, r, o.금융할인율); }
@@ -248,7 +248,7 @@
     if (sub.style.display !== 'none') { if (!st.sub || fams.indexOf(st.sub) < 0) st.sub = fams[0]; fams.forEach(function (f) { var b = btn('opt', f, f); b.setAttribute('aria-pressed', String(st.sub === f)); b.addEventListener('click', function () { st.sub = f; renderTrims(); syncURL(); }); sub.appendChild(b); }); }
     else st.sub = '';
     var pool = st.sub ? list.filter(function (t) { return family(t.모델) === st.sub; }) : list;
-    $('trimH').textContent = st.fam.이름; $('trimCap').textContent = (st.sub ? st.sub + ' · ' : '') + '트림 ' + pool.length + '개 · 값 낮은 순';
+    $('trimH').textContent = st.fam.이름; $('trimCap').textContent = (st.sub ? st.sub + ' · ' : '') + '트림 ' + pool.length + '개 · 가격 낮은 순';
     pool.forEach(function (t) {
       var y = pickYear(st.fam, t), py = promoOf(st.fam, t, y) ? y : null, pm = py ? promoOf(st.fam, t, y) : null, c = calc(t, y, pm);
       var b = btn('li', null, t.모델), tt = el('div', 't'); tt.appendChild(S.nameEl('b', '', t.모델));   // J1206-15 4번: 코드·기호 작은 회색
@@ -276,7 +276,7 @@
   // ★사용 설명서(10/29 두 사이트 개선 2번): 실제 있는 8개만 — manual.benzyoo.kr/<id>.html · id = e·c·s·sl·glc·glcc·gle·glec · 없는 차종·마이바흐 트림은 링크 없음
   var MAN = { 'E클래스': ['e', 'E클래스'], 'C클래스': ['c', 'C클래스'], 'S클래스': ['s', 'S클래스'], 'SL': ['sl', 'SL'], 'GLC': ['glc', 'GLC'], 'GLE': ['gle', 'GLE'] };
   function manOf(f, t, sub) { var m = MAN[f && f.이름]; if (!m) return null; var name = t ? t.모델 : (sub || ''); if (/maybach|마이바흐/i.test(name)) return null; var id = m[0], lab = m[1]; if (/coup/i.test(name) && (id === 'glc' || id === 'gle')) { id += 'c'; lab += ' 쿠페'; } return { url: 'https://manual.benzyoo.kr/' + id + '.html', lab: lab + ' 사용 설명서' }; }
-  function manLink(mo, cls) { var a = S.a(mo.url, cls || 'manlink', null, 'manual'); a.appendChild(el('b', '', mo.lab)); a.appendChild(el('span', '', '직접 정리한 기능별 사용법')); a.appendChild(el('span', 'chev')); return a; }
+  function manLink(mo, cls) { var a = S.a(mo.url, cls || 'manlink', null, 'manual'); a.appendChild(el('b', '', mo.lab)); a.appendChild(el('span', '', '기능별 사용 안내')); a.appendChild(el('span', 'chev')); return a; }
   // 11/1 대기 문의: 이 연식 재고가 0일 때 '고를 수 있는 색' = 같은 트림 다른 연식 재고에 있는 외장색(참고) · 출고 달·기간은 안 씀
   function waitColors(t) { var o = {}, a = []; (t.재고 || []).forEach(function (r) { var k = S.ko(r.외장); if (k && !o[k]) { o[k] = 1; a.push(k); } }); return a; }
   function isWait(t, y) { return !!(t && t.재고 && !(rows(t, y) || []).length); }
@@ -298,7 +298,7 @@
   function dNoteFill(ok, oy, chips) {
     var nt = $('dNote'); nt.textContent = '';
     if (chips.length) {
-      nt.appendChild(el('p', 'n1', '해당 혜택'));   // 11/18 본부 덧붙임 ②
+      nt.appendChild(el('p', 'n1', '추가 혜택'));   // 11/18 본부 덧붙임 ②
       var row = el('div', 'bchips'), more = el('p', 'bmore'); more.hidden = true; more.setAttribute('aria-live', 'polite');
       chips.forEach(function (c) { var b = btn('bchip', c.이름 + ' +' + c.값 + '%'); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') === 'true'; Array.prototype.forEach.call(row.children, function (x) { x.setAttribute('aria-pressed', 'false'); }); if (on) { more.hidden = true; return; } b.setAttribute('aria-pressed', 'true'); more.textContent = c.이름 + ' — ' + c.펼침; if (c.링크) { more.appendChild(document.createTextNode(' → ')); var ml = el('a', '', c.링크); ml.href = '#'; ml.style.cssText = 'text-decoration:underline;color:var(--ink);font-weight:600'; ml.addEventListener('click', function (e) { e.preventDefault(); sheet('quote'); }); more.appendChild(ml); } more.hidden = false; }); row.appendChild(b); });
       nt.appendChild(row); nt.appendChild(more);
@@ -319,10 +319,10 @@
     var key = t.모델 + '|' + (pick ? pick.색 : '') + '|' + want; if (sp.dataset.k === key) return; var same = sp.dataset.t === t.모델; sp.dataset.k = key; sp.dataset.t = t.모델;
     var at = same ? Math.round(sp.scrollLeft / Math.max(1, sp.clientWidth)) : 0; sp.textContent = ''; dd.textContent = '';
     $('dSpin').parentNode.classList.toggle('none', !pick);
-    if (!pick) { var ni = el('div', 'noimg3'); ni.appendChild(el('b', '', '사진 준비 중')); ni.appendChild(el('span', '', '공식 사진이 들어오면 여기에 보여 드려요')); sp.appendChild(ni); hn.textContent = ''; return; }
+    if (!pick) { var ni = el('div', 'noimg3'); ni.appendChild(el('b', '', '사진 준비 중')); ni.appendChild(el('span', '', '')); sp.appendChild(ni); hn.textContent = ''; return; }
     [1, 2, 3, 4, 5, 6, 7, 0].forEach(function (ix, n) { var im = el('img'); im.alt = t.모델 + ' ' + pick.색 + ' 공식 사진 ' + (n + 1) + '/8'; im.decoding = 'async'; im.draggable = false; if (n && n !== at) im.loading = 'lazy'; im.src = pick.그림[ix]; sp.appendChild(im); dd.appendChild(el('i', n === at ? 'on' : '')); });
     sp.scrollLeft = at * sp.clientWidth;
-    hn.textContent = '공식 참고 사진 · ' + pick.색 + (want && ck(pick.색) !== ck(want) ? ' (고른 색 사진은 아직 없어요)' : ' · 밀어서 돌려 보기');
+    hn.textContent = '공식 참고 사진 · ' + pick.색 + (want && ck(pick.색) !== ck(want) ? ' (선택하신 색상의 사진은 아직 없습니다)' : ' · 밀어서 돌려 보기');
   }
   function renderDetail() {
     var t = st.trim, d = $('detail'); d.hidden = !t; dock(); var tm = $('trimMan'); if (tm) { tm.textContent = ''; var mo0 = st.fam && manOf(st.fam, null, st.sub); if (mo0) tm.appendChild(manLink(mo0, 'manlink sm')); } if (!t) { syncURL(); seo(); return; }
@@ -341,19 +341,19 @@
     var big = $('dBig'), lab = $('dLab'), ln = $('dLines'), fin = $('dFin'), mo = (D.promo && D.promo.월) ? parseInt(D.promo.월.slice(5)) + '월' : '이달'; ln.textContent = ''; big.textContent = ''; fin.textContent = ''; fin.hidden = true; $('dYr').textContent = '';
     function bigSet(v) { var n = bigNum(v); big.appendChild(document.createTextNode(n[0])); big.appendChild(el('small', '', n[1])); }
     function line(a, b) { var r = el('div'); r.appendChild(el('span', '', a)); r.appendChild(el('b', 'num', b)); ln.appendChild(r); }
-    if (pm && pm.할인율 === 0) { bigSet(pm.정가); lab.textContent = '권장 소비자가격 · ' + mo + ' 기본 할인 없음'; line('정가 (개소세 5%)', man(pm.정가)); }
+    if (pm && pm.할인율 === 0) { bigSet(pm.정가); lab.textContent = '권장 소비자가격 · ' + mo + ' 기본 할인 없음'; line('정가 (개별소비세 5%)', man(pm.정가)); }
     else if (pm) { bigSet(pm.최종가); lab.textContent = '현금가 · ' + mo + ' 조건'; if (pm.금융최종가) { fin.hidden = false; fin.appendChild(document.createTextNode('벤츠 파이낸셜 이용 시 ')); fin.appendChild(el('b', 'num', man(pm.금융최종가))); }
-      line('정가 (개소세 5%)', man(pm.정가)); line('이달 기본 할인 ' + pm.할인율 + '%', '−' + man(pm.할인액)); if (pm.금융최종가) line('벤츠 파이낸셜 이용 시 ' + pm.금융할인율 + '% 더', '−' + man(pm.최종가 - pm.금융최종가)); }
-    else { if (pr) bigSet(pr); else big.textContent = '—'; lab.textContent = '권장 소비자가격 · ' + yy; if (pr) line('정가 (개소세 5%)', man(pr)); }
+      line('정가 (개별소비세 5%)', man(pm.정가)); line('이달 기본 할인 ' + pm.할인율 + '%', '−' + man(pm.할인액)); if (pm.금융최종가) line('벤츠 파이낸셜 이용 시 ' + pm.금융할인율 + '% 더', '−' + man(pm.최종가 - pm.금융최종가)); }
+    else { if (pr) bigSet(pr); else big.textContent = '—'; lab.textContent = '권장 소비자가격 · ' + yy; if (pr) line('정가 (개별소비세 5%)', man(pr)); }
     $('dBase').textContent = (pm && pm.금융최종가 ? '금융은 이용 조건 충족 시 · ' : '') + '옵션·시트에 따라 달라짐 · 취득세 등 등록비용 별도';
     var oy = pm ? null : promoYear(st.fam, t); if (oy) { var yl = el('a', 'xlink', '20' + oy.slice(2) + '년식 ' + mo + ' 조건 보기'); yl.href = '#'; yl.addEventListener('click', function (e) { e.preventDefault(); st.year = oy; renderDetail(); }); $('dYr').appendChild(yl); }
-    $('dCalcS').textContent = ln.children.length > 1 ? '가격 계산 보기' : '조건 안내 보기';
+    $('dCalcS').textContent = ln.children.length > 1 ? '가격 내역 보기' : '조건 안내 보기';
     dNoteFill(!!pm, null, benChips(st.fam, t, y, pm0));
     // 색: 외장 줄 → 누르면 시트 · 색마다 가격 반복 안 함(값이 다른 색만 한 줄) · 처음엔 아무것도 안 고른 모양(견적 '색상 미정'과 같게)
     var cc = $('dColors'), cap = $('dColCap'), hint = $('dColHint'); cc.textContent = ''; cap.textContent = ''; hint.hidden = false; var rs = rows(t, y);
     if (rs == null) { hint.hidden = true; cc.appendChild(el('div', 'empty', '재고 공개를 준비 중입니다 — 지금 고를 수 있는 색은 견적 요청하시면 바로 확인해 드립니다.')); }
     else if (!rs.length) { hint.hidden = true; var oy2 = stockYears(t).filter(function (v) { return v !== y; })[0], em = el('div', 'empty', yy + '은 지금 공개된 재고가 없습니다 — 주문·배정 가능 여부는 상담으로 확인해 드립니다.'); cc.appendChild(em); if (oy2) { var sw2 = el('a', 'xlink', '20' + oy2.slice(2) + '년식 재고 보기'); sw2.href = '#'; sw2.addEventListener('click', function (e) { e.preventDefault(); st.year = oy2; renderDetail(); }); cc.appendChild(sw2); }
-      var wc = waitColors(t); if (wc.length) { var wb = el('div', 'colors2 wait'); wc.forEach(function (n) { var r = el('div', 'wl'), c = el('i', 'sw'); c.style.background = S.color(n); var tt = el('div'); tt.appendChild(el('b', '', n.replace(/^MANUFAKTUR\s*/, ''))); r.appendChild(c); r.appendChild(tt); var q = btn('wq', '이 색으로 대기 문의'); q.addEventListener('click', function () { st.qColor = n; sheet('quote'); }); r.appendChild(q); wb.appendChild(r); }); cc.appendChild(wb); cc.appendChild(el('p', 'note', '같은 트림의 다른 연식 재고에 있는 색을 참고로 보여 드립니다 · 이 연식에서 실제로 고를 수 있는 색은 문의하시면 확인해 답해 드립니다.')); } }
+      var wc = waitColors(t); if (wc.length) { var wb = el('div', 'colors2 wait'); wc.forEach(function (n) { var r = el('div', 'wl'), c = el('i', 'sw'); c.style.background = S.color(n); var tt = el('div'); tt.appendChild(el('b', '', n.replace(/^MANUFAKTUR\s*/, ''))); r.appendChild(c); r.appendChild(tt); var q = btn('wq', '이 색으로 대기 문의'); q.addEventListener('click', function () { st.qColor = n; sheet('quote'); }); r.appendChild(q); wb.appendChild(r); }); cc.appendChild(wb); cc.appendChild(el('p', 'note', '같은 트림의 다른 연식 재고 색상입니다. 선택하신 연식의 색상은 상담으로 확인해 드립니다.')); } }
     else {
       var ext = {}; rs.forEach(function (r) { (ext[r.외장] = ext[r.외장] || { ints: [], eta: false }); if (r.정가) { var e0 = ext[r.외장]; e0.lo = e0.lo ? Math.min(e0.lo, r.정가) : r.정가; e0.hi = e0.hi ? Math.max(e0.hi, r.정가) : r.정가; } (ext[r.외장].rs = ext[r.외장].rs || []).push(r); if (r.에디션) ext[r.외장].ed = r.에디션; var i = S.cleanInt(r.내장); if (i && ext[r.외장].ints.indexOf(i) < 0) ext[r.외장].ints.push(i); });
       var names = Object.keys(ext); if (!st.color || names.indexOf(st.color) < 0) { st.color = names[0]; st.colorPicked = false; st.seat = ''; }
@@ -368,7 +368,7 @@
       names.forEach(function (n) {
         var dt = el('details', 'color2'), sm = el('summary'), sw = el('i', 'sw'), tx = el('div'), ints = S.intSort(ext[n].ints); sw.style.background = S.color(n);
         tx.appendChild(el('b', '', S.ko(n).replace(/^MANUFAKTUR\s*/, ''))); tx.appendChild(el('span', '', ints.length ? '시트 ' + ints.length + '가지' : '시트는 상담으로'));
-        if (ext[n].ed) tx.appendChild(el('span', 'ed', ext[n].ed + ' 사양 · 에디션 패키지 값이 정가에 들어 있어 다른 색과 가격이 다릅니다'));   // 11/12 근거 = cars.json '에디션'(재고공개_만들기.py EDITION_PRICE)
+        if (ext[n].ed) tx.appendChild(el('span', 'ed', ext[n].ed + ' 사양 · 정가에 에디션 패키지 가격이 포함되어 다른 색상과 가격이 다릅니다.'));   // 11/12 근거 = cars.json '에디션'(재고공개_만들기.py EDITION_PRICE)
         if (ext[n].lo && (ext[n].lo !== pr || ext[n].hi !== ext[n].lo)) { var tl2 = ext[n].hi !== ext[n].lo ? '~' : ''; tx.appendChild(el('span', 'cp num', rate ? '이 색 현금가 ' + man(S.after(ext[n].lo, rate)) + tl2 + (mf ? ' · 벤츠 파이낸셜 ' + man(S.after(ext[n].lo, rate, mf)) + tl2 : '') : '이 색 정가 ' + man(ext[n].lo) + tl2)); }   // 10/31: 색별 정가 × (1−%) 수식만(S.after) · 위 가격과 같은 색은 안 씀
         sm.appendChild(sw); sm.appendChild(tx); sm.appendChild(chev()); dt.appendChild(sm);
         var se = el('div', 'seats2'); ints.forEach(function (i) { var b = btn('seat', null, n + '|' + i), ci = el('span', 'c'); ci.style.background = S.color(i); b.appendChild(ci); b.appendChild(document.createTextNode(i)); b.addEventListener('click', function () { st.color = n; st.colorPicked = true; st.seat = i; st.qColor = S.ko(n) + ' / ' + i; mark(); heroPaint(); }); se.appendChild(b); }); dt.appendChild(se);
@@ -400,7 +400,7 @@
   function dock() {
     var k = $('dock'); k.textContent = ''; syncDock();
     if (st.trim) { var q = btn('btn p', '견적 받기'); q.addEventListener('click', function () { sheet('quote'); }); var d = btn('btn', st.trim.시승 ? '시승 신청' : '시승 문의'); d.addEventListener('click', function () { sheet('drive'); }); k.appendChild(q); k.appendChild(d); }
-    else { k.appendChild(S.a(S.kakao, 'btn', '카톡 상담', 'kakao')); k.appendChild(S.a('tel:' + S.tel, 'btn', '전화', 'tel')); }
+    else { k.appendChild(S.a(S.kakao, 'btn', '카톡 상담', 'kakao')); k.appendChild(S.a('tel:' + S.tel, 'btn', '전화하기', 'tel')); }
   }
   // 11/18 시안 B: 다른 차 고르기 · 트림 바꾸기 · 사진 넘기기 · 실내 360(color.js) · 실차 사진(real.js)
   [].forEach.call(document.querySelectorAll('[data-home]'), function (b) { b.addEventListener('click', function () { navPush = true; st.fam = null; st.trim = null; st.sub = ''; renderSeg(); renderTrims(); toTop(); }); });
@@ -421,7 +421,7 @@
     S.track('share', 'body');
     if (navigator.share) { navigator.share({ title: t.모델, text: text, url: url }).catch(function () {}); return; }
     function old() { var ta = el('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
-    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(old).then(function () { toast('링크를 복사했어요 — 카톡에 붙여 넣어 보내세요'); });
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(old).then(function () { toast('링크를 복사했습니다.'); });
   }
   function toast(m) { var x = el('div', 'toast', m); document.body.appendChild(x); x.getBoundingClientRect(); x.classList.add('on'); setTimeout(function () { x.classList.remove('on'); setTimeout(function () { x.remove(); }, 260); }, 2200); }   // 10/31 A안: 아래에서 올라왔다가 같은 길로 내려감(200ms)
   Array.prototype.forEach.call(document.querySelectorAll('[data-sheet]'), function (b) { b.addEventListener('click', function () { if (b.dataset.sheet === 'alert') { st.aFam = st.fam; st.aTrim = ''; } sheet(b.dataset.sheet); }); });
@@ -439,7 +439,7 @@
     var s = $('sheet'); s.textContent = ''; s.appendChild(el('div', 'grab')); var x = btn('x', '×'); x.addEventListener('click', close); s.appendChild(x);
     var t = st.trim;
     if (kind === 'quote' && t) {
-      s.appendChild(el('h2', 'serif', '견적 요청')); var wait = isWait(t, st.year); s.appendChild(el('p', 'cap', t.모델 + ' · 20' + st.year.slice(2) + '년식' + (wait ? ' · 대기 문의' : ''))); s.appendChild(el('p', 'qfirst', '색·구매 방법은 미정이어도 됩니다'));
+      s.appendChild(el('h2', 'serif', '견적 요청')); var wait = isWait(t, st.year); s.appendChild(el('p', 'cap', t.모델 + ' · 20' + st.year.slice(2) + '년식' + (wait ? ' · 대기 문의' : ''))); s.appendChild(el('p', 'qfirst', '색상과 구매 방법은 정하지 않으셔도 됩니다.'));
       var rs = rows(t, st.year) || [], cols = []; rs.forEach(function (r) { var v = S.ko(r.외장) + (r.내장 ? ' / ' + S.cleanInt(r.내장) : ''); if (cols.indexOf(v) < 0) cols.push(v); });
       cols = Object.keys(rs.reduce(function (o, r) { o[S.ko(r.외장)] = 1; return o; }, {})).reduce(function (a, e) { return a.concat(S.intSort(cols.filter(function (v) { return v.indexOf(e + ' / ') === 0 || v === e; }), function (v) { return v.slice(e.length); })); }, []);   // 외장끼리 묶은 채 그 안 시트색만 순서대로
       if (wait) cols = waitColors(t);   // 대기 문의: 재고가 없어 같은 트림 다른 연식 색을 후보로(내장 없음)
@@ -450,13 +450,13 @@
       cols.forEach(function (v) { var i = v.indexOf(' / '), e = i < 0 ? v : v.slice(0, i); if (!qg[e]) { qg[e] = []; qo.push(e); } qg[e].push([v, i < 0 ? '' : v.slice(i + 3)]); });
       function qopt(row, v, lab, sw) { var b = btn('opt', lab, v); if (sw) { var ci = el('span', 'c'); ci.style.background = S.color(sw); b.insertBefore(ci, b.firstChild); } b.setAttribute('aria-pressed', String(st.qColor === v)); b.addEventListener('click', function () { st.qColor = v; press(ob, '.opt', v); sum(); }); row.appendChild(b); }
       qo.forEach(function (e) { var g = el('div', 'qc'), h = el('div', 'qc-h'), sw = el('span', 'c'); sw.style.background = S.color(e); h.appendChild(sw); h.appendChild(el('b', '', e.replace(/^MANUFAKTUR\s*/, ''))); g.appendChild(h); var row = el('div', 'opts'); qg[e].forEach(function (x) { qopt(row, x[0], x[1] || '이 색으로', x[1] && x[1] !== '내장 미정' ? x[1] : ''); }); g.appendChild(row); ob.appendChild(g); });
-      var any = el('div', 'opts'); qopt(any, '색 상관없음 · 추천', '색 상관없음 · 추천', ''); ob.appendChild(any); s.appendChild(ob);
+      var any = el('div', 'opts'); qopt(any, '색 상관없음 · 추천', '색상 추천받기', ''); ob.appendChild(any); s.appendChild(ob);
       var pq = promoOf(st.fam, t, st.year) || {}; function pct(v, alt) { return v ? '+' + v + '%' : alt; }   // 조건표에 있는 혜택 %를 같이 보여 줌
-      s.appendChild(el('div', 'h3', '해당되는 혜택')); var bens = [['재구매', '벤츠 재구매', pct(pq.재구매, '벤츠를 보유했거나 보유 중')], ['트레이드인', '보유 차 처분(트레이드인)', pct(pq.트레이드인, '어떤 차든')], ['타 브랜드 보유', '타 브랜드 차 보유', pct(pq.컨퀘스트, 'GLC · GLE')], ['제휴(MOU)', '제휴 회사 재직', '+2% · 회사명은 상담으로 확인']];
+      s.appendChild(el('div', 'h3', '해당되는 혜택')); var bens = [['재구매', '벤츠 재구매', pct(pq.재구매, '벤츠를 보유했거나 보유 중')], ['트레이드인', '보유 차량 판매(트레이드인)', pct(pq.트레이드인, '어떤 차든')], ['타 브랜드 보유', '다른 브랜드 차량 보유', pct(pq.컨퀘스트, 'GLC · GLE')], ['제휴(MOU)', '제휴 회사 재직', '+2% · 회사명은 상담으로 확인']];
       bens.forEach(function (b) { if (b[0] === '타 브랜드 보유' && !pq.컨퀘스트 && !/^GL[CE]$/.test(st.fam.이름)) return; var lab = el('label', 'chk'), ck = el('input'); ck.type = 'checkbox'; ck.checked = !!st.ben[b[0]]; ck.addEventListener('change', function () { st.ben[b[0]] = ck.checked; sum(); }); lab.appendChild(ck); lab.appendChild(el('b', '', b[1])); lab.appendChild(el('small', '', b[2])); s.appendChild(lab); });
       s.appendChild(el('div', 'h3', '구매 방법')); var pb = el('div', 'opts'); PAYS.forEach(function (v) { var b = btn('opt', v, v); b.setAttribute('aria-pressed', String(st.pay === v)); b.addEventListener('click', function () { st.pay = v; press(pb, '.opt', v); sum(); }); pb.appendChild(b); }); s.appendChild(pb);
       s.appendChild(el('div', 'h3', '이름 (선택)')); var nmI = el('input', 'inp'); nmI.placeholder = '홍길동'; nmI.autocomplete = 'name'; nmI.addEventListener('input', sum); s.appendChild(nmI);
-      var sm = el('div', 'sum'), send = S.a('#', 'btn p', '문자로 견적 요청하기', 'sms'); s.appendChild(sm); s.appendChild(send); s.appendChild(el('p', 'note', '보내기를 누르면 문자 앱이 열리고 고르신 내용이 적혀 있습니다(고르지 않은 칸은 미정으로) — 직접 보내시면 견적서로 답해 드립니다.'));
+      var sm = el('div', 'sum'), send = S.a('#', 'btn p', '문자로 견적 요청하기', 'sms'); s.appendChild(sm); s.appendChild(send); s.appendChild(el('p', 'note', '선택하신 내용으로 문자 앱이 열립니다. 문자를 보내주시면 견적을 안내해 드립니다.'));
       function sum() { var ben = Object.keys(st.ben).filter(function (k) { return st.ben[k]; }), col = !st.qColor ? '색상 미정 · 추천 요청' : st.qColor === '색 상관없음 · 추천' ? '색상 상관없음 · 추천 요청' : st.qColor, bt = ben.length ? ben.join(', ') : '적용 여부 미확인', nmv = (nmI.value || '').trim(); sm.textContent = ''; sm.appendChild(el('b', '', t.모델 + ' 20' + st.year.slice(2) + '년식')); sm.appendChild(document.createTextNode(' · 색: ' + col + ' · ' + (st.pay || '구매 방법 미정') + ' · 혜택: ' + bt)); send.href = S.sms('[견적 요청] ' + t.모델 + ' 20' + st.year.slice(2) + '년식' + (wait ? '\n구분: 대기 문의(현재 재고 없는 연식)' : '') + '\n색: ' + col + '\n구매 방법: ' + (st.pay || '미정') + '\n혜택: ' + bt + (nmv ? '\n이름: ' + nmv : '')); }
       sum();
     } else if (kind === 'drive' && t) {
@@ -464,7 +464,7 @@
       s.appendChild(el('div', 'h3', '날짜')); var dd = el('div', 'days'), now = new Date(); for (var i = 1; i <= 10; i++) { (function (d) { var v = (d.getMonth() + 1) + '/' + d.getDate() + '(' + DOW[d.getDay()] + ')', b = btn('day', null, v); b.appendChild(el('b', '', String(d.getDate()))); b.appendChild(el('span', '', (d.getMonth() + 1) + '월 ' + DOW[d.getDay()])); if (d.getDay() === 0) b.disabled = true; b.setAttribute('aria-pressed', String(st.day === v)); b.addEventListener('click', function () { st.day = v; press(dd, '.day', v); sum2(); }); dd.appendChild(b); })(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)); } s.appendChild(dd);
       s.appendChild(el('div', 'h3', '시간')); var tb = el('div', 'opts'); TIMES.concat(['일정 상담 희망']).forEach(function (v) { var b = btn('opt', v, v); b.setAttribute('aria-pressed', String(st.time === v)); b.addEventListener('click', function () { st.time = v; press(tb, '.opt', v); sum2(); }); tb.appendChild(b); }); s.appendChild(tb);
       s.appendChild(el('div', 'h3', '이름 (선택)')); var nI = el('input', 'inp'); nI.placeholder = '홍길동'; nI.autocomplete = 'name'; nI.addEventListener('input', sum2); s.appendChild(nI);
-      var sm2 = el('div', 'sum'), send2 = S.a('#', 'btn p', '유 차장에게 시승 신청 보내기', 'sms'); s.appendChild(sm2); s.appendChild(send2); s.appendChild(el('p', 'note', '날짜·시간을 안 고르셔도 "일정 상담 희망"으로 보내집니다. 보내신 문자는 신청이며, 시승차 일정을 확인해 답장 문자로 예약을 확정해 드립니다. 운전면허 지참.'));
+      var sm2 = el('div', 'sum'), send2 = S.a('#', 'btn p', '문자로 시승 신청하기', 'sms'); s.appendChild(sm2); s.appendChild(send2); s.appendChild(el('p', 'note', '날짜와 시간은 상담으로 정하셔도 됩니다. 문자 신청 후 시승차 일정을 확인해 드립니다. 예약은 답장 문자로 확정됩니다. 방문 시 운전면허증을 지참해 주세요.'));
       function sum2() { var cons = st.time === '일정 상담 희망', when = (!st.day && (!st.time || cons)) ? '일정 상담 희망' : (st.day || '날짜 상담') + ' · ' + (st.time && !cons ? st.time : '시간 상담'), nv = (nI.value || '').trim(); sm2.textContent = ''; sm2.appendChild(el('b', '', t.모델 + ' 시승 신청')); sm2.appendChild(document.createTextNode(' · 희망 일정: ' + when + ' · 서초 전시장')); send2.href = S.sms('[시승 신청] ' + t.모델 + '\n희망 일정: ' + when + (nv ? '\n이름: ' + nv : '') + '\n(신청입니다 — 예약 확정은 답장 문자로 안내 받습니다)'); }
       sum2();
     } else if (kind === 'alert') {
@@ -481,7 +481,7 @@
     } else if (kind === 'news') {
       s.appendChild(el('h2', 'serif', '신차 · 사전예약 소식')); /* J1206-17: '블로그 글에서 자동으로 모입니다.' 뺌 */ var n = D.posts ? S.news(D.posts, 8) : [];
       if (n.length) { var c = el('div', 'card'); n.forEach(function (q) { var a = S.a(q.주소, 'li', null, 'post'), tt = el('div', 't'); tt.appendChild(el('b', '', q.제목)); tt.appendChild(el('span', '', q.날짜)); a.appendChild(tt); a.appendChild(el('span', 'chev')); c.appendChild(a); }); s.appendChild(c); } else s.appendChild(el('div', 'empty', '아직 새 소식이 없습니다.'));   /* J1206-19: '자동으로 나타납니다' 뺌 */
-      s.appendChild(S.a(S.kakao, 'btn p', '사전계약 · 출시 알림 상담', 'kakao'));
+      s.appendChild(S.a(S.kakao, 'btn p', '카톡으로 신차 상담하기', 'kakao'));
     } else if (kind === 'promo') {
       s.appendChild(el('h2', 'serif', '이달 조건 안내'));
       if (S.promoOK(D.promo)) { s.appendChild(el('p', 'cap', D.promo.월.slice(0, 4) + '년 ' + parseInt(D.promo.월.slice(5)) + '월 · ' + (D.promo.유효기간 || '이달 말') + '까지')); s.appendChild(el('p', '', '차종별 기본 할인(일시불 기준)과 벤츠파이낸셜 이용 시 추가 할인이 각 차 가격에 들어 있습니다.'));   /* J1206-19: '반영돼' → '들어' */ if (D.promo.안내) s.appendChild(el('p', 'note', D.promo.안내)); }
@@ -495,10 +495,10 @@
       s.appendChild(S.a(S.sms('[제휴 확인] 회사명: '), 'btn p', '회사명 문자로 보내기', 'sms'));
     } else if (kind === 'about') {
       s.appendChild(el('h2', 'serif', '유현종 차장')); s.appendChild(el('p', 'cap', '메르세데스-벤츠 공식 딜러 한성자동차 서초전시장'));
-      s.appendChild(el('p', '', '차종 고르기부터 색·옵션, 출고 일정까지 함께 정리해 드립니다.')); var ol = el('ol', 'care'); [['계약·출고', '단계마다 진행 과정과 준비할 것을 안내합니다'], ['차량 사용', '직접 만든 차종별 사용 설명서로 안내합니다'], ['출고 이후', '정기점검과 보증 만료 시점을 안내합니다']].forEach(function (x) { var li = el('li'); li.appendChild(el('b', '', x[0])); li.appendChild(el('span', '', x[1])); ol.appendChild(li); }); s.appendChild(ol);
+      s.appendChild(el('p', '', '차종 고르기부터 색·옵션, 출고 일정까지 함께 정리해 드립니다.')); var ol = el('ol', 'care'); [['계약·출고', '진행 상황과 준비 사항을 안내해 드립니다.'], ['차량 사용', '차종별 사용 설명서로 안내해 드립니다.'], ['출고 이후', '정기점검과 보증 만료 시점을 안내해 드립니다.']].forEach(function (x) { var li = el('li'); li.appendChild(el('b', '', x[0])); li.appendChild(el('span', '', x[1])); ol.appendChild(li); }); s.appendChild(ol);
       s.appendChild(el('p', 'note', '실제 배정과 최종 견적은 상담으로 확인해 드립니다.'));   /* J1206-19: '평일 아침 회사 전산에서 확인한 값(화면 아래 기준 시각)' 안쪽 말 뺌 */
-      s.appendChild(S.a(S.kakao, 'btn p', '카톡 오픈채팅', 'kakao')); var r2 = el('div', 'row2'); r2.appendChild(S.a('tel:' + S.tel, 'btn', '전화 010-3820-8633', 'tel')); r2.appendChild(S.a(S.sms(''), 'btn', '문자 보내기', 'sms')); s.appendChild(r2);
-      s.appendChild(el('div', 'h3', '자료')); var lk = el('div', 'card'); [['https://manual.benzyoo.kr/', '차종별 사용 설명서', 'E·C·S·SL·GLC·GLE 등 기능별 사용법', 'manual'], [S.blog, '블로그', '색상·출고 이야기 · 차종 글', 'blog']].forEach(function (x) { var a = S.a(x[0], 'li', null, x[3]), tt = el('div', 't'); tt.appendChild(el('b', '', x[1])); tt.appendChild(el('span', '', x[2])); a.appendChild(tt); a.appendChild(el('span', 'chev')); lk.appendChild(a); }); s.appendChild(lk);
+      s.appendChild(S.a(S.kakao, 'btn p', '카톡으로 상담하기', 'kakao')); var r2 = el('div', 'row2'); r2.appendChild(S.a('tel:' + S.tel, 'btn', '전화하기 010-3820-8633', 'tel')); r2.appendChild(S.a(S.sms(''), 'btn', '문자 보내기', 'sms')); s.appendChild(r2);
+      s.appendChild(el('div', 'h3', '자료')); var lk = el('div', 'card'); [['https://manual.benzyoo.kr/', '차종별 사용 설명서', 'E·C·S·SL·GLC·GLE 등 기능별 사용법', 'manual'], [S.blog, '블로그', '색상 · 차종 소개 · 출고 이야기', 'blog']].forEach(function (x) { var a = S.a(x[0], 'li', null, x[3]), tt = el('div', 't'); tt.appendChild(el('b', '', x[1])); tt.appendChild(el('span', '', x[2])); a.appendChild(tt); a.appendChild(el('span', 'chev')); lk.appendChild(a); }); s.appendChild(lk);
       // 유튜브(10/29): videos.json(홈페이지_자료.py 유튜브 · 매일) — 채널이 있으면 '채널 보기' · 영상이 생기면 최신 3편이 저절로 위에
       var vd = D.vid || {}; if (vd.채널) { var vl = vd.목록 || []; if (vl.length) { s.appendChild(el('p', 'cap', '최근 영상')); vl.slice(0, 3).forEach(function (v) { s.appendChild(S.postCard(v, 'video')); }); } s.appendChild(S.a(vd.채널, 'btn', '유튜브 채널 보기 (벤츠 유차장)', 'youtube')); }
       s.appendChild(el('div', 'h3', '전시장')); s.appendChild(el('p', '', '서울 서초구 반포대로 52 · 방문 시 발렛파킹 가능')); s.appendChild(el('p', 'note', '전시장 방문은 미리 연락 주시면 차를 준비해 두겠습니다.'));

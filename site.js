@@ -23,7 +23,7 @@
   S.famKey = function (s) { return S.norm(s).replace('클래스', '').replace('mercedes-', '').replace('amg', ''); };
   // J1206-19(차장님 "이런 문장들 어떻게 생각해?"): 기준 = 자료의 날짜만 'M월 D일 기준 · 조건은 상담으로 확인' 한 줄(시각·자료 이름·가격표 날짜·반영 같은 안쪽 말 안 씀) · 날짜는 자료에서(글자로 박지 않음)
   S.asofDay = function (s) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' : ''; };
-  S.asofLine = function (s) { var d = S.asofDay(s); return d ? d + ' 기준 · 조건은 상담으로 확인' : ''; };
+  S.asofLine = function (s) { var d = S.asofDay(s); return d ? d + ' 기준 · 구매 조건은 상담으로 확인해 드립니다.' : ''; };
   S.setAsof = function (s) { var e = $('ftAsof'), t = S.asofLine(s); if (!e) return; e.textContent = t; e.hidden = !t; };
 
   // 버튼 누른 수 세기 자리(올린 뒤 GA 붙임): window.TRACK_HOOK = function (kind, where) {…} — kind = kakao·tel·sms·blog·post·video, where = header·body·footer
@@ -127,7 +127,7 @@
   S.stale = function (asof) {
     var t = new Date(String(asof || '').replace(' ', 'T') + ':00').getTime(); if (!t) return '';
     var days = (Date.now() - t) / 86400000, wd = new Date().getDay(), lim = (wd === 0 || wd === 6 || wd === 1) ? 3.5 : 1.5;
-    return days > lim ? '※ ' + asof + ' 기준입니다(갱신이 늦어지고 있어요). 최신 현황은 문의해 주세요.' : '';
+    return days > lim ? '※ ' + asof + ' 기준입니다. 최신 재고는 상담으로 확인해 드립니다.' : '';
   };
 
   // 이달 조건(promo.json): {월:"2026-10", 기준:"…", 목록:[{계열, 모델(비우면 계열 전체), 연식, 할인율, 조건}]} — 월이 이번 달이 아니면 '확인 필요'
@@ -172,7 +172,7 @@
     bottom.appendChild(ft);
     if (!S.bottomTabs) {   // J1206-17: 아래 고정 상담 줄 하나(Tesla 꼴) = 카톡 상담하기(검정) + 전화 — 위 메뉴와 겹치는 아래 탭 대신
       var cta = el('div', 'cta'), cin = el('div'); cta.setAttribute('aria-label', '상담');
-      cin.appendChild(S.a(S.kakao, 'btn p', '카톡 상담', 'kakao')); cin.appendChild(S.a('tel:' + S.tel, 'btn', '전화', 'tel'));
+      cin.appendChild(S.a(S.kakao, 'btn p', '카톡 상담', 'kakao')); cin.appendChild(S.a('tel:' + S.tel, 'btn', '전화하기', 'tel'));
       cta.appendChild(cin); document.body.appendChild(cta); document.body.classList.add('has-cta'); return;
     }
     var tabs = el('nav', 'tabs'), tin = el('div'); tabs.setAttribute('aria-label', '아래 탭');
@@ -332,7 +332,7 @@
     function openAsk(name, yy) {
       var b = el('div', 'pk-askb'), t = el('span'); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
       b.appendChild(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'));
-      b.appendChild(S.a(S.sms('상담 신청: ' + name + (yy ? ' ' + yy : '') + ' · 원하는 색 · 희망 시기를 남겨 주세요.'), 'pk-btn', '문자로 남기기', 'sms'));
+      b.appendChild(S.a(S.sms('상담 신청: ' + name + (yy ? ' ' + yy : '') + ' · 원하는 색 · 희망 시기를 남겨 주세요.'), 'pk-btn', '문자로 상담 요청하기', 'sms'));
       b.appendChild(S.a('tel:' + S.tel, 'pk-btn', '전화하기', 'tel'));
       openSheet(t, b, false);
     }
@@ -343,7 +343,7 @@
       var ext = {}, names = []; rs.forEach(function (r) { var e = S.ko(r.외장); if (!e) return; if (!ext[e]) { ext[e] = []; names.push(e); } var i = S.cleanInt(r.내장); if (i && ext[e].indexOf(i) < 0) ext[e].push(i); });
       names.sort(function (a, b) { return rank(a) - rank(b); }); if (!names.length) return null;
       var d = el('details', 'pk-col'), sm = el('summary'), dots = el('span', 'pk-dots'), body = el('div', 'pk-colb');
-      names.forEach(function (n) { dots.appendChild(S.swatch(n)); }); sm.appendChild(dots); sm.appendChild(el('span', 'pk-colt', '색 · 시트')); sm.setAttribute('aria-label', '있는 색 ' + names.join(', ') + ' · 색 이름과 시트 보기');
+      names.forEach(function (n) { dots.appendChild(S.swatch(n)); }); sm.appendChild(dots); sm.appendChild(el('span', 'pk-colt', '색상·시트 보기')); sm.setAttribute('aria-label', '있는 색 ' + names.join(', ') + ' · 색 이름과 시트 보기');
       names.forEach(function (n) { var row = el('div', 'pk-cr'), tx = el('div'); row.appendChild(S.swatch(n)); tx.appendChild(el('b', '', n)); if (ext[n].length) { var se = el('span', '', '시트 '); S.intSort(ext[n]).forEach(function (s, k) { if (k) se.appendChild(document.createTextNode(' · ')); se.appendChild(el('i', 'pk-seat', s)); }); tx.appendChild(se); }   /* 시트 이름 하나는 줄에서 안 끊김 */ row.appendChild(tx); body.appendChild(row); });
       d.appendChild(sm); d.appendChild(body); return d;
     }
