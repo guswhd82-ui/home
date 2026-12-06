@@ -37,7 +37,7 @@
 
 <!-- ① 첫 화면: 제목 · 밑줄 탭 · 차종 카드(공식 사진 + 공식 명조 이름 · 2열 / PC 3열) · 재고·가격표 글 링크 -->
 <section class="v-home" id="homeV">
-  <header class="b2-head" id="find"><h1>내 벤츠 고르기</h1><p>정가·이달 조건·재고 색을 매일 아침 확인 <span id="meTime"></span></p></header>
+  <header class="b2-head" id="find"><h1>내 벤츠 고르기</h1><p>정가·이달 조건·재고 색을 평일 아침 확인 <span id="meTime"></span></p></header>
   <div class="tabs2" id="seg" role="tablist" aria-label="차 분류"></div>
   <div class="grid2" id="rail"></div>
   <p class="quick2"><a href="stock.html" data-track="stock">재고 전체 보기</a><a href="price.html" data-track="price">가격표 전체 보기</a></p>
@@ -102,7 +102,7 @@
     <button class="li" data-sheet="news"><div class="t"><b>신차 · 사전예약 소식</b><span id="newsCap">블로그에서 자동으로</span></div><span class="chev"></span></button>
     <button class="li" data-sheet="promo"><div class="t"><b>이달 조건 안내</b><span id="promoCap"></span></div><span class="chev"></span></button>
     <button class="li" data-sheet="alert"><div class="t"><b>재고 알림 신청</b><span>찾는 차가 없으면 — 들어오면 문자로 알려 드려요</span></div><span class="chev"></span></button>
-    <button class="li" data-sheet="mou"><div class="t"><b>제휴(MOU) 확인</b><span>회사명으로 검색</span></div><span class="chev"></span></button>
+    <!-- 12/6 J1206-11 숨김(제휴 목록 mou.json 생기면 되살림): <button class="li" data-sheet="mou"><div class="t"><b>제휴(MOU) 확인</b><span>회사명으로 검색</span></div><span class="chev"></span></button> -->
     <button class="li" data-sheet="about"><div class="t"><b>유현종 차장 · 상담</b><span>카톡 · 전화 · 문자</span></div><span class="chev"></span></button>
   </div>
 </section>
@@ -122,7 +122,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1202a"></script>
+<script src="site.js?v=1206m"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -435,7 +435,7 @@
       qo.forEach(function (e) { var g = el('div', 'qc'), h = el('div', 'qc-h'), sw = el('span', 'c'); sw.style.background = S.color(e); h.appendChild(sw); h.appendChild(el('b', '', e.replace(/^MANUFAKTUR\s*/, ''))); g.appendChild(h); var row = el('div', 'opts'); qg[e].forEach(function (x) { qopt(row, x[0], x[1] || '이 색으로', x[1] && x[1] !== '내장 미정' ? x[1] : ''); }); g.appendChild(row); ob.appendChild(g); });
       var any = el('div', 'opts'); qopt(any, '색 상관없음 · 추천', '색 상관없음 · 추천', ''); ob.appendChild(any); s.appendChild(ob);
       var pq = promoOf(st.fam, t, st.year) || {}; function pct(v, alt) { return v ? '+' + v + '%' : alt; }   // 조건표에 있는 혜택 %를 같이 보여 줌
-      s.appendChild(el('div', 'h3', '해당되는 혜택')); var bens = [['재구매', '벤츠 재구매', pct(pq.재구매, '벤츠를 보유했거나 보유 중')], ['트레이드인', '보유 차 처분(트레이드인)', pct(pq.트레이드인, '어떤 차든')], ['타 브랜드 보유', '타 브랜드 차 보유', pct(pq.컨퀘스트, 'GLC · GLE')], ['제휴(MOU)', '제휴 회사 재직', '+2% · 회사명은 제휴 확인에서']];
+      s.appendChild(el('div', 'h3', '해당되는 혜택')); var bens = [['재구매', '벤츠 재구매', pct(pq.재구매, '벤츠를 보유했거나 보유 중')], ['트레이드인', '보유 차 처분(트레이드인)', pct(pq.트레이드인, '어떤 차든')], ['타 브랜드 보유', '타 브랜드 차 보유', pct(pq.컨퀘스트, 'GLC · GLE')], ['제휴(MOU)', '제휴 회사 재직', '+2% · 회사명은 상담으로 확인']];
       bens.forEach(function (b) { if (b[0] === '타 브랜드 보유' && !pq.컨퀘스트 && !/^GL[CE]$/.test(st.fam.이름)) return; var lab = el('label', 'chk'), ck = el('input'); ck.type = 'checkbox'; ck.checked = !!st.ben[b[0]]; ck.addEventListener('change', function () { st.ben[b[0]] = ck.checked; sum(); }); lab.appendChild(ck); lab.appendChild(el('b', '', b[1])); lab.appendChild(el('small', '', b[2])); s.appendChild(lab); });
       s.appendChild(el('div', 'h3', '구매 방법')); var pb = el('div', 'opts'); PAYS.forEach(function (v) { var b = btn('opt', v, v); b.setAttribute('aria-pressed', String(st.pay === v)); b.addEventListener('click', function () { st.pay = v; press(pb, '.opt', v); sum(); }); pb.appendChild(b); }); s.appendChild(pb);
       s.appendChild(el('div', 'h3', '이름 (선택)')); var nmI = el('input', 'inp'); nmI.placeholder = '홍길동'; nmI.autocomplete = 'name'; nmI.addEventListener('input', sum); s.appendChild(nmI);
