@@ -7,7 +7,8 @@
     name: '유현종 차장', org: '메르세데스-벤츠 서초',
     tel: '010-3820-8633', kakao: 'https://open.kakao.com/o/szY84nJi', blog: 'https://blog.naver.com/guswhd82',
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
-    menu: [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']],
+    // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
+    menu: [['price.html', '차 고르기'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],
     tabs: [['index.html', '홈', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['models.html', '차종', 'M3 13l2-5h14l2 5v6H3zM6 17h.01M18 17h.01M5 13h14'], ['stock.html', '재고', 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'], ['price.html', '가격', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'], ['about.html', '상담', 'M4 5h16v11H8l-4 4z']]
   };
   var $ = S.$ = function (id) { return document.getElementById(id); };
@@ -20,14 +21,31 @@
   S.param = function (k) { return new URLSearchParams(location.search).get(k) || ''; };
   S.ym = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); };
   S.famKey = function (s) { return S.norm(s).replace('클래스', '').replace('mercedes-', '').replace('amg', ''); };
+  // J1206-19(차장님 "이런 문장들 어떻게 생각해?"): 기준 = 자료의 날짜만 'M월 D일 기준 · 조건은 상담으로 확인' 한 줄(시각·자료 이름·가격표 날짜·반영 같은 안쪽 말 안 씀) · 날짜는 자료에서(글자로 박지 않음)
+  S.asofDay = function (s) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' : ''; };
+  S.asofLine = function (s) { var d = S.asofDay(s); return d ? d + ' 기준 · 조건은 상담으로 확인' : ''; };
+  S.setAsof = function (s) { var e = $('ftAsof'), t = S.asofLine(s); if (!e) return; e.textContent = t; e.hidden = !t; };
 
   // 버튼 누른 수 세기 자리(올린 뒤 GA 붙임): window.TRACK_HOOK = function (kind, where) {…} — kind = kakao·tel·sms·blog·post·video, where = header·body·footer
   function track(kind, where) { try { if (typeof window.TRACK_HOOK === 'function') window.TRACK_HOOK(kind, where); } catch (e) {} }
   S.track = track;
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-track]') : null; if (!a) return;
-    track(a.getAttribute('data-track'), a.closest('.top') ? 'header' : a.closest('.tabs,footer') ? 'footer' : 'body');
+    track(a.getAttribute('data-track'), a.closest('.top') ? 'header' : a.closest('.tabs,.cta,footer') ? 'footer' : 'body');
   }, true);
+
+  // J1206-15 쉬운 말 4번: 차 이름 안 코드·기호(괄호 부분 "(KR9)" "(MY27 초기 생산분)" · "®" 붙은 낱말 "AIRMATIC®")만 <small class="code"> 로 감싸 작게·회색 — 글자는 그대로(지우거나 바꾸지 않음 · 뜻 안 지어냄)
+  //   S.nameEl(태그, 클래스, 이름) = 새 요소 · S.nameEl(있는 요소, null, 이름) = 그 요소를 비우고 채움
+  S.nameEl = function (tag, cls, name) {
+    var e = typeof tag === 'string' ? el(tag, cls) : tag, s = String(name == null ? '' : name), re = /\([^()]*\)|[^\s()]*®/g, at = 0, m;
+    if (typeof tag !== 'string') e.textContent = '';
+    while ((m = re.exec(s))) { if (m.index > at) e.appendChild(document.createTextNode(s.slice(at, m.index))); e.appendChild(el('small', 'code', m[0])); at = m.index + m[0].length; }
+    if (at < s.length) e.appendChild(document.createTextNode(s.slice(at)));
+    return e;
+  };
+  // J1206-15 쉬운 말 5번: 차종 칩 밑 설명 = 홈 index.html 의 GROUPS(차 분류 표 · 147줄) 값 그대로 옮김(새 분류 안 만듦 · 홈 표를 고치면 여기도) · 표에 없으면 설명 없음
+  S.GROUPS = [['세단', /^(A|C|E|S|V)클래스$|^CLA$|^CLE$/], ['SUV', /^G클래스$|^GL/], ['전기차', /^EQ|일렉트릭/], ['쿠페·AMG', /AMG GT|^SL$/]];
+  S.kind = function (fam) { for (var i = 0; i < S.GROUPS.length; i++) if (S.GROUPS[i][1].test(fam)) return S.GROUPS[i][0]; return null; };
 
   S.chipBar = function (box, items, getVal, setVal, render, allowNone) {
     box.textContent = '';
@@ -81,7 +99,7 @@
   S.fams = function (d) { var f = {}; (d && d.목록 || []).forEach(function (r) { f[r.계열] = (f[r.계열] || 0) + 1; }); return f; };
   S.pddBadges = function (m) {
     var now = new Date(), ref = now.getFullYear() * 100 + (now.getMonth() + 1), box = el('span', 'meta'), ys = Object.keys(m.years).sort();
-    if (ys.length > 1) ys.forEach(function (y) { box.appendChild(el('span', 'badge', 'MY' + String(y).slice(-2))); });
+    if (ys.length > 1) ys.forEach(function (y) { box.appendChild(el('span', 'badge', y + '년식')); });   /* A안 시안 12/6: MY26 → 2026년식 */
     var nc = {}; (m.rows || []).forEach(function (r) { nc[r.외장] = 1; }); if (Object.keys(nc).length) box.appendChild(el('span', 'badge b-col', '색 ' + Object.keys(nc).length));   // 11/12 시인성 7: 60여 줄 모두 같은 '재고 있음' → 외장색 수(이 페이지는 다 재고 있는 차)
     return box;
   };
@@ -99,9 +117,9 @@
   }
   S.modelCard = function (m, open) {
     var box = el('div', 'model' + (open ? ' open' : '')), btn = el('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.appendChild(el('span', 'mname', m.차종)); var meta = S.pddBadges(m); meta.appendChild(el('span', 'arrow')); btn.appendChild(meta);
+    btn.appendChild(S.nameEl('span', 'mname', m.차종));   /* J1206-15: 코드·기호 작은 회색 */ var meta = S.pddBadges(m); meta.appendChild(el('span', 'arrow')); btn.appendChild(meta);
     var body = el('div', 'combos'), ys = Object.keys(m.years).sort();
-    if (ys.length > 1) ys.forEach(function (y) { var g = el('div', 'ygrp'), h = el('h4', '', 'MY' + String(y).slice(-2)); h.appendChild(el('small', '', y + '년식')); g.appendChild(h); g.appendChild(extGroups(m.rows.filter(function (r) { return r.연식 === y; }))); body.appendChild(g); });
+    if (ys.length > 1) ys.forEach(function (y) { var g = el('div', 'ygrp'), h = el('h4', '', y + '년식');   /* A안 시안 12/6: MY26 → 2026년식만 */ g.appendChild(h); g.appendChild(extGroups(m.rows.filter(function (r) { return r.연식 === y; }))); body.appendChild(g); });
     else body.appendChild(extGroups(m.rows));
     btn.addEventListener('click', function () { var o = box.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     box.appendChild(btn); box.appendChild(body); return box;
@@ -122,11 +140,11 @@
   };
   // ★할인 후 가격 수식 한 곳(10/31 · 가격계산 할인후() 와 같음): 정가 × (100 − Σ%) ÷ 100 → 원 단위 반올림 · 화면은 S.man 이 만 원 아래 버림 · 전산 견적값은 안 씀
   S.after = function (p) { var s = 0; for (var i = 1; i < arguments.length; i++) s += Number(arguments[i]) || 0; return Math.round(p * (100 - s) / 100); };
-  S.priceRow = function (r, promo) {   // 정가 줄 + (있으면) 이달 조건 → .row
-    if (r.가격상담) { var rw = el('div', 'row'), nn = el('div', 'n'); nn.appendChild(el('b', '', '가격 상담')); rw.appendChild(el('div', 'c', r.모델)); rw.appendChild(nn); return rw; }   // 12/2 J1202-08: site_config '가격숨김' 줄(홈페이지_구성.py 가 prices.json 에 표시) = 금액 없이 '가격 상담'
-    var row = el('div', 'row'), c = el('div', 'c', r.모델), n = el('div', 'n', S.man(r.가격)), x = S.promoFor(promo, r);
+  S.priceRow = function (r, promo, given) {   // 정가 줄 + (있으면) 이달 조건 → .row · given = 이미 고른 조건 줄(A안 시안 12/6 J1206-13: 차 값 쪽이 cars.json 트림 조건을 넘김 · 없으면 옛길 promoFor)
+    if (r.가격상담) { var rw = el('div', 'row'), nn = el('div', 'n'); nn.appendChild(el('b', '', '가격 상담')); rw.appendChild(S.nameEl('div', 'c', r.모델)); rw.appendChild(nn); return rw; }   // 12/2 J1202-08: site_config '가격숨김' 줄(홈페이지_구성.py 가 prices.json 에 표시) = 금액 없이 '가격 상담'
+    var row = el('div', 'row'), c = S.nameEl('div', 'c', r.모델), n = el('div', 'n', S.man(r.가격)), x = given !== undefined ? given : S.promoFor(promo, r);
     n.textContent = ''; n.appendChild(el('i', 'plab', x && x.할인율 ? '현금가' : '정가')); n.appendChild(el('b', '', S.man(r.가격)));   // 11/12 시인성 2: 값마다 이름표(현금가 = 정가 × (1−이달 기본 할인율) · 정가 = 권장 소비자가격)
-    if (x && x.할인율) { var bd = el('span', 's'); bd.appendChild(el('em', 'rate', '이달 ' + x.할인율 + '%')); if (x.조건) bd.appendChild(document.createTextNode(' · ' + x.조건)); c.appendChild(bd); n.lastChild.textContent = S.man(S.after(r.가격, x.할인율)); /* 10/31 차장님 "공식 가격표가 맞아": 가격표 정가 × (1−%) 수식만(전산값 안 씀) · 원 단위 반올림 뒤 만원 절삭 = 가격계산.py */ }
+    if (x && x.할인율) { var bd = el('span', 's'), fin = Number(x.금융할인율) || 0; bd.appendChild(el('em', 'rate', '현금으로 사면 ' + x.할인율 + '%')); if (fin) bd.appendChild(el('em', 'rate fin', '벤츠파이낸셜 할부면 ' + Math.round((Number(x.할인율) + fin) * 10) / 10 + '%')); /* A안 시안 12/6: 할인 한 줄 쉬운 말 · 숫자 = promo.json 할인율·금융할인율 그대로(새 숫자 X) */ if (x.조건) bd.appendChild(document.createTextNode(' · ' + x.조건)); c.appendChild(bd); n.lastChild.textContent = S.man(S.after(r.가격, x.할인율)); /* 10/31 차장님 "공식 가격표가 맞아": 가격표 정가 × (1−%) 수식만(전산값 안 씀) · 원 단위 반올림 뒤 만원 절삭 = 가격계산.py */ }
     row.appendChild(c); row.appendChild(n); return row;
   };
 
@@ -140,13 +158,23 @@
   // 공통 틀: 위 머리 + 메뉴 + 아래 탭 + '다음에 볼 것' + 바닥
   S.chrome = function (current) {
     var app = document.querySelector('.app') || document.body;
-    var top = el('div', 'top'), bar = el('div', 'bar'); bar.appendChild(S.a('index.html', 'nm', S.name + ' · ' + S.org)); bar.appendChild(S.a(S.kakao, 'k', '카톡 상담', 'kakao')); top.appendChild(bar);
+    // J1206-17 디자인: 위 = 길 찾기만(사진·이름 + 메뉴) · 카톡 단추는 아래 고정 상담 줄로 옮김(같은 주소·같은 글) · 옛 아래 탭은 S.bottomTabs=true 면 되살아남
+    var top = el('div', 'top'), bar = el('div', 'bar'), nm = S.a('index.html', 'nm', null), ph = el('img'); ph.src = 'img/me.webp'; ph.alt = ''; ph.width = 32; ph.height = 32; ph.onerror = function () { this.remove(); }; nm.appendChild(ph); nm.appendChild(el('b', '', S.name)); nm.appendChild(el('span', '', S.org)); bar.appendChild(nm);
+    if (S.bottomTabs) bar.appendChild(S.a(S.kakao, 'k', '카톡 상담하기', 'kakao'));   /* J1206-15 7번: 단추 글 = 동사 */ top.appendChild(bar);
     var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); menu.appendChild(a); }); top.appendChild(menu);
     app.insertBefore(top, app.firstChild);
     var cur = menu.querySelector('[aria-current]'); if (cur) menu.scrollLeft = Math.max(0, cur.offsetLeft - 60);
     var bottom = $('bottom') || app.appendChild(el('div'));
-    var nx = el('div', 'wrap next'); nx.appendChild(el('p', '', 'Next')); var nd = el('div'); S.menu.forEach(function (p) { if (p[0] !== current) nd.appendChild(S.a(p[0], '', p[1])); }); nx.appendChild(nd); bottom.appendChild(nx);
-    var ft = el('footer', 'wrap'); ft.textContent = S.name + ' · ' + S.org + ' · 개인 영업 상담 페이지이며 회사 공식 사이트가 아닙니다 · 재고·가격은 기준 시각의 확인된 값 · 실제 배정·이달 조건은 상담으로'; bottom.appendChild(ft);
+    if (S.nextMenu) { var nx = el('div', 'wrap next'); nx.appendChild(el('p', '', '다른 메뉴'));   /* J1206-15 1번 · J1206-19: 위 메뉴·아래 고정 상담과 겹쳐 뺌(S.nextMenu=true 면 되살아남) */ var nd = el('div'); S.menu.forEach(function (p) { if (p[0] !== current) nd.appendChild(S.a(p[0], '', p[1])); }); nx.appendChild(nd); bottom.appendChild(nx); }
+    var ft = el('footer', 'wrap');   // J1206-15 8번: 한 줄에 정보 하나 · J1206-19: 손님이 안 쓰는 안쪽 말(기준 시각에 확인한 값 등) 뺌 · 법적 한 줄(정가 뜻 · 공식 사이트 아님)만 작게 + 쪽이 주는 기준 날짜 한 줄(S.setAsof)
+    [S.name + ' · ' + S.org, '개인 영업 상담 페이지입니다. 회사 공식 사이트가 아닙니다.', '정가는 권장 소비자가격(부가세 포함 · 개별소비세 5%)입니다.'].forEach(function (t) { ft.appendChild(el('span', 'fl', t)); });
+    var fa = el('span', 'fl fasof'); fa.id = 'ftAsof'; fa.hidden = true; ft.appendChild(fa);
+    bottom.appendChild(ft);
+    if (!S.bottomTabs) {   // J1206-17: 아래 고정 상담 줄 하나(Tesla 꼴) = 카톡 상담하기(검정) + 전화 — 위 메뉴와 겹치는 아래 탭 대신
+      var cta = el('div', 'cta'), cin = el('div'); cta.setAttribute('aria-label', '상담');
+      cin.appendChild(S.a(S.kakao, 'btn p', '카톡 상담', 'kakao')); cin.appendChild(S.a('tel:' + S.tel, 'btn', '전화', 'tel'));
+      cta.appendChild(cin); document.body.appendChild(cta); document.body.classList.add('has-cta'); return;
+    }
     var tabs = el('nav', 'tabs'), tin = el('div'); tabs.setAttribute('aria-label', '아래 탭');
     S.tabs.forEach(function (t) {
       var a = S.a(t[0], '', null); if (t[0] === current) a.setAttribute('aria-current', 'page');
@@ -154,5 +182,248 @@
       a.appendChild(svg); a.appendChild(el('span', '', t[1])); tin.appendChild(a);
     });
     tabs.appendChild(tin); document.body.appendChild(tabs);
+  };
+})();
+
+/* ══ J1206-18 차 고르기 하나(차장님 12/6 "차선택하는게 불편하지 않아? · 하나하나 신경을 쓰라고") — 차 값(price)·재고(stock)·차종 가이드(guide) 세 쪽이 같이 씀 ══
+   쓰는 법: SITE.pick({ mode: 'price'|'stock'|'guide', page: 'price.html', box: 'pk', title: 'pkH', asof: 'priceAsof', search: 'q'(재고만), ask: 'askBtn'(있으면 문자 글 따라감), ready: function (D) {…기준 글…}, fail: function () {…} })
+   1단계 = 사진 고르기판: 갈래(세단·SUV·전기차·쿠페·AMG = S.GROUPS 홈 표) 단추 한 줄(화면 폭 안 · 누르면 그 갈래로 내려감) + 차종 카드(폰 2열 · PC 4열) = 공식 사진 · 이름 · 가장 낮은 값 한 줄('6,665만원부터' · 가격숨김만 = '가격 상담' · 가이드에서 재고 없음 = '주문 상담')
+   2단계 = 그 차 한 쪽(?car=<차종>): 큰 사진 · 이름 · '다른 차 고르기'(1단계 판이 아래서 올라옴) · 연식 · 트림 카드(값 · 할인 % 두 칸 · 있는 색 동그라미 · 이 차 상담하기 · 자세히 = 홈 차 한 대 화면)
+   숫자: 줄 = 옛 price.html build()(재고 있는 트림·연식만 · 가격숨김 = '가격 상담') · 조건 = promoOf(= 홈 index.html promoOf) · 금액 = S.priceRow 와 같은 수식(현금가 = S.after(정가, 할인율) · 할부 % = 할인율 + 금융할인율) · 새 숫자 없음
+   ★재고 대수·색 개수 같은 숫자는 어디에도 안 씀(차장님 12/6 "댓수는 적지 말구") · 사진 = 홈 famPhoto 순서(official.json 공식 사진 → 트림 추천 사진 t.사진 → 회색 실루엣) · 사진 못 불러오면 실루엣으로 바꿈 */
+(function () {
+  var S = window.SITE; if (!S) return; var $ = S.$, el = S.el;
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  // 차종 순서(차장님 10/26) = index.html ORDER 그대로
+  var ORDER = ['A클래스', 'CLA', 'C클래스', 'CLE', 'E클래스', 'S클래스', '마이바흐', 'V클래스', 'GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'G클래스', 'EQA', 'EQB', 'EQE', 'EQS', 'CLA 일렉트릭', 'GLC 일렉트릭', 'AMG GT', 'SL'];
+  function ord(f) { var i = ORDER.indexOf(f); if (i < 0) i = ORDER.findIndex(function (o) { return S.famKey(f).indexOf(S.famKey(o)) === 0; }); return i < 0 ? 99 : i; }
+  function grp(f) { return S.kind(f) || '기타'; }
+  // ↓ index.html 과 같은 함수(nm · priceOf · years · promoOf · 무이자) — 고치면 홈도 같이
+  function nm(s) { return String(s || '').toLowerCase().replace(/[éèê]/g, 'e').replace(/mercedes-amg|m-amg/g, 'amg').replace(/mercedes-maybach/g, 'maybach').replace(/manufkatur/g, 'manufaktur').replace(/rof ed\.?/g, 'rof edition').replace(/[^a-z0-9+가-힣]/g, ''); }
+  function priceOf(t, y) { var p = (t.가격 || []).filter(function (x) { return x.연식 === y; })[0]; return p ? p.원 : null; }
+  function years(t) { var ys = (t.가격 || []).map(function (p) { return p.연식; }); var cur = ys.filter(function (y) { return y >= 'MY26'; }); return (cur.length ? cur : ys).sort().reverse(); }
+  function rowsOf(t, y) { return (t.재고 || []).filter(function (r) { return !y || !r.연식 || r.연식 === '20' + y.slice(2); }); }
+  function hasStock(t) { return (t.재고 || []).length > 0; }
+  function stockYear(t) { var ys = years(t); for (var i = 0; i < ys.length; i++) if (rowsOf(t, ys[i]).length) return ys[i]; return ys[0]; }
+  function promoOf(D, fam, t, y) {
+    if (t.조건 && D.cars.기준 && D.cars.기준.조건월 === S.ym() && S.promoOK(D.promo)) { var c = t.조건.filter(function (x) { return x.연식 === y; })[0]; if (c) return c; }
+    if (!S.promoOK(D.promo)) return null; var k = nm(t.모델), pr = priceOf(t, y);
+    return D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && nm(x.모델) === k; })[0]
+      || D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && pr && x.정가 === pr && nm(x.모델).indexOf(k.slice(0, 6)) === 0; })[0] || null;
+  }
+  function muiOn(D) { var v = D.cars && D.cars.기준 && D.cars.기준.무이자유효; if (!v) return false; var d = new Date(); return (d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)) <= v; }
+  function muiOf(D, t, y) { if (!t || !t.무이자 || !muiOn(D)) return null; return t.무이자.filter(function (x) { return x.연식 === y; })[0] || null; }
+  function muiTxt(m) { return '무이자 ' + (m.선수 ? m.개월.map(function (k) { return k + '개월 · 선수 ' + m.선수[k] + '%'; }).join(' / ') : m.개월.join('·') + '개월'); }
+  // J1206-19: 할부 값 = 홈 '차 한 대' 화면과 같은 값 → index.html calc() 글자 그대로(새 수식 없음 · 홈 calc 를 고치면 여기도)
+  function calc(t, y, pm) {
+    var pr = priceOf(t, y) || (pm && pm.정가) || null; if (!pr) return null; var r = pm ? (pm.할인율 || 0) : 0, m = pm ? (pm.금융할인율 || 0) : 0, o = { 정가: pr, 할인율: r, 최종가: S.after(pr, r), 금융할인율: m, 금융최종가: m ? S.after(pr, r, m) : null }; o.할인액 = pr - o.최종가;
+    if (pm && pm.최대할인율 && (!pm.정가 || pm.정가 === pr) && pm.최대할인율 > r) { o.금융할인율 = Math.round((pm.최대할인율 - r) * 10) / 10; o.금융최종가 = S.after(pr, r, o.금융할인율); }
+    return o; }
+  // J1206-19 ④: 모델군 이름 = index.html family() 글자 그대로(이름 지어내지 않음) — 고르기판 카드에서 재고 트림이 한 모델군뿐이면 카드 이름을 그 모델군으로
+  function family(model) { return String(model).replace(/Mercedes-AMG|M-AMG/g, 'AMG').replace(/with EQ Hybrid Technology|EQ Hybrid Technology/g, '').replace(/Mercedes-Maybach/g, '마이바흐').replace(/\(.*?\)/g, '').replace(/\b(4MATIC\+?|AMG Line\+?|AVANTGARDE|EXCLUSIVE|Progressive|Essential|Advanced|Premium|Long|Special Edition|Limited Edition|Launch Edition|Final Edition|Edition 1|Edition ONE|Hatch|Sedan|MANUFAKTUR|Performance|Limited|with EQ Technology|HYBRID)\b/g, '').replace(/ \+/g, '').replace(/\s+/g, ' ').trim(); }
+  // 줄 만들기 = 옛 price.html build() 그대로(재고 있는 트림 × 재고 연식 · 가격표에 그 연식이 있어야 · 가격숨김 = '가격 상담') + 줄마다 트림·재고 줄을 붙임
+  function build(D) {
+    var out = [];
+    D.cars.차종.forEach(function (f) { (f.트림 || []).forEach(function (t) {
+      var ys = {}; (t.재고 || []).forEach(function (r) { if (r.연식) ys[String(r.연식)] = 1; });
+      Object.keys(ys).forEach(function (y) {
+        var my = 'MY' + y.slice(2), has = (t.가격 || []).some(function (x) { return x.연식 === my; }); if (!has) return;
+        var pr = priceOf(t, my), hide = pr == null || (t.가격숨김 || []).indexOf(my) >= 0;
+        out.push({ 계열: f.이름, 모델: t.모델, 연식: my, 가격: pr, 가격상담: hide, pm: hide ? null : promoOf(D, f, t, my), t: t, rs: rowsOf(t, my) });
+      });
+    }); });
+    // 재고 자료(stock.json)에는 있는데 cars.json 트림에 없는 차(12/6 = AMG GT 63 S E PERFORMANCE) — 옛 재고 쪽에 보이던 차라 그대로 보이게 · 값은 '가격 상담'(새 값 안 씀)
+    if (D.stock && D.stock.목록) {
+      var known = {}, ex = {}; D.cars.차종.forEach(function (f) { (f.트림 || []).forEach(function (t) { known[t.모델] = 1; }); });
+      D.stock.목록.forEach(function (r) { if (known[r.차종] || !r.계열 || !/^20\d\d$/.test(String(r.연식))) return; var k = r.계열 + '|' + r.차종 + '|' + r.연식; (ex[k] = ex[k] || { 계열: r.계열, 모델: r.차종, 연식: 'MY' + String(r.연식).slice(2), 가격: null, 가격상담: true, pm: null, t: null, rs: [] }).rs.push(r); });
+      Object.keys(ex).forEach(function (k) { out.push(ex[k]); });
+    }
+    return out;
+  }
+  function cash(r) { return r.가격상담 ? null : (r.pm && r.pm.할인율 ? S.after(r.가격, r.pm.할인율) : r.가격); }   // = S.priceRow 큰 숫자(현금가 · 할인 없으면 정가)
+  function yLab(y) { return /^MY\d\d$/.test(y) ? '20' + y.slice(2) + '년식' : ''; }
+
+  // 사진: 홈 famPhoto 와 같은 순서 · 색은 그 트림 재고에 있는 색의 공식 사진을 먼저(손님이 살 수 있는 색)
+  function ck(x) { return String(x || '').replace(/\s+/g, '').replace(/메탈릭$/, ''); }
+  function offPick(OFF, t) { var o = OFF && t && OFF[t.모델]; if (!o || !o.외장 || !o.외장.length) return null; var sc = (t.재고 || []).map(function (r) { return ck(S.ko(r.외장)); }); return o.외장.filter(function (c) { return sc.indexOf(ck(c.색)) >= 0; })[0] || o.외장[0]; }
+  function famPhoto(OFF, f, big) {
+    if (!f) return ''; var tr = f.트림 || [], ts = tr.filter(hasStock).sort(function (a, b) { return (priceOf(a, stockYear(a)) || 0) - (priceOf(b, stockYear(b)) || 0); }).concat(tr), i, p;
+    for (i = 0; i < ts.length; i++) { p = offPick(OFF, ts[i]); if (p) return big ? (p.그림 && p.그림[1]) || p.카드 : p.카드 || (p.그림 && p.그림[1]); }
+    for (i = 0; i < ts.length; i++) if (ts[i].사진) return ts[i].사진;
+    return '';
+  }
+  var SIL = '<svg viewBox="0 0 240 96" aria-hidden="true"><path d="M14 66c0-7 5-11 11-12l27-4 29-19c7-4 14-6 22-6h44c9 0 16 3 22 8l19 16 31 4c8 1 13 6 13 13v6c0 3-2 5-5 5h-14a21 21 0 0 0-41 0H79a21 21 0 0 0-41 0H19c-3 0-5-2-5-5z"/><circle cx="58" cy="76" r="14"/><circle cx="183" cy="76" r="14"/></svg>';
+  function sil() { var s = el('span', 'pk-sil'); s.innerHTML = SIL; return s; }
+  function pic(src, eager, alt) {
+    if (!src) return sil(); var im = el('img'); im.alt = alt || ''; im.decoding = 'async'; if (!eager) im.loading = 'lazy';
+    im.onerror = function () { if (im.parentNode) im.parentNode.replaceChild(sil(), im); }; im.src = src; return im;
+  }
+  function btn(cls, txt) { var b = el('button', cls, txt); b.type = 'button'; return b; }
+
+  // 아래서 올라오는 판(다른 차 고르기 · 이 차 상담하기 공용) — 바깥 누름·닫기·Esc 로 닫힘 · 열린 동안 뒤 화면 안 밀림
+  var SH = null, lastFocus = null;
+  function sheetEl() {
+    if (SH) return SH;
+    var bg = el('div', 'pk-bg'), sh = el('div', 'pk-sh'), hd = el('div', 'pk-shh'), tt = el('h2', 'pk-sht'), x = btn('pk-x'), bd = el('div', 'pk-shb');
+    tt.id = 'pkSheetT'; x.setAttribute('aria-label', '닫기'); sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'pkSheetT'); sh.setAttribute('aria-hidden', 'true');
+    hd.appendChild(tt); hd.appendChild(x); sh.appendChild(hd); sh.appendChild(bd); document.body.appendChild(bg); document.body.appendChild(sh);
+    bg.addEventListener('click', closeSheet); x.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('pk-open')) closeSheet(); });
+    bd.addEventListener('scroll', function () { if (SH.spy) SH.spy(); }, { passive: true });
+    SH = { bg: bg, sh: sh, tt: tt, bd: bd, x: x, spy: null }; return SH;
+  }
+  function openSheet(title, body, wide, spy) {
+    var s = sheetEl(); lastFocus = document.activeElement; s.tt.textContent = ''; if (typeof title === 'string') s.tt.textContent = title; else s.tt.appendChild(title);
+    s.bd.textContent = ''; s.bd.appendChild(body); s.sh.classList.toggle('wide', !!wide); s.spy = spy || null; s.bd.scrollTop = 0; s.sh.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('pk-open'); setTimeout(function () { try { s.x.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeSheet() {
+    if (!SH || !document.documentElement.classList.contains('pk-open')) return; document.documentElement.classList.remove('pk-open'); SH.sh.setAttribute('aria-hidden', 'true'); SH.spy = null;
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  S.pickClose = closeSheet;
+
+  S.pick = function (o) {
+    var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
+    document.body.classList.add('pk');
+    function famObj(name) { return P.D.cars.차종.filter(function (f) { return f.이름 === name; })[0] || { 이름: name, 트림: [] }; }
+    // 고르기판에 놓을 차종: 차 값·재고 = 재고 있는 차종만 · 가이드 = 전부(재고 없으면 '주문 상담')
+    function famList() {
+      var by = {}; P.rows.forEach(function (r) { (by[r.계열] = by[r.계열] || []).push(r); });
+      var names = Object.keys(by); if (P.mode === 'guide') P.D.cars.차종.forEach(function (f) { if (names.indexOf(f.이름) < 0) names.push(f.이름); });
+      return names.map(function (n) { var rs = by[n] || [], lo = null, fm = {}; rs.forEach(function (r) { var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm);
+          // J1206-19 ④(차장님): 재고 트림이 한 모델군뿐이면 카드 이름 = 그 모델군(예 A클래스 → AMG A 45 S · 'A클래스 8,230만원부터'가 비싸 보이는 오해 방지) · 이름 = family() 결과만
+          return { 이름: n, 표시: one.length === 1 ? one[0] : n, f: famObj(n), rows: rs, lo: lo, has: rs.length > 0 }; })
+        .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });
+    }
+    function lineOf(x) { return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
+    function findFam(q) { if (!q) return null; var l = famList(); return l.filter(function (x) { return x.이름 === q; })[0] || l.filter(function (x) { return S.famKey(x.이름) === S.famKey(q); })[0] || null; }
+    function go(name) {
+      closeSheet(); P.fam = name; P.y = ''; P.text = ''; var q = o.search ? $(o.search) : null; if (q) q.value = '';
+      try { history.pushState(null, '', P.page + '?car=' + encodeURIComponent(name)); } catch (e) {}
+      render(); window.scrollTo(0, 0);
+    }
+    // ── 1단계: 사진 고르기판 ──
+    function board(inSheet) {
+      var wrap = el('div', 'pk-board'), list = famList(), gs = {}, order = S.GROUPS.map(function (g) { return g[0]; }).concat(['기타']), secs = [];
+      list.forEach(function (x) { (gs[grp(x.이름)] = gs[grp(x.이름)] || []).push(x); });
+      var used = order.filter(function (g) { return gs[g]; }), seg = el('div', 'pk-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '차 분류'); seg.style.setProperty('--n', used.length);
+      function mark(g) { [].forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === g)); }); }
+      used.forEach(function (g) { var b = btn('', g); b.dataset.g = g; b.addEventListener('click', function () { var s = secs.filter(function (x) { return x.g === g; })[0]; mark(g); wrap.dataset.lock = '1'; setTimeout(function () { wrap.dataset.lock = ''; }, 700); if (s) s.e.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); }); seg.appendChild(b); });
+      wrap.appendChild(seg); mark(used[0]);
+      used.forEach(function (g) {
+        var sec = el('div', 'pk-g'), grid = el('div', 'pk-grid'); secs.push({ g: g, e: sec }); sec.appendChild(el('h3', 'pk-gh', g));
+        gs[g].forEach(function (x, i) {
+          var b = btn('pk-card' + (x.has ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam) b.setAttribute('aria-current', 'true');
+          im.appendChild(pic(famPhoto(P.D.OFF, x.f, false), !inSheet && i < 4)); b.appendChild(im); b.appendChild(el('b', 'pk-cn', x.표시)); if (x.표시 !== x.이름) b.setAttribute('aria-label', x.이름 + ' · ' + x.표시 + ' · ' + lineOf(x)); b.appendChild(el('span', 'pk-cl num', lineOf(x)));
+          b.addEventListener('click', function () { go(x.이름); }); grid.appendChild(b);
+        });
+        sec.appendChild(grid); wrap.appendChild(sec);
+      });
+      // 지금 보이는 갈래를 위 단추에 표시(내려가며 바뀜)
+      wrap.spy = function (top) { if (wrap.dataset.lock) return; var cur = used[0]; secs.forEach(function (s) { if (s.e.getBoundingClientRect().top <= top) cur = s.g; }); mark(cur); };
+      return wrap;
+    }
+    function openBoard() {
+      var b = board(true), bd = sheetEl().bd; openSheet('다른 차 고르기', b, true, function () { b.spy(bd.getBoundingClientRect().top + 80); });
+      var cur = b.querySelector('[aria-current]'); if (cur) setTimeout(function () { var r = cur.getBoundingClientRect(), br = bd.getBoundingClientRect(); if (r.bottom > br.bottom) bd.scrollTop += r.top - br.top - 96; }, 0);
+    }
+    // ── 이 차 상담하기: 카톡 · 문자(차 이름 담김) · 전화 — 주소·번호는 S.kakao · S.tel 그대로 ──
+    function openAsk(name, yy) {
+      var b = el('div', 'pk-askb'), t = el('span'); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
+      b.appendChild(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'));
+      b.appendChild(S.a(S.sms('상담 신청: ' + name + (yy ? ' ' + yy : '') + ' · 원하는 색 · 희망 시기를 남겨 주세요.'), 'pk-btn', '문자로 남기기', 'sms'));
+      b.appendChild(S.a('tel:' + S.tel, 'pk-btn', '전화하기', 'tel'));
+      openSheet(t, b, false);
+    }
+    // 있는 색: 동그라미만(숫자 없음) · 누르면 색 이름 + 시트
+    var EXT = ['화이트', '실버', '그레이', '블랙', '블루', '브라운', '그린', '레드'];   // = site.js extGroups 순서
+    function rank(s) { for (var i = 0; i < EXT.length; i++) if (s.indexOf(EXT[i]) >= 0) return i; return 9; }
+    function colors(rs) {
+      var ext = {}, names = []; rs.forEach(function (r) { var e = S.ko(r.외장); if (!e) return; if (!ext[e]) { ext[e] = []; names.push(e); } var i = S.cleanInt(r.내장); if (i && ext[e].indexOf(i) < 0) ext[e].push(i); });
+      names.sort(function (a, b) { return rank(a) - rank(b); }); if (!names.length) return null;
+      var d = el('details', 'pk-col'), sm = el('summary'), dots = el('span', 'pk-dots'), body = el('div', 'pk-colb');
+      names.forEach(function (n) { dots.appendChild(S.swatch(n)); }); sm.appendChild(dots); sm.appendChild(el('span', 'pk-colt', '색 · 시트')); sm.setAttribute('aria-label', '있는 색 ' + names.join(', ') + ' · 색 이름과 시트 보기');
+      names.forEach(function (n) { var row = el('div', 'pk-cr'), tx = el('div'); row.appendChild(S.swatch(n)); tx.appendChild(el('b', '', n)); if (ext[n].length) { var se = el('span', '', '시트 '); S.intSort(ext[n]).forEach(function (s, k) { if (k) se.appendChild(document.createTextNode(' · ')); se.appendChild(el('i', 'pk-seat', s)); }); tx.appendChild(se); }   /* 시트 이름 하나는 줄에서 안 끊김 */ row.appendChild(tx); body.appendChild(row); });
+      d.appendChild(sm); d.appendChild(body); return d;
+    }
+    function cell(a, b, cls) { var c = el('div', cls || ''); c.appendChild(el('span', '', a)); c.appendChild(el('b', 'num', b)); return c; }
+    // 트림 카드: 이름 → 값(현금가 · 정가 작게) → 할인 % 두 칸 → 있는 색 → 이 차 상담하기 · 자세히
+    function trimCard(r, rs, showYear) {
+      var c = el('article', 'pk-t'), yy = yLab(r.연식);
+      if (showYear && yy) c.appendChild(el('span', 'pk-ty', yy));
+      c.appendChild(S.nameEl('h3', 'pk-tn', r.모델));
+      var mu = r.t && muiOf(P.D, r.t, r.연식); if (mu) c.appendChild(el('span', 'pill gold mui pk-mui', muiTxt(mu)));
+      var pr = el('div', 'pk-pr'), x = r.pm, k = !r.가격상담 && x && x.할인율 && r.t ? calc(r.t, r.연식, x) : null;
+      if (r.가격상담) pr.appendChild(el('b', 'pk-big', '가격 상담'));
+      else if (x && x.할인율) pr.appendChild(el('span', 'pk-base num', '정가 ' + S.man(r.가격)));   // J1206-19: 값은 아래 두 칸(현금 · 할부)에 크게
+      else { pr.appendChild(el('span', 'pk-lab', '정가')); pr.appendChild(el('b', 'pk-big num', S.man(r.가격))); }
+      c.appendChild(pr);
+      if (!r.가격상담 && x && x.할인율) {   // 현금 칸 = 옛 S.priceRow 와 같은 값(S.after(정가, 할인율) · 할인율) · 할부 칸 = 홈 차 한 대 화면 calc() 금융최종가 · 할인율 + 금융할인율(소수 한 자리)
+        var rt = el('div', 'pk-rates two'), cs = el('div', 'cash'); cs.appendChild(el('span', '', '현금 구매')); cs.appendChild(el('b', 'num', S.man(S.after(r.가격, x.할인율)))); cs.appendChild(el('em', '', x.할인율 + '% 할인')); rt.appendChild(cs);
+        if (k && k.금융최종가) { var fn = el('div', 'fin'); fn.appendChild(el('span', '', '벤츠파이낸셜 할부')); fn.appendChild(el('b', 'num', S.man(k.금융최종가))); fn.appendChild(el('em', '', Math.round((k.할인율 + k.금융할인율) * 10) / 10 + '% 할인')); rt.appendChild(fn); }
+        else rt.classList.remove('two');
+        c.appendChild(rt);
+        if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
+      }
+      var cl = colors(rs); if (cl) c.appendChild(cl);
+      var act = el('div', 'pk-act'), ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(r.모델, yy); }); act.appendChild(ask);
+      if (r.t) act.appendChild(S.a('index.html?car=' + encodeURIComponent(r.모델) + (yy ? '&y=20' + r.연식.slice(2) : ''), 'pk-det', '자세히'));
+      c.appendChild(act); return c;
+    }
+    function sortRows(a, b) { var x = cash(a), y = cash(b); if (x == null && y != null) return 1; if (y == null && x != null) return -1; return (x || 0) - (y || 0) || (a.모델 < b.모델 ? -1 : 1); }
+    // ── 2단계: 그 차 한 쪽 ──
+    function famView(x) {
+      var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차 고르기');
+      ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
+      hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw); hero.appendChild(hd); v.appendChild(hero);
+      if (!x.has) {
+        var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));
+        a.addEventListener('click', function () { openAsk(x.이름, ''); }); no.appendChild(a); v.appendChild(no);
+      } else {
+        var ys = {}; x.rows.forEach(function (r) { ys[r.연식] = 1; }); var yl = Object.keys(ys).sort().reverse(); if (yl.indexOf(P.y) < 0) { var lo = x.rows.filter(function (r) { return cash(r) === x.lo; }).map(function (r) { return r.연식; }).sort().reverse()[0]; P.y = lo || yl[0]; }   /* 처음 연식 = 고르기판 '…부터' 값이 있는 연식(카드의 값이 바로 보이게) · 같으면 새 연식 */
+        var list = el('div', 'pk-trims');
+        var fill = function () { list.textContent = ''; x.rows.filter(function (r) { return r.연식 === P.y; }).sort(sortRows).forEach(function (r) { list.appendChild(trimCard(r, r.rs, false)); }); };
+        if (yl.length > 1) {
+          var seg = el('div', 'pk-seg pk-ys'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '연식'); seg.style.setProperty('--n', yl.length);
+          yl.forEach(function (y) { var b = btn('', yLab(y)); b.setAttribute('aria-pressed', String(y === P.y)); b.addEventListener('click', function () { P.y = y; [].forEach.call(seg.children, function (k) { k.setAttribute('aria-pressed', String(k === b)); }); fill(); }); seg.appendChild(b); });
+          v.appendChild(seg);
+        } else v.appendChild(el('p', 'pk-y1', yLab(yl[0])));
+        fill(); v.appendChild(list);
+      }
+      var ps = P.mode === 'guide' && x.f && x.f.글 ? x.f.글 : [];   // 가이드: 그 차 블로그 글(cars.json 글 · 최신 5편)
+      if (ps.length) { var pw = el('div', 'pk-posts'); pw.appendChild(el('h3', 'pk-ph3', '이 차 이야기')); ps.slice().sort(function (a, b) { return a.날짜 < b.날짜 ? 1 : -1; }).slice(0, 5).forEach(function (p) { pw.appendChild(S.postCard(p)); }); v.appendChild(pw); }
+      return v;
+    }
+    // ── 재고 검색(맨 위 검색창 · 옛 재고 쪽과 같은 글자 비교: 차종·트림·색·내장·연식) ──
+    function results() {
+      var q = S.norm(P.text), wrap = el('div', 'pk-res'), by = {};
+      P.rows.forEach(function (r) { var hit = r.rs.filter(function (s) { return S.norm([r.계열, r.모델, s.외장, s.내장, s.연식].join(' ')).indexOf(q) >= 0; }); if (hit.length) (by[r.계열] = by[r.계열] || []).push([r, hit]); });
+      var fams = Object.keys(by).sort(function (a, b) { return ord(a) - ord(b); });
+      if (!fams.length) { wrap.appendChild(el('div', 'empty', '조건에 맞는 차가 없습니다 — 다른 색·차종으로 보거나 문의해 주세요.')); return wrap; }
+      fams.forEach(function (f) {
+        var h = btn('pk-rh'); h.appendChild(el('b', '', f)); h.addEventListener('click', function () { go(f); }); wrap.appendChild(h);
+        var list = el('div', 'pk-trims'); by[f].sort(function (a, b) { return sortRows(a[0], b[0]); }).forEach(function (p) { list.appendChild(trimCard(p[0], p[1], true)); }); wrap.appendChild(list);
+      });
+      return wrap;
+    }
+    var spyBoard = null;
+    function render() {
+      box.textContent = ''; spyBoard = null; var x = P.text ? null : findFam(P.fam), fam = !!x;
+      if (P.text) box.appendChild(results());
+      else if (x) { P.fam = x.이름; box.appendChild(famView(x)); }
+      else { P.fam = ''; var b = board(false); spyBoard = b; box.appendChild(b); }
+      document.body.classList.toggle('pk-fam', fam);
+      if (asofEl) { if (fam) box.appendChild(asofEl); else if (titleEl) titleEl.parentNode.insertBefore(asofEl, titleEl.nextSibling); }   // (J1206-19 쪽들은 asof 를 안 넘김 · 기준 = 바닥 한 줄 S.setAsof)
+      if (o.ask && $(o.ask)) $(o.ask).href = S.sms('상담 신청: ' + (P.text || P.fam || '관심 차종') + ' · 원하는 색 · 희망 시기를 남겨 주세요.');
+    }
+    var tk = false; window.addEventListener('scroll', function () { if (tk || !spyBoard) return; tk = true; requestAnimationFrame(function () { tk = false; if (spyBoard) spyBoard.spy(160); }); }, { passive: true });
+    window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
+    if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
+    Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; })]).then(function (a) {
+      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3] }; P.rows = build(P.D);
+      if (o.ready) o.ready(P.D); render();
+    }).catch(function () { if (o.fail) o.fail(); });
+    return P;
   };
 })();

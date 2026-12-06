@@ -1003,3 +1003,467 @@ body.b2{background:var(--b2bg)}
 /* 11/23 무이자 배지(기존 pill gold 색 그대로 · 굵게만) — 차종 카드 · 트림 목록 · 차 한 대 상태 줄 */
 .pill.mui,.li .t .tags .pill.mui,.b2 .pill.mui{font-weight:700;color:#7a5c22}
 .b2 .mc2 .pill.mui{margin-top:6px}
+
+/* ── A안 시안 12/6 (J1206-12 · 차장님 "초등학생이 봐도 편하게") — 첫 화면 큰 단추 3개 · 나머지는 '더 보기' 안 · 가격·재고 글씨 크게 ── */
+.aA{display:none}
+.b2 .app:not([data-v=fam]):not([data-v=car]) .aA{display:block;padding:4px 16px 0;max-width:1136px;margin:0 auto;box-sizing:border-box}
+/* #app 로 써야 옛 규칙(.b2 #app:not(.picked) #rec:not([hidden]) · 981줄)보다 셈 */
+.b2 #app:not([data-v=fam]):not([data-v=car]):not(.a-open) #homeV,
+.b2 #app:not([data-v=fam]):not([data-v=car]):not(.a-open) #rec,
+.b2 #app:not([data-v=fam]):not([data-v=car]):not(.a-open) section.more,
+.b2 #app:not([data-v=fam]):not([data-v=car]):not(.a-open) #careFold{display:none!important}
+.aA-who{font-size:16px;color:var(--mute);margin:10px 0 6px;word-break:keep-all}
+.aA-who b{color:var(--ink);font-weight:700}
+.aA-h{font-size:27px;line-height:1.35;font-weight:700;margin:0 0 24px;letter-spacing:-.02em;word-break:keep-all;color:var(--ink)}
+.aA-btns{display:grid;gap:12px}
+.aA-b{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;width:100%;box-sizing:border-box;text-align:left;min-height:92px;padding:18px 60px 18px 22px;border-radius:18px;background:#fff;border:1px solid var(--hair2);color:var(--ink);text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(18,19,21,.06);transition:transform .12s ease-out}
+.aA-b b{font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.aA-b span{font-size:16px;color:var(--mute);margin-top:4px;line-height:1.4}
+.aA-b i{position:absolute;right:24px;top:50%;width:11px;height:11px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+.aA-ask{background:#121315;color:#fff;border-color:#121315}
+.aA-ask span{color:rgba(255,255,255,.78)}
+.aA-b:active{transform:scale(.98)}
+.aA-b:focus-visible,.aA-more:focus-visible{outline:3px solid #2f6fde;outline-offset:2px}
+.aA-more{display:block;width:100%;margin:22px 0 6px;padding:16px 8px;border:0;border-top:1px solid var(--hair2);background:transparent;font:inherit;font-size:18px;font-weight:700;color:var(--ink);text-align:center;cursor:pointer}
+.aA-more small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:3px}
+@media (min-width:900px){.aA{padding-top:12px}.aA-h{font-size:34px;margin-bottom:28px}.aA-btns{grid-template-columns:repeat(3,1fr);gap:16px}.aA-b{min-height:150px;justify-content:flex-end;padding:24px 56px 24px 26px}.aA-b b{font-size:24px}.aA-b i{top:30px;transform:rotate(45deg)}}
+/* 가격·재고 쪽: 폰 본문 17px 이상 · 할인 한 줄 · 연식 '2026년식' */
+body.sub .row{font-size:17px;padding:12px 0}
+body.sub .row .s{font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.45}
+body.sub .plist .row .c .s em.rate,body.sub .row .c .s em.rate{font-style:normal;font-size:15px;font-weight:700;color:#7a4f00;background:#fbf1dc;border-radius:7px;padding:3px 8px;display:inline-block;margin:4px 6px 0 0;white-space:nowrap}
+body.sub .plist .row .c .s em.rate.fin,body.sub .row .c .s em.rate.fin{color:#0d4a8a;background:#e6f0fb}
+body.sub .row .n b{font-size:18px}
+body.sub .ygrp h4{font-size:17px;font-weight:700;letter-spacing:0;color:var(--ink);margin:10px 0 8px}
+/* 재고 목록: 차 이름 17px · 연식 칸이 있으면 이름 아래 줄로 내려 이름이 안 찌그러지게 */
+body.sub .model>button{flex-wrap:wrap;row-gap:8px}
+body.sub .mname{font-size:17px;letter-spacing:0;flex:1 1 55%}
+body.sub .model>button .badge{font-size:13px}
+body.sub .model>button .meta{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
+/* J1206-13 차 값 = 재고 있는 차만 · 아래 '여기 없는 차' 한 줄 */
+body.sub .aA-other{margin:18px 0 6px;padding:14px 16px;border-radius:12px;background:#fff;border:1px dashed var(--hair2);font-size:16px;font-weight:600;color:var(--ink);text-align:center}
+/* ── J1206-15 쉬운 말(차장님 12/6 "누구나 쉽게") — 덧붙이기만(위 줄 안 고침) ── */
+/* 4번 차 이름 안 코드·기호(괄호 · ®) = 작은 회색 · 글자 그대로 */
+small.code{font-size:.74em;font-weight:400;color:var(--mute,#7a7a76);letter-spacing:0;white-space:nowrap;vertical-align:baseline}
+/* 2번 쪽마다 맨 위 한 줄 안내 · 폰 17px */
+body.sub p.lead{font-size:17px;line-height:1.5;color:var(--ink);margin:2px 0 10px;word-break:keep-all}
+.aA-h{margin-bottom:10px}
+.aA-lead{font-size:17px;line-height:1.5;color:var(--ink2,#333);margin:0 0 20px;word-break:keep-all}
+/* 3번 차 값 쪽 낯선 말 풀이(한 줄에 하나) */
+body.sub ul.easy{list-style:none;margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--hair2)}
+body.sub ul.easy li{font-size:16px;line-height:1.5;color:var(--ink2,#333);word-break:keep-all;padding:2px 0}
+body.sub ul.easy li b{color:var(--ink);font-weight:700}
+/* 8번 기준 시각·안내 = 한 줄에 하나 */
+body.sub #priceAsof,body.sub #stockAsof{white-space:pre-line;font-size:14px;line-height:1.55}
+body.sub .lines1>span{display:block}
+body.sub .note.lines1{font-size:14px}
+body.sub footer .fl{display:block}
+/* 5번 차종 칩 밑 분류(홈 표 값) */
+body.sub .chips .chip{line-height:1.2}
+body.sub .chips .chip small{display:block;margin:2px 0 0;font-size:12px;font-weight:500;opacity:.75}
+
+/* ══════════ J1206-17 디자인 토큰 (본부 J1206-17 · 벤치마킹 3절·5절 값) — 덮어쓰기만(위 옛 줄 안 지움 · 지우면 다른 화면이 깨질 수 있음) ══════════
+   글꼴 = Pretendard 하나(위 @import jsdelivr v1.3.9 variable dynamic-subset · 새 파일 없음) · 차 이름(차 한 대·차종 카드)만 벤츠 공식 MBK CorporateA(이미 있는 woff2)
+   크기 5단 = 폰 13 / 16 / 20 / 28 / 40 · PC 13 / 17 / 22 / 32 / 48 · 굵기 400·600·700 · 줄간격 제목 1.25~1.3 · 본문 1.6
+   색 = 글 #111 · 보조 #3c3c43 · 흐림 #6b6b70(흰 바탕 5.3:1 · #f5f5f7 위 4.9:1) · 선 rgba(0,0,0,.08) · 바탕 #f5f5f7 + 흰 카드 · 강조 1색 = 파랑 #0a5cad(흰 바탕 6.6:1)
+   여백 = 4의 배수(8·12·16·20·24·32·48) · 폰 좌우 20 · 둥글기 = 표지 8 · 단추 12 · 카드 16 · 누를 곳 44 이상(큰 단추 52~80) */
+:root{
+  --f:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --t1:13px;--t2:16px;--t3:20px;--t4:28px;--t5:40px;
+  --c-ink:#111111;--c-ink2:#3c3c43;--c-mute:#6b6b70;--c-line:rgba(0,0,0,.08);--c-line2:rgba(0,0,0,.14);--c-bg:#f5f5f7;--c-card:#ffffff;--c-soft:#eeeef1;--c-acc:#0a5cad;--c-accbg:#e8f1fb;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:48px;
+  --r-tag:8px;--r-btn:12px;--r-card:16px;
+  --sh-card:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04);--sh-lift:0 0 0 1px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.08)
+}
+@media (min-width:900px){:root{--t2:17px;--t3:22px;--t4:32px;--t5:48px}}
+/* 옛 변수 이름도 토큰으로(옛 규칙이 그대로 새 색을 씀) */
+html body.home,html body.sub{font-family:var(--f);font-size:var(--t2);line-height:1.6;letter-spacing:-.01em;color:var(--c-ink);background:var(--c-bg);
+  --page:var(--c-bg);--bg:var(--c-card);--sf:var(--c-bg);--sf2:var(--c-soft);--sf3:#e4e4e8;--hair:var(--c-line);--hair2:var(--c-line2);--ink:var(--c-ink);--ink2:var(--c-ink2);--mute:var(--c-mute);--mute2:var(--c-mute);--r:var(--r-card);--r2:var(--r-btn)}
+html body.b2{--b2bg:var(--c-bg);--b2line:var(--c-line);--b2ink2:var(--c-ink2);--b2mute:var(--c-mute)}
+html body.home .app,html body.sub .app{background:var(--c-bg)}
+:focus-visible{outline:2px solid var(--c-acc)!important;outline-offset:2px}
+
+/* ── 홈 맨 위 줄 ── */
+.b2 #app .top{height:auto;min-height:72px;padding:var(--s3) var(--s5);gap:var(--s3);background:transparent}
+.b2 #app .top .me-ph{width:44px;height:44px;flex:0 0 44px;box-shadow:none}
+.b2 #app .top .who b{font-size:var(--t2);font-weight:700;letter-spacing:-.01em}
+.b2 #app .top .who span{font-size:var(--t1);color:var(--c-mute);white-space:nowrap}
+.b2 #app .tact{gap:var(--s2)}
+.b2 #app .tact .ic{width:44px;height:44px;border:0;background:var(--c-card);box-shadow:var(--sh-card)}
+.b2 #app .tact .ic svg{stroke:var(--c-ink)}
+.b2 #app .tact .kt{height:44px;padding:0 var(--s4);border:0;border-radius:var(--r-btn);background:var(--c-card);box-shadow:var(--sh-card);font-size:var(--t2);font-weight:600}
+/* 숨은 시트의 그림자가 화면 아래에 번지던 것 끔 */
+.home:not(.open) .sheet>div{box-shadow:none}
+
+/* ── 홈 첫 화면(큰 단추 3개) ── */
+.b2 #app:not([data-v=fam]):not([data-v=car]) .aA{padding:var(--s2) var(--s5) 0;max-width:1184px}
+.aA-photo{display:none}
+.b2 .aA .aA-who{font-size:var(--t1);font-weight:600;color:var(--c-mute);margin:var(--s4) 0 var(--s2);letter-spacing:0}
+.b2 .aA .aA-who b{color:var(--c-ink2);font-weight:600}
+.b2 .aA .aA-h{font-size:var(--t4);line-height:1.3;font-weight:700;letter-spacing:-.025em;margin:0 0 var(--s7);color:var(--c-ink)}
+.b2 .aA .aA-btns{gap:var(--s3)}
+.b2 .aA .aA-b{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:var(--s4);align-content:center;min-height:80px;padding:var(--s3) 44px var(--s3) var(--s3);border:0;border-radius:var(--r-card);background:var(--c-card);box-shadow:var(--sh-card);transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.b2 .aA .aA-ic{grid-row:1/3;width:56px;height:56px;border-radius:var(--r-btn);background:var(--c-bg);display:grid;place-items:center;overflow:hidden;font-style:normal;align-self:center}
+.b2 .aA .aA-ic svg{width:26px;height:26px;fill:none;stroke:var(--c-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.b2 .aA .aA-me{background:#2a2b2e}
+.b2 .aA .aA-me img{width:100%;height:100%;object-fit:cover;display:block}
+.b2 .aA .aA-b b{font-size:var(--t3);font-weight:700;line-height:1.3;letter-spacing:-.02em;align-self:end}
+.b2 .aA .aA-b span{font-size:var(--t2);color:var(--c-mute);margin:2px 0 0;line-height:1.4;align-self:start}
+.b2 .aA .aA-b i{right:20px;width:9px;height:9px;border-width:2px 2px 0 0;opacity:.55}
+.b2 .aA .aA-ask{background:var(--c-ink);box-shadow:none;color:#fff}
+.b2 .aA .aA-ask span{color:rgba(255,255,255,.74)}
+.b2 .aA .aA-ask i{opacity:.8}
+.b2 .aA .aA-b:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.b2 .aA .aA-b:hover{box-shadow:var(--sh-lift)}.b2 .aA .aA-ask:hover{background:#000}}
+.b2 .aA .aA-more{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;margin:var(--s6) 0 0;padding:var(--s3) var(--s2);border:0;background:transparent;font-size:var(--t2);font-weight:600;color:var(--c-ink)}
+.b2 .aA .aA-more small{font-size:var(--t1);font-weight:400;color:var(--c-mute);margin:0}
+.b2 .aA .aA-more::after{content:"";width:8px;height:8px;margin-top:6px;border-right:1.6px solid var(--c-mute);border-bottom:1.6px solid var(--c-mute);transform:rotate(45deg);order:3;transition:transform 200ms var(--ease-out)}
+.b2 .aA .aA-more[aria-expanded=true]::after{transform:rotate(-135deg)}
+@media (min-width:900px){
+  .b2 #app:not([data-v=fam]):not([data-v=car]) .aA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s6);grid-template-areas:"sp sp ph" "who who ph" "h h ph" "btn btn btn" "more more more";grid-template-rows:1fr auto auto auto auto;padding:var(--s6) var(--s4) 0}
+  .b2 .aA .aA-photo{display:block;grid-area:ph;position:relative;margin:0;aspect-ratio:5/4;overflow:hidden;border-radius:var(--r-card);background:#d9cfc2}
+  .b2 .aA .aA-photo img{position:absolute;left:0;top:-14%;width:255.4%;height:auto;max-width:none}
+  .b2 .aA .aA-who{grid-area:who;margin-top:0}
+  .b2 .aA .aA-h{grid-area:h;font-size:var(--t5);line-height:1.2;margin:0;max-width:15em;align-self:end}
+  .b2 .aA .aA-btns{grid-area:btn;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin-top:var(--s6)}
+  .b2 .aA .aA-b{grid-template-columns:1fr;grid-template-rows:56px 1fr auto auto;min-height:200px;padding:var(--s6) var(--s6) var(--s6);row-gap:0}
+  .b2 .aA .aA-ic{grid-row:1}
+  .b2 .aA .aA-b b{grid-row:3;margin-top:var(--s6)}
+  .b2 .aA .aA-b span{grid-row:4}
+  .b2 .aA .aA-b i{top:40px;right:28px;transform:rotate(45deg)}
+  .b2 .aA .aA-more{grid-area:more}
+}
+
+/* ── 홈 '더 보기' 안 · 차종 목록 · 차 한 대: 크기 5단에 맞춤 ── */
+.b2 #app .b2-head{padding:var(--s7) var(--s5) 0}
+.b2 #app .b2-head h1{font-size:var(--t4);font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.b2 #app .b2-head p{font-size:var(--t1);margin-top:var(--s1)}
+.b2 #app .tabs2{padding:var(--s4) var(--s5) 0;gap:var(--s6)}
+.b2 #app .tabs2 button{font-size:var(--t2);min-height:48px}
+.b2 #app .tabs2 button[aria-pressed=true]{font-weight:700}
+.b2 #app .grid2{padding:var(--s4) var(--s5);gap:var(--s3)}
+.b2 #app .mc2{border:0;box-shadow:var(--sh-card);border-radius:var(--r-card);padding:var(--s3) var(--s4) var(--s4)}
+.b2 #app .mc2 .fn{font-size:var(--t4)}
+.b2 #app .mc2 .fs{font-size:var(--t1)}
+.b2 #app .quick2{padding:0 var(--s5);font-size:var(--t2)}
+.b2 #app .h2b{font-size:var(--t3);font-weight:700;padding:var(--s7) var(--s5) var(--s3);letter-spacing:-.02em}
+.b2 #app .h2b em{font-size:var(--t1)}
+.b2 #app .list2,.b2 #app #recList,.b2 #app .colors2{margin-left:var(--s5);margin-right:var(--s5);border:0;box-shadow:var(--sh-card);border-radius:var(--r-card)}
+.b2 #app .rrow{padding:var(--s3) var(--s4)}
+.b2 #app .rrow b,.b2 #app .rowb,.b2 #app .more2 summary,.b2 #app .color2 summary b,.b2 #app .calc summary,.b2 #app .calc .rows div,.b2 #app #dMan .manlink b{font-size:var(--t2)}
+.b2 #app .rrow i{font-size:var(--t2);font-weight:700}
+.b2 #app .rrow span,.b2 #app .rowb span,.b2 #app .more2 summary span,.b2 #app .color2 summary span{font-size:var(--t1)}
+.b2 #app .more,.b2 #app .care-card{margin-left:var(--s5);margin-right:var(--s5)}
+.b2 #app .more h2{font-size:var(--t3);font-weight:700}
+.b2 #app .more .card,.b2 #app .care-card{border:0;box-shadow:var(--sh-card);border-radius:var(--r-card)}
+.b2 #app .li .t b{font-size:var(--t2);font-weight:600}
+.b2 #app .li .t span{font-size:var(--t1)}
+.b2 #app footer{padding:var(--s7) var(--s5) var(--s4);font-size:var(--t1);line-height:1.7;color:var(--c-mute)}
+.b2 #app .crumb{padding:0 var(--s5);font-size:var(--t2);min-height:48px}
+.b2 #app .v-fam .fname{font-size:var(--t5);padding:var(--s2) var(--s5) 0}
+.b2 #app .v-fam .fmeta{padding:var(--s2) var(--s5) 0;font-size:var(--t1)}
+.b2 #app .v-fam .opts,.b2 #app .v-fam #trimAsk,.b2 #app .v-fam #trimMan{padding-left:var(--s5);padding-right:var(--s5);margin-left:0;margin-right:0}
+.b2 #app .v-fam #trims{margin:0 var(--s5);border:0;box-shadow:var(--sh-card);border-radius:var(--r-card)}
+.b2 #app .opt{min-height:44px;border-radius:var(--r-btn);font-size:var(--t2)}
+.b2 #app .name2{font-size:var(--t5);padding:var(--s4) var(--s5) 0}
+.b2 #app .meta2,.b2 #app .hint,.b2 #app .phototab,.b2 #app .ysw2{padding-left:var(--s5);padding-right:var(--s5)}
+.b2 #app .meta2{font-size:var(--t1)}
+.b2 #app .trimlink{margin-left:var(--s5);margin-right:var(--s5);font-size:var(--t2)}
+.b2 #app .ysw2 button{font-size:var(--t2);border-radius:var(--r-btn);min-height:52px;border:0;box-shadow:var(--sh-card)}
+.b2 #app .ysw2 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c-ink)}
+.b2 #app .ysw2 button small{font-size:var(--t1)}
+.b2 #app .price2{margin:var(--s4) var(--s5) 0;border:0;box-shadow:var(--sh-card);border-radius:var(--r-card);padding:var(--s5) var(--s5) var(--s1)}
+.b2 #app .price2 .lab{font-size:var(--t1)}
+.b2 #app .price2 .big{font-size:var(--t4);font-weight:700;letter-spacing:-.02em;font-feature-settings:"tnum" 1}
+.b2 #app .price2 .big small{font-size:var(--t2);font-weight:600}
+.b2 #app .price2 .fin{font-size:var(--t2)}
+.b2 #app .price2 .fin b{font-weight:700;color:var(--c-acc)}
+.b2 #app .price2 .base{font-size:var(--t1)}
+.b2 #app .hint2{padding:0 var(--s5) var(--s3);font-size:var(--t1)}
+.b2 #app .seats2{padding:0 var(--s4) var(--s4) 56px}
+.b2 #app .seat{border-radius:var(--r-btn);font-size:var(--t2)}
+.b2 #app .xlink{font-size:var(--t2)}
+.b2 #app .pick,.b2 #app .rec2 .note{margin-left:var(--s5);margin-right:var(--s5)}
+.b2 #app .pill{border-radius:var(--r-tag);font-size:var(--t1);font-weight:600}
+.b2 #app .calc .n1,.b2 #app .calc .bchip,.b2 #app #dNote .bchip,.b2 #app .more2 .pc b,.b2 #app .care-h,.b2 #app .care li b{font-size:var(--t2)}
+.b2 #app .calc .bchip,.b2 #app #dNote .bchip{border-radius:var(--r-btn)}
+.b2 #app #careManual{font-size:var(--t1)}
+/* 아래 고정 줄(홈): 고르기 전 = 카톡 상담(검정 · 하나) + 전화 · 차 한 대 = 견적 받기(검정) + 시승 */
+.b2 .dock>div{max-width:560px;padding:var(--s3) var(--s5) calc(var(--s3) + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 -1px 0 var(--c-line)}
+.b2 .dock .btn{min-height:52px;border-radius:var(--r-btn);font-size:var(--t2);font-weight:700;border:0;box-shadow:inset 0 0 0 1px var(--c-line2);background:var(--c-card);color:var(--c-ink)}
+.b2 .dock .btn.p,.b2 .dock .btn[data-track=kakao]{background:var(--c-ink);color:#fff;box-shadow:none;flex:1.6}
+.b2 .dock .btn[data-track=tel]{flex:0 0 96px}
+@media (min-width:900px){.b2 .dock .btn[data-track=tel]{flex:0 0 160px}}
+
+/* ── 하위 쪽(차 값·재고·차종·상담·신차) ── */
+html body.sub .wrap{padding-left:var(--s5);padding-right:var(--s5)}   /* 옆만(위·아래는 각 칸이 정함 — '다른 메뉴'·바닥 글 위 여백이 0 되던 것) */
+.b2 .aA .aA-h,html body.sub h2,.b2 #app .b2-head h1{text-wrap:balance}
+/* 위: 사진·이름 한 줄 + 메뉴 한 줄(흰 바탕 · 길 찾기만) */
+html body.sub .top{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);color:var(--c-ink);box-shadow:0 1px 0 var(--c-line);border:0}
+html body.sub .top .bar{padding:var(--s3) var(--s5) var(--s2);min-height:56px}
+html body.sub .top .bar a.nm{display:flex;align-items:center;gap:var(--s2) var(--s3);min-height:44px;font-size:var(--t2);font-weight:700;overflow:visible;white-space:nowrap}
+html body.sub .top .bar a.nm img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:var(--c-soft)}
+html body.sub .top .bar a.nm b{font-weight:700}
+html body.sub .top .bar a.nm span{font-size:var(--t1);font-weight:400;color:var(--c-mute)}
+html body.sub .menu{gap:var(--s2);padding:0 var(--s5) var(--s3)}
+html body.sub .menu a{min-height:44px;padding:0 var(--s4);border-radius:var(--r-btn);background:var(--c-soft);color:var(--c-ink2);font-size:var(--t2);font-weight:600;border:0}
+html body.sub .menu a[aria-current=page]{background:var(--c-ink);color:#fff}
+@media (hover:hover) and (pointer:fine){html body.sub .menu a:not([aria-current]):hover{background:#e4e4e8}}
+/* 제목·글 */
+html body.sub section{padding:var(--s7) 0 var(--s2)}
+html body.sub h2{font-size:var(--t4);font-weight:700;line-height:1.3;letter-spacing:-.025em;margin:0 0 var(--s2)}
+html body.sub section>h2{margin-bottom:var(--s3)}
+html body.sub section>h2+.chips,html body.sub section>h2+#newsList,html body.sub section>h2+.search{margin-top:var(--s5)}
+html body.sub .tile span,html body.sub .aA-b span{text-wrap:pretty}
+html body.sub h3{font-size:var(--t3);font-weight:700;letter-spacing:-.02em;line-height:1.35}
+html body.sub p.sub,html body.sub #priceAsof,html body.sub #stockAsof{font-size:var(--t1);line-height:1.6;color:var(--c-mute);margin:0 0 var(--s4);letter-spacing:0}
+html body.sub .kicker{font-size:var(--t1);font-weight:600;color:var(--c-mute);margin:var(--s6) 0 var(--s2)}
+html body.sub .note,html body.sub .note.lines1{font-size:var(--t1);line-height:1.7;color:var(--c-mute);margin:var(--s6) 0 var(--s2)}
+html body.sub .empty{font-size:var(--t2);color:var(--c-mute)}
+html body.sub .stale{border:0;border-radius:var(--r-btn);background:#fff4e0;color:#7a4a00;font-size:var(--t1);padding:var(--s3) var(--s4)}
+/* 칩(차종 고르기): 44 높이 · 한 줄 · 분류는 옆에 작게 */
+html body.sub .chips{gap:var(--s2);margin:0 0 var(--s4)}
+html body.sub .chips.scroll{margin-left:calc(-1 * var(--s5));margin-right:calc(-1 * var(--s5));padding:2px var(--s5) var(--s2)}
+html body.sub .chip{min-height:44px;padding:0 var(--s4);border-radius:var(--r-btn);background:var(--c-card);box-shadow:var(--sh-card);color:var(--c-ink);font-size:var(--t2);font-weight:600;line-height:1.2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+html body.sub .chips .chip small,html body.sub .chip small{display:inline;margin:0;font-size:var(--t1);font-weight:400;color:var(--c-mute);opacity:1}
+html body.sub .chip[aria-pressed=true]{background:var(--c-ink);color:#fff;box-shadow:none}
+html body.sub .chip[aria-pressed=true] small{color:rgba(255,255,255,.72)}
+/* 카드 */
+html body.sub .card,html body.sub .plist,html body.sub .model,html body.sub .quick,html body.sub .tile,html body.sub .post{background:var(--c-card);border:0;border-radius:var(--r-card);box-shadow:var(--sh-card)}
+html body.sub .card{padding:var(--s5);margin:var(--s3) 0}
+html body.sub .card h3{margin:0 0 var(--s2)}
+html body.sub .search{min-height:52px;border-radius:var(--r-btn);background:var(--c-card);box-shadow:var(--sh-card);font-size:var(--t2);padding:0 var(--s4);margin:0 0 var(--s4)}
+html body.sub .search:focus{box-shadow:inset 0 0 0 2px var(--c-ink)}
+/* 차 값 목록: 연식 제목 20 · 차 이름 16 · 값 20 굵게(오른쪽 위) · 할인 표지는 이름 아래 한 줄 넓게 */
+html body.sub h3.yh{font-size:var(--t3);font-weight:700;margin:var(--s7) 0 var(--s3);color:var(--c-ink)}
+html body.sub .plist{padding:0 var(--s4);margin:0 0 var(--s2)}
+html body.sub .plist .row{position:relative;display:block;padding:var(--s4) 0;border-bottom:1px solid var(--c-line);font-size:var(--t2)}
+html body.sub .plist .row:last-child{border-bottom:0}
+html body.sub .plist .row .c{display:flow-root;font-size:var(--t2);font-weight:600;line-height:1.45;color:var(--c-ink)}
+html body.sub .plist .row .c::before{content:"";float:right;width:136px;height:46px}
+html body.sub .plist .row .n{position:absolute;right:0;top:var(--s4);text-align:right;font-weight:700;line-height:1.2}
+html body.sub .plist .row .n .plab{display:block;font-style:normal;font-size:var(--t1);font-weight:400;color:var(--c-mute);margin-bottom:2px}
+html body.sub .plist .row .n b{font-size:var(--t3);font-weight:700;letter-spacing:-.02em;font-feature-settings:"tnum" 1}
+html body.sub .row .c .s{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2);font-size:var(--t2);font-weight:400;color:var(--c-ink2)}
+html body.sub .plist .row .c .s em.rate,html body.sub .row .c .s em.rate{margin:0;padding:3px 10px;border-radius:var(--r-tag);background:var(--c-soft);color:var(--c-ink);font-size:var(--t2);font-weight:600;line-height:1.5}
+html body.sub .plist .row .c .s em.rate.fin,html body.sub .row .c .s em.rate.fin{background:var(--c-accbg);color:var(--c-acc)}
+html body.sub small.code{font-size:var(--t1);color:var(--c-mute);font-weight:400}
+html body.sub .aA-other{margin:var(--s6) 0 0;padding:var(--s4);border:0;border-radius:var(--r-card);background:transparent;box-shadow:inset 0 0 0 1px var(--c-line2);font-size:var(--t2);font-weight:600;color:var(--c-ink2)}
+/* 단추 */
+html body.sub .ask,html body.sub .big a{min-height:56px;border-radius:var(--r-btn);font-size:var(--t2);font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 var(--s4)}
+html body.sub .ask,html body.sub .big a.p{background:var(--c-ink)!important;color:#fff!important;box-shadow:none;border:0}
+html body.sub .big{gap:var(--s2)}
+html body.sub .big a:not(.p){background:var(--c-card);color:var(--c-ink);border:0;box-shadow:inset 0 0 0 1px var(--c-line2)}
+html body.sub a.more{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t2);font-weight:600;color:var(--c-acc)}
+/* 재고 목록 */
+html body.sub .model{margin:0 0 var(--s3)}
+html body.sub .model>button{min-height:64px;padding:var(--s4)}
+html body.sub .model.open{box-shadow:var(--sh-lift)}
+html body.sub .model.open>button{background:transparent}
+html body.sub .mname{font-size:var(--t2);font-weight:600;line-height:1.45}
+html body.sub .badge,html body.sub .model>button .badge{font-size:var(--t1);font-weight:600;border-radius:var(--r-tag);padding:2px 8px;background:var(--c-soft);color:var(--c-ink2)}
+html body.sub .combos{padding:var(--s2) var(--s4) var(--s4);border-top:1px solid var(--c-line)}
+html body.sub .ygrp h4{font-size:var(--t2);font-weight:700;margin:var(--s3) 0 var(--s2)}
+html body.sub .ext{background:var(--c-bg);border-radius:var(--r-btn);padding:var(--s3)}
+html body.sub .ext-h{font-size:var(--t2);font-weight:600}
+html body.sub .int{font-size:var(--t1);border:0;border-radius:var(--r-tag);background:var(--c-card);box-shadow:var(--sh-card);padding:4px 10px;color:var(--c-ink2)}
+/* 차종·상담·신차 쪽 */
+html body.sub .tile{margin:0 0 var(--s2);padding:var(--s4) var(--s5);min-height:72px;display:flex;flex-direction:column;justify-content:center}
+html body.sub .tile b{font-size:var(--t3);font-weight:700;letter-spacing:-.02em}
+html body.sub .tile span{font-size:var(--t1);color:var(--c-mute)}
+html body.sub .grid2{gap:var(--s3)}
+html body.sub .quick{padding:var(--s5);min-height:96px}
+html body.sub .quick b{font-size:var(--t3);margin-bottom:var(--s1)}
+html body.sub .quick span{font-size:var(--t1);color:var(--c-mute)}
+html body.sub .post{margin:0 0 var(--s2);padding:var(--s4) var(--s5)}
+html body.sub .post b{font-size:var(--t2);font-weight:600;line-height:1.5}
+html body.sub .post span{font-size:var(--t1);color:var(--c-mute)}
+html body.sub .card .row{font-size:var(--t2);padding:var(--s3) 0}
+html body.sub .card .row .n{font-size:var(--t2);font-weight:700}
+html body.sub .card .lines1>span{font-size:var(--t2);line-height:1.7;color:var(--c-ink2)}
+html body.sub .card .plist{box-shadow:none;padding:0;margin:0}
+html body.sub .card h3.yh{font-size:var(--t2);margin:var(--s4) 0 0}
+/* 아래쪽 '다른 메뉴' · 바닥 글 */
+html body.sub .next{margin:var(--s8) 0 0;padding-top:var(--s6);border-top:1px solid var(--c-line)}
+html body.sub .next p{font-size:var(--t1);font-weight:600;color:var(--c-mute);margin:0 0 var(--s3)}
+html body.sub .next div{gap:var(--s2)}
+html body.sub .next a{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s4);border-radius:var(--r-btn);background:var(--c-card);box-shadow:var(--sh-card);color:var(--c-ink2);font-size:var(--t2);font-weight:600}
+html body.sub footer.wrap{padding-top:var(--s6);padding-bottom:var(--s4);font-size:var(--t1);line-height:1.7;color:var(--c-mute)}   /* footer.wrap = 옛 'body.sub .wrap'(위·아래 0)보다 셈 */
+/* 아래 고정 상담 줄(하위 쪽 · 옛 아래 탭 자리) */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;pointer-events:none}
+.cta>div{pointer-events:auto;width:100%;max-width:430px;display:flex;gap:var(--s2);padding:var(--s3) var(--s5) calc(var(--s3) + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 -1px 0 var(--c-line)}
+.cta .btn{min-height:52px;border-radius:var(--r-btn);font-size:var(--t2);font-weight:700;border:0;box-shadow:inset 0 0 0 1px var(--c-line2);background:var(--c-card);color:var(--c-ink);flex:0 0 96px}
+.cta .btn.p{flex:1;background:var(--c-ink);color:#fff;box-shadow:none}
+.cta .btn:active{transform:scale(.98)}
+html body.has-cta .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html body.sub .chip,html body.sub .menu a,html body.sub .ask,html body.sub .big a,html body.sub .next a,html body.sub .quick,html body.sub .tile,html body.sub .post,html body.sub .model>button{transition:transform 160ms var(--ease-out),background-color 200ms ease,box-shadow 200ms ease}
+@media (prefers-reduced-motion:reduce){.cta .btn:active,.b2 .aA .aA-b:active{transform:none}}
+/* PC: 하위 쪽도 폰 틀(430) 대신 넓게 — 위 줄 = 이름 왼쪽 · 메뉴 오른쪽 한 줄 · 본문 760 가운데 */
+@media (min-width:900px){
+  html body.sub .app{max-width:none;box-shadow:none}
+  html body.sub .top{display:flex;align-items:center;gap:var(--s6);padding:0 max(var(--s6),calc((100% - 1136px) / 2));min-height:72px}
+  html body.sub .top .bar{flex:none;padding:0;min-height:72px}
+  html body.sub .menu{flex:1;justify-content:flex-end;padding:0;overflow:visible}
+  html body.sub .wrap{max-width:760px;margin-left:auto;margin-right:auto;padding-left:var(--s6);padding-right:var(--s6)}
+  html body.sub #bottom .wrap{max-width:760px}
+  html body.sub section{padding-top:var(--s8)}
+  html body.sub .chips.scroll{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:2px 0 var(--s2)}
+  html body.sub .grid2{grid-template-columns:repeat(3,1fr)}
+  .cta>div{max-width:none;justify-content:flex-end;padding-left:max(var(--s6),calc((100% - 1136px) / 2));padding-right:max(var(--s6),calc((100% - 1136px) / 2))}
+  .cta .btn{flex:0 0 160px}.cta .btn.p{flex:0 0 280px}
+}
+/* PC 아래 고정 줄 = 화면 폭 꽉(위 줄과 같은 가장자리) */
+@media (min-width:900px){.b2 .dock>div,.b2 .dock>div[style]{max-width:none;padding-left:max(var(--s6),calc((100% - 1136px) / 2));padding-right:max(var(--s6),calc((100% - 1136px) / 2))}}
+
+/* ══════════ J1206-18 차 고르기 하나(차 값·재고·차종 가이드 공통 · site.js S.pick) — 덧붙이기만 ══════════
+   1단계 고르기판 = 갈래 단추 한 줄(폭 안 · 가로 넘김 없음) + 사진 카드(폰 2열 · PC 4열) · 2단계 그 차 한 쪽 = 큰 사진 · 이름 · 다른 차 고르기(아래서 올라오는 판) · 연식 · 트림 카드
+   크기 = J1206-17 토큰(13/16/20/28/40) · 누를 곳 44 이상 · 숫자 고른 폭(tnum) */
+html body.sub .num{font-feature-settings:"tnum" 1}
+@media (min-width:900px){html body.pk main.wrap{max-width:1136px}}
+html body.pk-fam #pkH{display:none}
+html body.pk-fam section{padding-top:var(--s4)}
+/* 갈래·연식 단추(한 줄 · 같은 폭) */
+html body.sub .pk-seg{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:2px;padding:3px;margin:0 0 var(--s2);background:var(--c-soft);border-radius:var(--r-btn)}
+html body.sub .pk-seg button{min-height:44px;min-width:0;padding:0 2px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:var(--t2);font-weight:600;color:var(--c-ink2);white-space:nowrap;cursor:pointer;transition:background-color 200ms ease,box-shadow 200ms ease}
+html body.sub .pk-seg button[aria-pressed=true]{background:var(--c-card);color:var(--c-ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.06)}
+/* 고르기판 */
+html body.sub .pk-g{scroll-margin-top:128px}
+html body.sub h3.pk-gh{font-size:var(--t2);font-weight:700;color:var(--c-ink);margin:var(--s6) 0 var(--s3);letter-spacing:-.01em;line-height:1.4}
+html body.sub .pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+html body.sub .pk-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:var(--s3) var(--s4) var(--s4);border:0;border-radius:var(--r-card);background:var(--c-card);box-shadow:var(--sh-card);font:inherit;text-align:left;color:var(--c-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+html body.sub .pk-card:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-card:hover{box-shadow:var(--sh-lift)}}
+html body.sub .pk-card[aria-current]{box-shadow:inset 0 0 0 2px var(--c-ink)}
+html body.sub .pk-im{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/8;margin:0 0 var(--s3)}
+html body.sub .pk-im img{width:100%;height:100%;object-fit:contain;display:block}
+html body.sub .pk-cn{font-size:var(--t3);font-weight:700;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
+html body.sub .pk-cl{margin-top:2px;font-size:var(--t2);font-weight:500;line-height:1.4;color:var(--c-ink2);word-break:keep-all}
+html body.sub .pk-card.off .pk-cl{color:var(--c-mute)}
+html body.sub .pk-card.off .pk-im{opacity:.6}
+html body.sub .pk-sil{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:64px;border-radius:var(--r-btn);background:var(--c-soft)}
+html body.sub .pk-sil svg{width:62%;height:auto;fill:#d4d4d9}
+/* 그 차 한 쪽: 사진 · 이름 · 다른 차 고르기 */
+html body.sub .pk-hph{display:flex;align-items:center;justify-content:center;aspect-ratio:1280/497;margin:0 calc(-1 * var(--s3))}
+html body.sub .pk-hph img{width:100%;height:100%;object-fit:contain;display:block}
+html body.sub .pk-hph .pk-sil{background:transparent}
+html body.sub .pk-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin:var(--s2) 0 var(--s5)}
+html body.sub h2.pk-name{font-size:var(--t5);font-weight:700;line-height:1.15;letter-spacing:-.03em;margin:0;min-width:0;word-break:keep-all}
+html body.sub .pk-swap{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--s4);border:0;border-radius:999px;background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line2);font:inherit;font-size:var(--t2);font-weight:600;color:var(--c-ink);white-space:nowrap;cursor:pointer}
+html body.sub .pk-swap::after{content:"";width:7px;height:7px;margin-top:4px;border-left:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg)}
+html body.sub .pk-swap:active{transform:scale(.97)}
+html body.sub .pk-ys{margin-bottom:var(--s4)}
+html body.sub .pk-y1{font-size:var(--t2);font-weight:700;color:var(--c-ink);margin:0 0 var(--s3)}
+/* 트림 카드 */
+html body.sub .pk-trims{display:grid;gap:var(--s3)}
+html body.sub .pk-t{display:flex;flex-direction:column;min-width:0;padding:var(--s5) var(--s5) var(--s4);border-radius:var(--r-card);background:var(--c-card);box-shadow:var(--sh-card)}
+html body.sub .pk-ty{align-self:flex-start;margin:0 0 var(--s2);padding:2px 8px;border-radius:var(--r-tag);background:var(--c-soft);font-size:var(--t1);font-weight:600;color:var(--c-ink2)}
+html body.sub h3.pk-tn{font-size:var(--t2);font-weight:700;line-height:1.45;letter-spacing:-.01em;margin:0;color:var(--c-ink)}
+html body.sub .pk-mui{align-self:flex-start;margin-top:var(--s2)}
+html body.sub .pk-pr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s2);margin-top:var(--s3)}
+html body.sub .pk-lab{flex-basis:100%;font-size:var(--t1);color:var(--c-mute);line-height:1.4}
+html body.sub .pk-big{font-size:var(--t4);font-weight:700;letter-spacing:-.025em;line-height:1.25;color:var(--c-ink)}
+html body.sub .pk-base{font-size:var(--t1);color:var(--c-mute)}
+html body.sub .pk-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+html body.sub .pk-rates>div{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:var(--s2) var(--s3);border-radius:var(--r-btn);background:var(--c-soft)}
+html body.sub .pk-rates span{font-size:var(--t1);line-height:1.35;color:var(--c-ink2)}
+html body.sub .pk-rates b{font-size:var(--t2);font-weight:700;line-height:1.4;color:var(--c-ink)}
+html body.sub .pk-rates .fin{background:var(--c-accbg)}
+html body.sub .pk-rates .fin b{color:var(--c-acc)}
+html body.sub .pk-cond{margin:var(--s2) 0 0;font-size:var(--t1);color:var(--c-mute)}
+/* 있는 색: 동그라미만 · 누르면 이름·시트 */
+html body.sub .pk-col{margin-top:var(--s4);border-top:1px solid var(--c-line)}
+html body.sub .pk-col summary{display:flex;align-items:center;gap:var(--s3);min-height:52px;padding:var(--s2) 0;list-style:none;cursor:pointer}
+html body.sub .pk-col summary::-webkit-details-marker{display:none}
+html body.sub .pk-dots{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+html body.sub .pk-dots .sw,html body.sub .pk-cr .sw{width:24px;height:24px;flex:none;border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+html body.sub .pk-colt{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:var(--t1);font-weight:600;color:var(--c-ink2)}
+html body.sub .pk-colt::after{content:"";width:7px;height:7px;margin:-3px 2px 0 0;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform 200ms var(--ease-out)}
+html body.sub .pk-col[open] .pk-colt::after{transform:rotate(-135deg);margin-top:3px}
+html body.sub .pk-colb{display:grid;gap:var(--s3);padding:var(--s1) 0 var(--s3)}
+html body.sub .pk-cr{display:flex;align-items:flex-start;gap:var(--s3)}
+html body.sub .pk-cr>div{display:flex;flex-direction:column;min-width:0}
+html body.sub .pk-cr b{font-size:var(--t2);font-weight:600;line-height:1.5}
+html body.sub .pk-cr span{font-size:15px;line-height:1.5;color:var(--c-ink2)}
+/* 상담 · 자세히 */
+html body.sub .pk-act{display:flex;gap:var(--s2);margin-top:var(--s3)}
+html body.sub .pk-ask{flex:1;min-height:52px;border:0;border-radius:var(--r-btn);background:var(--c-ink);color:#fff;font:inherit;font-size:var(--t2);font-weight:700;cursor:pointer}
+html body.sub .pk-det{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s5);border-radius:var(--r-btn);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line2);font-size:var(--t2);font-weight:600;color:var(--c-ink)}
+html body.sub .pk-ask:active,html body.sub .pk-det:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-ask:hover{background:#000}html body.sub .pk-det:hover{background:var(--c-bg)}}
+html body.sub .pk-none{padding:var(--s5);border-radius:var(--r-card);background:var(--c-card);box-shadow:var(--sh-card)}
+html body.sub .pk-none b{display:block;font-size:var(--t3);font-weight:700}
+html body.sub .pk-none p{margin:var(--s1) 0 var(--s4);font-size:var(--t2);color:var(--c-ink2)}
+html body.sub .pk-none .pk-ask{width:100%}
+html body.sub .pk-posts{margin-top:var(--s7)}
+html body.sub h3.pk-ph3{font-size:var(--t3);margin:0 0 var(--s3)}
+html body.sub .pk-fam+#priceAsof,html body.sub .pk-fam~#priceAsof,html body.sub #pk>#priceAsof,html body.sub #pk>#stockAsof{margin:var(--s5) 0 0}
+/* 재고 검색 결과: 차종 이름(누르면 그 차 한 쪽) + 트림 카드 */
+html body.sub .pk-rh{display:flex;align-items:center;gap:8px;min-height:48px;margin:var(--s5) 0 var(--s2);padding:0;border:0;background:none;font:inherit;font-size:var(--t3);font-weight:700;color:var(--c-ink);cursor:pointer}
+html body.sub .pk-rh::after{content:"";width:8px;height:8px;border-right:2px solid var(--c-mute);border-top:2px solid var(--c-mute);transform:rotate(45deg)}
+/* 아래서 올라오는 판 */
+.pk-bg{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.42);opacity:0;visibility:hidden;transition:opacity 250ms var(--ease-out),visibility 0s linear 250ms}
+.pk-sh{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;flex-direction:column;max-width:560px;max-height:88vh;max-height:88dvh;margin:0 auto;background:var(--c-bg);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.16);transform:translateY(100%);visibility:hidden;transition:transform 250ms var(--ease-out),visibility 0s linear 250ms;font-family:var(--f)}
+html.pk-open{overflow:hidden}
+html.pk-open .pk-bg{opacity:1;visibility:visible;transition:opacity 300ms var(--ease-out)}
+html.pk-open .pk-sh{transform:none;visibility:visible;transition:transform 420ms var(--ease-drawer)}
+.pk-sh::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(0,0,0,.16)}
+.pk-shh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:68px;padding:var(--s4) var(--s3) var(--s2) var(--s5)}
+html body.sub .pk-sht{margin:0;font-size:var(--t3);font-weight:700;line-height:1.35;letter-spacing:-.02em;min-width:0}
+.pk-sht .pk-shy{display:block;font-size:var(--t1);font-weight:500;color:var(--c-mute);letter-spacing:0}
+.pk-x{position:relative;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--c-soft);cursor:pointer}
+.pk-x::before,.pk-x::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;border-radius:1px;background:var(--c-ink)}
+.pk-x::before{transform:rotate(45deg)}.pk-x::after{transform:rotate(-45deg)}
+.pk-shb{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 var(--s5) calc(var(--s6) + env(safe-area-inset-bottom))}
+.pk-shb .pk-g{scroll-margin-top:0}
+.pk-shb .pk-seg{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px var(--c-bg)}
+.pk-askb{display:grid;gap:var(--s2);padding-top:var(--s2)}
+html body.sub .pk-btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:var(--r-btn);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line2);font-size:var(--t2);font-weight:700;color:var(--c-ink)}
+html body.sub .pk-btn.p{background:var(--c-ink);color:#fff;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.pk-sh,html.pk-open .pk-sh{transition:visibility 0s;transform:none}.pk-sh{opacity:0}html.pk-open .pk-sh{opacity:1}html body.sub .pk-card:active,html body.sub .pk-ask:active{transform:none}}
+@media (min-width:900px){
+  html body.sub .pk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+  html body.sub .pk-g{scroll-margin-top:96px}
+  html body.sub .pk-seg:not(.pk-ys){max-width:560px}
+  html body.sub .pk-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:var(--s6);margin-bottom:var(--s6)}
+  html body.sub .pk-hph{margin:0}
+  html body.sub .pk-hd{flex-direction:column;align-items:flex-start;gap:var(--s4);margin:0}
+  html body.sub .pk-ys{max-width:360px}
+  html body.sub .pk-trims{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+  .pk-sh.wide{max-width:1136px}
+  .pk-sh.wide .pk-shb{padding-left:var(--s6);padding-right:var(--s6)}
+}
+/* 1차 검수 뒤(J1206-18): 카드마다 검정 단추 8개가 겹쳐 무거움 → 카드 안 상담 = 옅은 회색 · 검정은 아래 고정 줄 하나 · 자세히 = 글 단추(›) · 시트 이름 줄 안 끊김 · PC 아래쪽 폭 맞춤 */
+html body.sub .pk-t .pk-ask{background:var(--c-soft);color:var(--c-ink)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-t .pk-ask:hover{background:#e4e4e8}}
+html body.sub .pk-det{box-shadow:none;background:transparent;padding:0 var(--s2) 0 var(--s4);gap:6px}
+html body.sub .pk-det::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg)}
+html body.sub .pk-seat{font-style:normal;display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}   /* 짧은 이름은 한 덩어리 · 아주 긴 영어 원문 이름은 칸 안에서 접힘 */
+@media (min-width:900px){html body.pk #bottom .wrap{max-width:1136px}html body.pk .ask{max-width:420px}}
+html body.sub .pk-t .pk-act{margin-top:auto;padding-top:var(--s3)}   /* PC 여러 칸: 카드 높이가 달라도 단추 줄은 맨 아래에 맞춤 */
+
+/* ══════════ J1206-19 다듬기(본부 6개 + 차장님 덧붙임) — 덧붙이기만 ══════════ */
+/* 위 메뉴 = 폰에서 한 줄 4칸 같은 폭(가로 넘김 없음) · PC 는 오른쪽 한 줄 그대로 */
+html body.sub .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);overflow:visible;padding:0 var(--s4) var(--s3)}
+html body.sub .menu a{display:flex;align-items:center;justify-content:center;padding:0 2px;white-space:nowrap;min-width:0;text-align:center}
+@media (min-width:900px){html body.sub .menu{display:flex;grid-template-columns:none;gap:var(--s2);padding:0}html body.sub .menu a{padding:0 var(--s4)}}
+/* 차 고르기: 차 한 쪽에서는 검색창 숨김 */
+html body.pk-fam #q{display:none}
+/* 트림 카드 값 두 칸(현금 · 벤츠파이낸셜 할부) — 값 크게 · % 작게 */
+html body.sub .pk-pr .pk-base{font-size:var(--t1);color:var(--c-mute)}
+html body.sub .pk-rates{margin-top:var(--s2)}
+html body.sub .pk-rates:not(.two){grid-template-columns:minmax(0,1fr)}
+html body.sub .pk-rates>div{padding:var(--s3)}
+html body.sub .pk-rates>div b{font-size:var(--t3);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:2px;white-space:nowrap}
+html body.sub .pk-rates>div em{font-style:normal;font-size:var(--t1);font-weight:600;color:var(--c-ink2);line-height:1.4}
+html body.sub .pk-rates .fin em{color:var(--c-acc)}
+html body.sub .pk-rates .cash{background:var(--c-soft)}
+@media (max-width:374px){html body.sub .pk-rates>div b{font-size:18px}}
+/* 사진 없는 차: 회색 상자 대신 옅은 실루엣만(깨진 그림처럼 보이지 않게) */
+html body.sub .pk-im .pk-sil{background:transparent}
+html body.sub .pk-im .pk-sil svg{width:78%;fill:#dedee3}
+/* 바닥 기준 한 줄 */
+html body.sub footer .fasof{margin-top:var(--s2)}
+/* 고르기판 사진 칸 높이 고정(사진 크기 따라 69~81px 로 달라져 이름 줄이 들쭉날쭉하던 것) */
+html body.sub .pk-im{min-height:0;overflow:hidden;flex:none}
+html body.sub .pk-im img{max-height:100%;min-height:0}
+/* '여기 없는 차·연식은 상담으로…' = 누르는 단추처럼 보이지 않게 테 없는 회색 한 줄(누를 곳이 아님) */
+html body.sub .aA-other{box-shadow:none;background:transparent;padding:var(--s2) 0;font-weight:500;font-size:var(--t2);color:var(--c-mute)}
