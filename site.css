@@ -1475,3 +1475,86 @@ html body.sub .aA-other{box-shadow:none;background:transparent;padding:var(--s2)
 .pk-apv{display:flex;flex-direction:column;gap:16px}
 .pk-apa{display:block;border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.08)}
 .pk-apa img{display:block;width:100%;height:auto}
+
+/* ══════════ J1208-05 검수 고치기 시안(본부 12/8 · 차장님 "고칠부분 고치고 시안줘바") — 덧붙이기만 ══════════ */
+/* 4번: 꼬리 코드를 손님 말로 바꾼 줄(.cw) = 이름 아래 작은 한 줄(줄 바꿈 됨) */
+small.code.cwd,html body.sub small.code.cwd{display:block;white-space:normal;font-size:var(--t1);font-weight:500;line-height:1.45;color:var(--c-ink2);margin-top:2px}
+.pk-sht small.code.cwd{font-weight:500}
+/* 3번: 상담 판 첫 글 미리 보기 + 복사 알림 */
+.pk-askh{margin:0 0 var(--s1);padding:var(--s3) var(--s4);border-radius:var(--r-btn);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line);font-size:var(--t1);line-height:1.5;color:var(--c-ink2)}
+.pk-askh b{display:block;margin-top:var(--s1);font-size:var(--t2);font-weight:600;color:var(--c-ink);word-break:keep-all}
+.pk-toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:120;width:max-content;max-width:calc(100vw - 40px);padding:var(--s3) var(--s4);border-radius:var(--r-btn);background:var(--c-ink);color:#fff;font-family:var(--f);font-size:var(--t1);font-weight:600;line-height:1.45;text-align:center;opacity:0;transform:translate(-50%,-8px);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);pointer-events:none}
+.pk-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pk-toast,.pk-toast.on{transform:translate(-50%,0)}}
+/* 6번: 트림 카드 '가격 풀이 보기' 펼침 */
+html body.sub .pk-calc{margin-top:var(--s3);border-top:1px solid var(--c-line)}
+html body.sub .pk-calc summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;list-style:none;font-size:var(--t1);font-weight:600;color:var(--c-ink2);cursor:pointer}
+html body.sub .pk-calc summary::-webkit-details-marker{display:none}
+html body.sub .pk-calc summary::after{content:"";width:7px;height:7px;margin:-3px 4px 0 0;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform 200ms var(--ease-out)}
+html body.sub .pk-calc[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+html body.sub .pk-cl2{display:grid;gap:var(--s1);padding:0 0 var(--s2)}
+html body.sub .pk-cl2>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font-size:15px;line-height:1.5;color:var(--c-ink2)}
+html body.sub .pk-cl2>div b{flex:none;font-weight:600;color:var(--c-ink)}
+html body.sub .pk-cl2>div.tot{padding:var(--s1) 0 var(--s2);border-bottom:1px dashed var(--c-line2);color:var(--c-ink);font-weight:600}
+html body.sub .pk-cl2>div.tot b{font-weight:700}
+html body.sub .pk-cl2>div.fin b{color:var(--c-acc)}
+html body.sub .pk-cl2>div.tot.fin{border-bottom:0}
+html body.sub .pk-cln{margin:var(--s1) 0 0;font-size:var(--t1);line-height:1.5;color:var(--c-mute)}
+/* 2번: 옵션표 판 = 누를 수 있는 그림(오른쪽 아래 '크게 보기') · 크게 보기 판 */
+.pk-aph{margin:0;font-size:var(--t1);color:var(--c-mute)}
+button.pk-apa{position:relative;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;font:inherit}
+.pk-apz{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:rgba(17,17,17,.82);color:#fff;font-size:var(--t1);font-weight:700}
+.pk-apz::before{content:"";width:12px;height:12px;border:2px solid currentColor;border-radius:50%;box-sizing:border-box}
+html.pk-zopen{overflow:hidden}
+.pk-zoom{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#1b1b1d;color:#fff;font-family:var(--f)}
+.pk-zoom[hidden]{display:none}
+.pk-zh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:60px;padding:calc(var(--s2) + env(safe-area-inset-top)) var(--s3) var(--s2) var(--s5)}
+.pk-zt{font-size:var(--t2);font-weight:700;line-height:1.35;min-width:0;word-break:keep-all}
+.pk-zoom .pk-x{background:rgba(255,255,255,.14)}
+.pk-zoom .pk-x::before,.pk-zoom .pk-x::after{background:#fff}
+.pk-zs{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;background:#fff}
+.pk-zs img{display:block;width:100%;max-width:none;height:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pk-zh2{flex:none;margin:0;padding:var(--s2) var(--s5) 0;font-size:13px;color:#c8c8cc;text-align:center;transition:opacity .5s}
+.pk-zh2.off{opacity:0}   /* 본부 12/8: 처음 한 번만 3초 보이고 사라짐 */
+.pk-zf{flex:none;display:grid;grid-template-columns:56px 1fr 56px;gap:var(--s2);padding:var(--s2) var(--s5) calc(var(--s3) + env(safe-area-inset-bottom))}
+.pk-zb{min-height:48px;border:0;border-radius:var(--r-btn);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:22px;font-weight:700;cursor:pointer}
+.pk-zb.pk-zfit{font-size:var(--t2)}
+.pk-zb:disabled{opacity:.35;cursor:default}
+.pk-zb:active{transform:scale(.97)}
+@media (min-width:900px){.pk-zs{margin:0 auto;width:min(100%,900px)}.pk-zf{width:min(100%,520px);margin:0 auto}}
+/* 1번: 시안 표시 '뺄까'(본부 확인용 · benzyoo.kr 에서는 붙지 않음) */
+.menu a.draft-q{position:relative}
+.menu a.draft-q::after{content:"뺄까?";position:absolute;top:-6px;right:-2px;padding:1px 6px;border-radius:999px;background:#d93025;color:#fff;font-size:11px;font-weight:700;line-height:1.5;pointer-events:none}
+/* 5번: 홈 '자세히'(차 한 대 · 트림 목록) 위 = 차 고르기와 같은 머리(사진·이름 + 메뉴 4칸) · 차 이름 = 차 고르기와 같은 글씨(고딕 굵게) · 아래 고정 = 카톡 상담 + 전화하기 */
+.ptop{display:none}
+body.b2.pk-pick #app>.top{display:none}
+body.b2.pk-pick>.ptop{display:block;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);box-shadow:0 1px 0 var(--c-line);color:var(--c-ink);font-family:var(--f)}
+.ptop .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:var(--s3) var(--s5) var(--s2)}
+.ptop .bar a.nm{display:flex;align-items:center;gap:var(--s2) var(--s3);min-height:44px;font-size:var(--t2);font-weight:700;white-space:nowrap;text-decoration:none;color:var(--c-ink)}
+.ptop .bar a.nm img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:var(--c-soft)}
+.ptop .bar a.nm b{font-weight:700}
+.ptop .bar a.nm span{font-size:var(--t1);font-weight:400;color:var(--c-mute)}
+.ptop .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);padding:0 var(--s4) var(--s3)}
+.ptop .menu a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 2px;border-radius:var(--r-btn);background:var(--c-soft);color:var(--c-ink2);font-size:var(--t2);font-weight:600;text-decoration:none;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.ptop .menu a[aria-current=page]{background:var(--c-ink);color:#fff}
+.ptop .menu a:active{transform:scale(.97)}
+@media (min-width:900px){
+  body.b2.pk-pick>.ptop{display:flex;align-items:center;gap:var(--s6);min-height:72px;padding:0 max(var(--s6),calc((100% - 1136px) / 2))}
+  .ptop .bar{flex:none;padding:0;min-height:72px}
+  .ptop .menu{display:flex;flex:1;justify-content:flex-end;gap:var(--s2);padding:0}
+  .ptop .menu a{padding:0 var(--s4)}
+}
+.b2 #app .name2,.b2 #app .fname{font-family:var(--f);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.b2 #app .name2{font-size:var(--t4)}
+.b2 #app .fname{font-size:var(--t5)}
+.b2 #app .crumb.pk-back{color:var(--c-ink);font-weight:600}
+.b2 .list2 .rowb.qd b{color:var(--c-ink)}
+/* 7번: 출고 길잡이(delivery.html) = 번호 3단계 세로 줄 */
+html body.sub .dv{list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;gap:0}
+html body.sub .dv-s{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s3);padding-bottom:var(--s6)}
+html body.sub .dv-s:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--c-line2)}
+html body.sub .dv-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c-ink);color:#fff;font-size:var(--t2);font-weight:700}
+html body.sub .dv-b{min-width:0;padding-top:6px}
+html body.sub .dv-b h3{margin:0 0 var(--s2);font-size:var(--t3);font-weight:700;line-height:1.3}
+html body.sub .dv-b p{margin:0 0 var(--s2);font-size:var(--t2);line-height:1.6;color:var(--c-ink2)}
+html body.sub .dv-b .post{margin-top:var(--s2)}

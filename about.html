@@ -11,7 +11,7 @@
 <meta property="og:title" content="유현종 차장 소개 · 상담">
 <meta property="og:description" content="차종 고르기부터 출고까지 — 상담 방법 안내">
 <meta property="og:image" content="https://benzyoo.kr/img/og.jpg">
-<link rel="stylesheet" href="site.css?v=1208f">
+<link rel="stylesheet" href="site.css?v=1208g">
 </head>
 <body class="sub" ontouchstart=""><div class="app">
 <main class="wrap">
@@ -33,6 +33,7 @@
       <!-- J1206-19: 차 값·재고 = '차 고르기' 하나 · 차종 가이드 = '모든 차종'(메뉴 이름과 같게) · 안쪽 말('평일 아침 회사 전산에서 확인한 값') 뺌 -->
       <a class="quick" href="price.html"><b>차 고르기</b><span>정가 · 이달 할인</span></a>
       <a class="quick" href="models.html"><b>모든 차종</b><span>전체 차종 · 관련 글</span></a>
+      <a class="quick" href="delivery.html" data-track="delivery"><b>출고 길잡이</b><span>계약부터 출고 뒤까지</span></a><!-- J1208-05 7번 -->
       <a class="quick" data-track="manual" href="https://manual.benzyoo.kr/" target="_blank" rel="noopener"><b>사용 설명서</b><span>차종별 기능 사용법</span></a>
       <a class="quick" data-track="blog" href="https://blog.naver.com/guswhd82" target="_blank" rel="noopener"><b>블로그</b><span>색상 360도 · 출고 이야기</span></a>
       <a class="quick" id="ytQuick" data-track="youtube" href="#" target="_blank" rel="noopener" hidden><b>유튜브</b><span>벤츠 유차장 채널 보기</span></a>
@@ -50,11 +51,11 @@
 </main>
 <div id="bottom"></div>
 </div>
-<script src="site.js?v=1208f"></script>
+<script src="site.js?v=1208g"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$; S.chrome('about.html');
-  $('smsBtn').href = S.sms('상담 신청: 관심 차종·색상·희망 시기를 남겨 주세요.');
+  $('smsBtn').href = S.sms('안녕하세요, 상담 원합니다.\n관심 차종: \n희망 시기: ');   // J1208-05 3번: 첫 글 = 손님 말(옛 '상담 신청: 관심 차종·색상·희망 시기를 남겨 주세요.')
   // 12/6 본부(차장님 "댓수는 적지말구" 결): '지금까지' 글·영상 편수 칸 안 띄움(#numbers 는 숨긴 채 둠 · 되살리기 = _보관_1206\문구전\about.html)
   S.getJSON('videos.json').then(function (d) { if (d.채널) { $('ytQuick').href = d.채널; $('ytQuick').hidden = false; } }).catch(function () {});
 })();

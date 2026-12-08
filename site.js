@@ -37,13 +37,29 @@
 
   // J1206-15 쉬운 말 4번: 차 이름 안 코드·기호(괄호 부분 "(KR9)" "(MY27 초기 생산분)" · "®" 붙은 낱말 "AIRMATIC®")만 <small class="code"> 로 감싸 작게·회색 — 글자는 그대로(지우거나 바꾸지 않음 · 뜻 안 지어냄)
   //   S.nameEl(태그, 클래스, 이름) = 새 요소 · S.nameEl(있는 요소, null, 이름) = 그 요소를 비우고 채움
+  // J1208-05 4번(차장님 12/8 "(KR9)·MY27 초기 생산분 같은 말 손님 말로"): 꼬리 코드 → 손님 말(글자 바꾸기만 · 값·이름 본체는 그대로)
+  //   본부 12/8: KR9 '등' 넣음(엔지니어링 패키지도 빠짐 · 504줄) · KR7 '포함 사양' 뺌(팩트시트에 KR7이 그것들을 포함한다는 줄 없음 · 근거 없으면 안 씀)
+  //   E 450 KR9 = _시스템\_팩트시트_E클래스.md 492·504·520줄(제품정보 v4 · 9/30 가격표 · 'KR9 = 에어 서스펜션·리어 액슬 스티어링 빠진 사양') · 'AIRMATIC®' = 에어 서스펜션 · 그 밖 (KRn) = 안 보임(손님에게 뜻 없는 전산 번호)
+  S.CODEWORD = { 'E 450 4MATIC AMG Line (KR9)': '에어 서스펜션·뒷바퀴 조향 등이 빠진 사양','(MY27 초기 생산분)': '2027년식 첫 생산분', 'AIRMATIC®': '에어 서스펜션 포함' };
+  S.codeWord = function (name, code) { var w = S.CODEWORD[String(name || '')]; if (w != null && /^\(KR\d+\)$/.test(code)) return w; if (S.CODEWORD[code] != null) return S.CODEWORD[code]; return /^\(KR\d+\)$/.test(code) ? '' : null; };   // '' = 안 보임 · null = 원래 글자 그대로
+  S.plainName = function (name) { var s = String(name || ''), out = s.replace(/\s*(\([^()]*\)|[^\s()]*®)/g, function (m0, code) { var w = S.codeWord(s, code); return w == null ? m0 : w ? ' (' + w + ')' : ''; }); return out.replace(/\s+/g, ' ').trim(); };   // 문자·카톡 첫 글용 한 줄
   S.nameEl = function (tag, cls, name) {
     var e = typeof tag === 'string' ? el(tag, cls) : tag, s = String(name == null ? '' : name), re = /\([^()]*\)|[^\s()]*®/g, at = 0, m;
     if (typeof tag !== 'string') e.textContent = '';
-    while ((m = re.exec(s))) { if (m.index > at) e.appendChild(document.createTextNode(s.slice(at, m.index))); e.appendChild(el('small', 'code', m[0])); at = m.index + m[0].length; }
+    while ((m = re.exec(s))) { if (m.index > at) e.appendChild(document.createTextNode(s.slice(at, m.index))); var w = S.codeWord(s, m[0]); if (w !== '') e.appendChild(el('small', 'code' + (w ? ' cwd' : ''), w || m[0])); at = m.index + m[0].length; }
     if (at < s.length) e.appendChild(document.createTextNode(s.slice(at)));
     return e;
   };
+  // J1208-05 3번(차장님 12/8 "보던 차 이름이 첫 글에 자동으로"): 카톡 오픈채팅 주소는 글 미리 채우기를 못 함 → 누르면 첫 글을 복사해 두고 카톡을 엶 + 짧은 알림('붙여넣기만 하세요')
+  //   S.askText(차 이름, 연식) = 손님 말 첫 글 · S.copyText(글) = 복사(실패해도 카톡은 그대로 열림) · S.kakaoCopy(a, 글 함수) = 그 단추에 붙임
+  S.askText = function (name, yy) { var n = S.plainName(name); return n ? '안녕하세요, ' + n + (yy ? ' ' + yy : '') + ' 상담 원합니다.' : ''; };
+  S.copyText = function (t) {
+    function old() { var ta = el('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(old); return true; } return old();
+  };
+  S.toast = function (m) { var x = el('div', 'pk-toast', m); x.setAttribute('role', 'status'); document.body.appendChild(x); x.getBoundingClientRect(); x.classList.add('on'); setTimeout(function () { x.classList.remove('on'); setTimeout(function () { x.remove(); }, 300); }, 2600); };
+  S.kakaoCopy = function (a, getText) { a.addEventListener('click', function () { var t = getText && getText(); if (!t) return; S.copyText(t); S.toast('첫 글을 복사했어요 · 카톡 창에 붙여넣기만 하세요'); }); return a; };
+  S.ctaText = function () { return ''; };   // 아래 고정 '카톡 상담'이 복사할 글(차 고르기·자세히 화면이 바꿔 넣음)
   // J1206-15 쉬운 말 5번: 차종 칩 밑 설명 = 홈 index.html 의 GROUPS(차 분류 표 · 147줄) 값 그대로 옮김(새 분류 안 만듦 · 홈 표를 고치면 여기도) · 표에 없으면 설명 없음
   S.GROUPS = [['세단', /^(A|C|E|S|V)클래스$|^CLA$|^CLE$/], ['SUV', /^G클래스$|^GL/], ['전기차', /^EQ|일렉트릭/], ['쿠페·AMG', /AMG GT|^SL$/]];
   S.kind = function (fam) { for (var i = 0; i < S.GROUPS.length; i++) if (S.GROUPS[i][1].test(fam)) return S.GROUPS[i][0]; return null; };
@@ -152,18 +168,28 @@
 
   // 블로그 글
   S.allPosts = function (d) { var out = [], seen = {}; (d.차종 || []).forEach(function (c) { (c.글 || []).forEach(function (p) { if (!seen[p.주소]) { seen[p.주소] = 1; out.push(p); } }); }); (d.소식 || []).forEach(function (p) { if (!seen[p.주소]) { seen[p.주소] = 1; out.push(p); } }); return out.sort(function (a, b) { return a.날짜 < b.날짜 ? 1 : -1; }); };
-  S.news = function (d, n) { var list = d.소식 && d.소식.length ? d.소식 : S.allPosts(d).filter(function (p) { return /신차|사전계약|사전예약|출시|런칭|신형|페이스리프트/.test(p.제목); }); return list.slice(0, n || 6); };
+  // J1208-05 7번: 출고 안내 글(임시번호판·검수·출고 · 값 글 '번호판까지 얼마'는 아님) = 출고 길잡이(delivery.html)로 · '신차' 소식에서는 뺌
+  S.isDelivery = function (p) { var t = String(p && p.제목 || ''); return /임시번호판|검수|출고/.test(t) && !/가격|얼마/.test(t); };
+  S.news = function (d, n) { var list = d.소식 && d.소식.length ? d.소식 : S.allPosts(d).filter(function (p) { return /신차|사전계약|사전예약|출시|런칭|신형|페이스리프트/.test(p.제목); }); return list.filter(function (p) { return !S.isDelivery(p); }).slice(0, n || 6); };
+  S.dayKo = function (s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' : String(s || ''); };
   S.monthly = function (d) { return S.allPosts(d).filter(function (p) { return /이달|이번 달|월 구매|구매 가이드|구매 전략/.test(p.제목); }); };
-  S.postCard = function (p, kind) { var a = S.a(p.주소, 'post', null, kind || 'post'); a.appendChild(el('b', '', p.제목)); a.appendChild(el('span', '', p.날짜)); return a; };
+  S.postCard = function (p, kind) { var a = S.a(p.주소, 'post', null, kind || 'post'); a.appendChild(el('b', '', p.제목)); a.appendChild(el('span', '', S.dayKo(p.날짜))); return a; };   // J1208-05: 날짜 '2026-12-03' → '12월 3일'
   S.famPosts = function (d, fam) { var k = S.famKey(fam); return (d.차종 || []).filter(function (c) { var n = S.famKey(c.이름); return n === k || n.indexOf(k) === 0; }); };
 
   // 공통 틀: 위 머리 + 메뉴 + 아래 탭 + '다음에 볼 것' + 바닥
+  // J1208-05 5번: 위 머리(사진·이름 + 메뉴 4칸)를 따로 만드는 함수 — 차 고르기 쪽(S.chrome)과 홈 '자세히' 화면(index.html)이 같이 씀
+  //   '뺄까' 표시(J1208-05 · 본부 확인용 시안 표시 · 손님 화면 아님): 주소가 benzyoo.kr 이 아닐 때(시안·내 PC)만 '모든 차종' 메뉴에 붙음 → 올린 사이트엔 절대 안 보임 · 지우기 = 아래 DRAFT 줄
+  S.topBar = function (current, cls) {
+    var top = el('div', cls || 'top'), bar = el('div', 'bar'), nm = S.a('index.html', 'nm', null), ph = el('img'); ph.src = 'img/me.webp'; ph.alt = ''; ph.width = 32; ph.height = 32; ph.onerror = function () { this.remove(); }; nm.appendChild(ph); nm.appendChild(el('b', '', S.name)); nm.appendChild(el('span', '', S.org)); bar.appendChild(nm);
+    if (S.bottomTabs) bar.appendChild(S.a(S.kakao, 'k', '카톡 상담하기', 'kakao'));   /* J1206-15 7번: 단추 글 = 동사 */ top.appendChild(bar);
+    var DRAFT = !/(^|\.)benzyoo\.kr$/.test(location.hostname);
+    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); if (DRAFT && p[0] === 'models.html') { a.classList.add('draft-q'); a.title = '본부 확인: 차 고르기와 합칠까(뺄까)'; } menu.appendChild(a); }); top.appendChild(menu);
+    return top;
+  };
   S.chrome = function (current) {
     var app = document.querySelector('.app') || document.body;
     // J1206-17 디자인: 위 = 길 찾기만(사진·이름 + 메뉴) · 카톡 단추는 아래 고정 상담 줄로 옮김(같은 주소·같은 글) · 옛 아래 탭은 S.bottomTabs=true 면 되살아남
-    var top = el('div', 'top'), bar = el('div', 'bar'), nm = S.a('index.html', 'nm', null), ph = el('img'); ph.src = 'img/me.webp'; ph.alt = ''; ph.width = 32; ph.height = 32; ph.onerror = function () { this.remove(); }; nm.appendChild(ph); nm.appendChild(el('b', '', S.name)); nm.appendChild(el('span', '', S.org)); bar.appendChild(nm);
-    if (S.bottomTabs) bar.appendChild(S.a(S.kakao, 'k', '카톡 상담하기', 'kakao'));   /* J1206-15 7번: 단추 글 = 동사 */ top.appendChild(bar);
-    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); menu.appendChild(a); }); top.appendChild(menu);
+    var top = S.topBar(current), menu = top.querySelector('.menu');
     app.insertBefore(top, app.firstChild);
     var cur = menu.querySelector('[aria-current]'); if (cur) menu.scrollLeft = Math.max(0, cur.offsetLeft - 60);
     var bottom = $('bottom') || app.appendChild(el('div'));
@@ -174,7 +200,7 @@
     bottom.appendChild(ft);
     if (!S.bottomTabs) {   // J1206-17: 아래 고정 상담 줄 하나(Tesla 꼴) = 카톡 상담하기(검정) + 전화 — 위 메뉴와 겹치는 아래 탭 대신
       var cta = el('div', 'cta'), cin = el('div'); cta.setAttribute('aria-label', '상담');
-      cin.appendChild(S.a(S.kakao, 'btn p', '카톡 상담', 'kakao')); cin.appendChild(S.a('tel:' + S.tel, 'btn', '전화하기', 'tel'));
+      cin.appendChild(S.kakaoCopy(S.a(S.kakao, 'btn p', '카톡 상담', 'kakao'), function () { return S.ctaText(); })); cin.appendChild(S.a('tel:' + S.tel, 'btn', '전화하기', 'tel'));   // J1208-05 3번: 차를 보고 있으면 그 차 첫 글 복사
       cta.appendChild(cin); document.body.appendChild(cta); document.body.classList.add('has-cta'); return;
     }
     var tabs = el('nav', 'tabs'), tin = el('div'); tabs.setAttribute('aria-label', '아래 탭');
@@ -270,7 +296,7 @@
     tt.id = 'pkSheetT'; x.setAttribute('aria-label', '닫기'); sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-labelledby', 'pkSheetT'); sh.setAttribute('aria-hidden', 'true');
     hd.appendChild(tt); hd.appendChild(x); sh.appendChild(hd); sh.appendChild(bd); document.body.appendChild(bg); document.body.appendChild(sh);
     bg.addEventListener('click', closeSheet); x.addEventListener('click', closeSheet);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('pk-open')) closeSheet(); });
+    document.addEventListener('keydown', function (e) { if (!document.documentElement.classList.contains('pk-open') || (ZM && !ZM.z.hidden)) return; if (e.key === 'Escape') closeSheet(); else if (e.key === 'Tab') trap(sh, e); });   // J1208-05 2번: Tab 은 판 안에서만 돎
     bd.addEventListener('scroll', function () { if (SH.spy) SH.spy(); }, { passive: true });
     SH = { bg: bg, sh: sh, tt: tt, bd: bd, x: x, spy: null }; return SH;
   }
@@ -284,6 +310,58 @@
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
   S.pickClose = closeSheet;
+  function trap(box, e) {   // Tab 초점이 box 밖으로 안 나가게(처음 ↔ 끝 돌기)
+    var f = [].filter.call(box.querySelectorAll('a[href],button:not([disabled]),input,summary,[tabindex]:not([tabindex="-1"])'), function (x) { return x.offsetWidth || x.offsetHeight; }); if (!f.length) return;
+    var a = f[0], z = f[f.length - 1]; if (e.shiftKey && (document.activeElement === a || !box.contains(document.activeElement))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (document.activeElement === z || !box.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
+  }
+  // ── J1208-05 2번(차장님 12/8 '옵션표 폰에서 손가락으로 확대·이동'): 옵션표 크게 보기 = 화면 가득 판 · 두 손가락 벌리기/모으기 · 두 번 누르기 · −/+ 단추 · 손가락으로 밀어 이동 · Esc·닫기 · 사이트 밖(그림 파일 새 창)으로 안 나감 ──
+  var ZM = null;
+  function zoomEl() {
+    if (ZM) return ZM;
+    var z = el('div', 'pk-zoom'), hd = el('div', 'pk-zh'), tt = el('b', 'pk-zt'), x = btn('pk-x pk-zx'), sc = el('div', 'pk-zs'), im = el('img'), ft = el('div', 'pk-zf'), mi = btn('pk-zb', '−'), fit = btn('pk-zb pk-zfit', '화면에 맞춤'), pl = btn('pk-zb', '+');
+    z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', '옵션표 크게 보기'); z.hidden = true;
+    x.setAttribute('aria-label', '닫기'); mi.setAttribute('aria-label', '작게 보기'); pl.setAttribute('aria-label', '크게 보기'); im.alt = ''; im.draggable = false;
+    hd.appendChild(tt); hd.appendChild(x); sc.appendChild(im); ft.appendChild(mi); ft.appendChild(fit); ft.appendChild(pl);
+    var hint = el('p', 'pk-zh2', '두 손가락으로 벌리면 커집니다'); hint.hidden = true;   // 본부 12/8: 처음 열 때 한 번만 작게 보이고 사라짐
+    z.appendChild(hd); z.appendChild(sc); z.appendChild(hint); z.appendChild(ft); document.body.appendChild(z);
+    ZM = { z: z, tt: tt, sc: sc, im: im, k: 1, from: null, hint: hint };
+    function set(k, cx, cy) {   // cx·cy = 판 안 손가락 자리(그 자리를 기준으로 커짐)
+      k = Math.max(1, Math.min(4, k)); var o = ZM.k; if (cx == null) { cx = sc.clientWidth / 2; cy = sc.clientHeight / 2; }
+      var px = (sc.scrollLeft + cx) / o, py = (sc.scrollTop + cy) / o; ZM.k = k; im.style.width = (k * 100) + '%';
+      sc.scrollLeft = px * k - cx; sc.scrollTop = py * k - cy; mi.disabled = k <= 1; pl.disabled = k >= 4; z.classList.toggle('in', k > 1.01);
+    }
+    ZM.set = set;
+    mi.addEventListener('click', function () { set(ZM.k / 1.5); }); pl.addEventListener('click', function () { set(ZM.k * 1.5); }); fit.addEventListener('click', function () { set(1); sc.scrollTop = 0; });
+    x.addEventListener('click', closeZoom);
+    // 두 손가락 = 확대 · 한 손가락 = 판 스크롤(브라우저 기본) · 두 번 누르기 = 1 ↔ 2.5배
+    var pinch = null, lastTap = 0;
+    function mid(t, r) { return [(t[0].clientX + t[1].clientX) / 2 - r.left, (t[0].clientY + t[1].clientY) / 2 - r.top]; }
+    function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    sc.addEventListener('touchstart', function (e) { if (e.touches.length === 2) { pinch = { d: dist(e.touches), k: ZM.k }; e.preventDefault(); } }, { passive: false });
+    sc.addEventListener('touchmove', function (e) { if (pinch && e.touches.length === 2) { e.preventDefault(); var r = sc.getBoundingClientRect(), m = mid(e.touches, r); set(pinch.k * dist(e.touches) / pinch.d, m[0], m[1]); } }, { passive: false });
+    sc.addEventListener('touchend', function (e) {
+      if (pinch) { if (e.touches.length < 2) pinch = null; lastTap = 0; return; }
+      if (e.changedTouches.length !== 1 || e.touches.length) return; var now = Date.now(), t = e.changedTouches[0], r = sc.getBoundingClientRect();
+      if (now - lastTap < 320) { e.preventDefault(); set(ZM.k > 1.5 ? 1 : 2.5, t.clientX - r.left, t.clientY - r.top); lastTap = 0; } else lastTap = now;
+    });
+    sc.addEventListener('dblclick', function (e) { var r = sc.getBoundingClientRect(); set(ZM.k > 1.5 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); });
+    sc.addEventListener('wheel', function (e) { if (!e.ctrlKey) return; e.preventDefault(); var r = sc.getBoundingClientRect(); set(ZM.k * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    document.addEventListener('keydown', function (e) {
+      if (z.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeZoom(); }
+      else if (e.key === 'Tab') trap(z, e);
+      else if (e.key === '+' || e.key === '=') set(ZM.k * 1.5); else if (e.key === '-') set(ZM.k / 1.5);
+    }, true);
+    return ZM;
+  }
+  function openZoom(src, title, from) {
+    var Z = zoomEl(); Z.from = from || document.activeElement; Z.tt.textContent = title || '옵션표'; Z.im.alt = (title || '') + ' 옵션표'; Z.im.src = src; Z.z.hidden = false; document.documentElement.classList.add('pk-zopen');
+    Z.set(1); Z.sc.scrollTop = 0; Z.sc.scrollLeft = 0; setTimeout(function () { try { Z.z.querySelector('.pk-zx').focus({ preventScroll: true }); } catch (e) {} }, 30);
+    var seen = true; try { seen = localStorage.getItem('pkZHint') === '1'; localStorage.setItem('pkZHint', '1'); } catch (e) { seen = !!Z.hintDone; }
+    Z.hintDone = true; Z.hint.hidden = seen; Z.hint.classList.remove('off');
+    if (!seen) setTimeout(function () { Z.hint.classList.add('off'); setTimeout(function () { Z.hint.hidden = true; }, 600); }, 3000);
+  }
+  function closeZoom() { if (!ZM || ZM.z.hidden) return; ZM.z.hidden = true; document.documentElement.classList.remove('pk-zopen'); if (ZM.from && document.contains(ZM.from)) try { ZM.from.focus({ preventScroll: true }); } catch (e) {} }
 
   S.pick = function (o) {
     var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
@@ -332,9 +410,11 @@
     }
     // ── 이 차 상담하기: 카톡 · 문자(차 이름 담김) · 전화 — 주소·번호는 S.kakao · S.tel 그대로 ──
     function openAsk(name, yy) {
-      var b = el('div', 'pk-askb'), t = el('span'); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
-      b.appendChild(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'));
-      b.appendChild(S.a(S.sms('상담 신청: ' + name + (yy ? ' ' + yy : '') + ' · 원하는 색 · 희망 시기를 남겨 주세요.'), 'pk-btn', '문자로 상담 요청하기', 'sms'));
+      var b = el('div', 'pk-askb'), t = el('span'), first = S.askText(name, yy); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
+      // J1208-05 3번: 카톡 = 첫 글 복사 + 카톡 열기(오픈채팅 주소는 글 미리 넣기 못 함) · 문자 = 첫 글이 손님 말로 들어감(옛 '상담 신청: … 원하는 색 · 희망 시기를 남겨 주세요.' = 우리 말이 손님 이름으로 나가던 것)
+      var hint = el('p', 'pk-askh'); hint.appendChild(el('span', '', '카톡을 누르면 이 첫 글이 복사됩니다 · 붙여넣기만 하세요')); hint.appendChild(el('b', '', first)); b.appendChild(hint);
+      b.appendChild(S.kakaoCopy(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'), function () { return first; }));
+      b.appendChild(S.a(S.sms(first + '\n희망 시기: '), 'pk-btn', '문자로 상담 요청하기', 'sms'));
       b.appendChild(S.a('tel:' + S.tel, 'pk-btn', '전화하기', 'tel'));
       openSheet(t, b, false);
     }
@@ -348,6 +428,19 @@
       names.forEach(function (n) { dots.appendChild(S.swatch(n)); }); sm.appendChild(dots); sm.appendChild(el('span', 'pk-colt', '색상·시트 보기')); sm.setAttribute('aria-label', '있는 색 ' + names.join(', ') + ' · 색 이름과 시트 보기');
       names.forEach(function (n) { var row = el('div', 'pk-cr'), tx = el('div'); row.appendChild(S.swatch(n)); tx.appendChild(el('b', '', n)); if (ext[n].length) { var se = el('span', '', '시트 '); S.intSort(ext[n]).forEach(function (s, k) { if (k) se.appendChild(document.createTextNode(' · ')); se.appendChild(el('i', 'pk-seat', s)); }); tx.appendChild(se); }   /* 시트 이름 하나는 줄에서 안 끊김 */ row.appendChild(tx); body.appendChild(row); });
       d.appendChild(sm); d.appendChild(body); return d;
+    }
+    // J1208-05 6번(차장님 12/8 '가격 풀이 펼침'): 정가 → 이달 할인 → 벤츠파이낸셜 → 기준 날짜를 영수증처럼 한 줄씩
+    //   값 = 홈 '자세히' 화면 '가격 내역 보기'(index.html renderDetail line())와 같은 수식·같은 값만(정가 · −할인액 = 정가 − 현금가 · −(현금가 − 할부가)) · 날짜 = cars.json 기준.재고(바닥 'M월 D일 기준'과 같음) · 조건 끝 = promo.json 유효기간(자세히 'M월 D일까지 조건'과 같음) · 새 숫자 없음
+    function calcBox(r, x, k) {
+      var d = el('details', 'pk-calc'), sm = el('summary', '', '가격 풀이 보기'), ls = el('div', 'pk-cl2'), mo = P.D.promo && P.D.promo.월 ? parseInt(P.D.promo.월.slice(5), 10) + '월' : '이달', cash0 = S.after(r.가격, x.할인율);
+      function ln(a, b, cls) { var q = el('div', cls || ''); q.appendChild(el('span', '', a)); q.appendChild(el('b', 'num', b)); ls.appendChild(q); }
+      ln('정가 (권장 소비자가격)', S.man(r.가격));
+      ln(mo + ' 할인 ' + x.할인율 + '%', '−' + S.man(r.가격 - cash0));
+      ln('현금 구매', S.man(cash0), 'tot');
+      if (k && k.금융최종가) { ln('벤츠파이낸셜 할부 이용 시 ' + k.금융할인율 + '% 더', '−' + S.man(cash0 - k.금융최종가)); ln('벤츠파이낸셜 할부', S.man(k.금융최종가), 'tot fin'); }
+      var day = S.asofDay(P.D.cars.기준 && P.D.cars.기준.재고), end = P.D.promo && P.D.promo.유효기간 ? S.asofDay(P.D.promo.유효기간) : '';
+      var nt = [day ? day + ' 기준' : '', end ? end + '까지 조건' : '', k && k.금융최종가 ? '벤츠파이낸셜은 심사 후' : '', '등록비 별도'].filter(Boolean).join(' · ');
+      ls.appendChild(el('p', 'pk-cln', nt)); d.appendChild(sm); d.appendChild(ls); return d;
     }
     function cell(a, b, cls) { var c = el('div', cls || ''); c.appendChild(el('span', '', a)); c.appendChild(el('b', 'num', b)); return c; }
     // 트림 카드: 이름 → 값(현금가 · 정가 작게) → 할인 % 두 칸 → 있는 색 → 이 차 상담하기 · 자세히
@@ -367,6 +460,7 @@
         else rt.classList.remove('two');
         c.appendChild(rt);
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
+        c.appendChild(calcBox(r, x, k));
       }
       var cl = S.NOCOLOR ? null : colors(rs); if (cl) c.appendChild(cl);   // J1208-02 고침(차장님 12/8 '가격나오는디자인에서 색깔부분만 빼라') · 되살리기 = NOCOLOR false
       var ap = apOf(r.모델, r.연식); if (ap) { var ab = btn('pk-ap', '옵션표 보기');   /* 12/8 차장님 '옵션표 보기로 변경' */ ab.setAttribute('aria-haspopup', 'dialog'); ab.addEventListener('click', function () { openAp(r.모델, yy, ap); }); c.appendChild(ab); }   // J1208-03: 그 트림·그 연식 어프로치 쪽이 있을 때만
@@ -379,10 +473,12 @@
     function apKey(s) { return String(s || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(); }
     function apOf(name, y) { var A = P.D && P.D.AP, l = A && A[apKey(name)]; if (!l) return null; l = l.filter(function (x) { return x.연식 === y; }); return l.length ? l : null; }
     function openAp(name, yy, list) {
-      var b = el('div', 'pk-apv');
-      list.forEach(function (x) { var a = el('a', 'pk-apa'); a.href = x.그림; a.target = '_blank'; a.rel = 'noopener'; var im = el('img'); im.src = x.그림; im.alt = apKey(name) + ' 옵션표'; im.decoding = 'async'; a.appendChild(im); b.appendChild(a); });
+      var b = el('div', 'pk-apv'), ttl = S.plainName(name) + (yy ? ' · ' + yy : '');
+      // J1208-05 2번: 옛 = 그림 누르면 그림 파일만 새 창(사이트 밖) → 누르면 같은 창 안 크게 보기(손가락 확대·이동)
+      b.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.'));
+      list.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (list.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); b.appendChild(a); });
       var ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(name, yy); }); b.appendChild(ask);
-      openSheet(apKey(name) + (yy ? ' · ' + yy : ''), b, true);
+      openSheet(ttl, b, true);
     }
     function sortRows(a, b) { var x = cash(a), y = cash(b); if (x == null && y != null) return 1; if (y == null && x != null) return -1; return (x || 0) - (y || 0) || (a.모델 < b.모델 ? -1 : 1); }
     // ── 2단계: 그 차 한 쪽 ──
@@ -428,7 +524,8 @@
       else { P.fam = ''; var b = board(false); spyBoard = b; box.appendChild(b); }
       document.body.classList.toggle('pk-fam', fam);
       if (asofEl) { if (fam) box.appendChild(asofEl); else if (titleEl) titleEl.parentNode.insertBefore(asofEl, titleEl.nextSibling); }   // (J1206-19 쪽들은 asof 를 안 넘김 · 기준 = 바닥 한 줄 S.setAsof)
-      if (o.ask && $(o.ask)) $(o.ask).href = S.sms('상담 신청: ' + (P.text || P.fam || '관심 차종') + ' · 원하는 색 · 희망 시기를 남겨 주세요.');
+      if (o.ask && $(o.ask)) $(o.ask).href = S.sms((S.askText(P.text || P.fam || '') || '안녕하세요, 상담 원합니다.') + '\n희망 시기: ');   // J1208-05 3번: 손님 말
+      S.ctaText = function () { return fam ? S.askText(x.표시 || x.이름, '') : ''; };   // J1208-05 3번: 그 차 한 쪽이면 아래 '카톡 상담'도 그 차 첫 글 복사
     }
     var tk = false; window.addEventListener('scroll', function () { if (tk || !spyBoard) return; tk = true; requestAnimationFrame(function () { tk = false; if (spyBoard) spyBoard.spy(160); }); }, { passive: true });
     window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
