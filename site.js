@@ -16,6 +16,7 @@
   S.a = function (href, cls, txt, kind) { var a = el('a', cls, txt); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } if (kind) a.setAttribute('data-track', kind); return a; };
   S.norm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); };
   S.man = function (n) { var m = Math.floor(n / 10000), e = Math.floor(m / 10000), r = m % 10000; return e ? (r ? e + '억 ' + r.toLocaleString('ko-KR') + '만원' : e + '억원') : m.toLocaleString('ko-KR') + '만원'; };   // 만 원 아래 절삭 · 1억 4,000만원 식
+  var NOCOLOR = S.NOCOLOR = true;   // (아래 차 고르기 묶음은 S.NOCOLOR) J1208-02 고침(차장님 12/8 "가격나오는디자인에서 색깔부분만 빼라") · 재고 색 동그라미·색상·시트 보기·색 n 배지 안 씀 · 되살리기 = false
   S.getJSON = function (u) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   S.sms = function (text) { return 'sms:' + S.tel.replace(/-/g, '') + '?&body=' + encodeURIComponent(text); };
   S.param = function (k) { return new URLSearchParams(location.search).get(k) || ''; };
@@ -100,10 +101,11 @@
   S.pddBadges = function (m) {
     var now = new Date(), ref = now.getFullYear() * 100 + (now.getMonth() + 1), box = el('span', 'meta'), ys = Object.keys(m.years).sort();
     if (ys.length > 1) ys.forEach(function (y) { box.appendChild(el('span', 'badge', y + '년식')); });   /* A안 시안 12/6: MY26 → 2026년식 */
-    var nc = {}; (m.rows || []).forEach(function (r) { nc[r.외장] = 1; }); if (Object.keys(nc).length) box.appendChild(el('span', 'badge b-col', '색 ' + Object.keys(nc).length));   // 11/12 시인성 7: 60여 줄 모두 같은 '재고 있음' → 외장색 수(이 페이지는 다 재고 있는 차)
+    var nc = {}; (m.rows || []).forEach(function (r) { nc[r.외장] = 1; }); if (!NOCOLOR && Object.keys(nc).length) box.appendChild(el('span', 'badge b-col', '색 ' + Object.keys(nc).length));   // 11/12 시인성 7: 60여 줄 모두 같은 '재고 있음' → 외장색 수(이 페이지는 다 재고 있는 차)
     return box;
   };
   function extGroups(rows) {
+    if (NOCOLOR) return document.createDocumentFragment();
     var ext = {}, order = ['화이트', '실버', '그레이', '블랙', '블루', '브라운', '그린', '레드'];
     rows.forEach(function (r) { (ext[r.외장] = ext[r.외장] || []); var i = S.cleanInt(r.내장); if (i && ext[r.외장].indexOf(i) < 0) ext[r.외장].push(i); });
     function rank(s) { for (var i = 0; i < order.length; i++) if (s.indexOf(order[i]) >= 0) return i; return 9; }
@@ -243,44 +245,6 @@
   function cash(r) { return r.가격상담 ? null : (r.pm && r.pm.할인율 ? S.after(r.가격, r.pm.할인율) : r.가격); }   // = S.priceRow 큰 숫자(현금가 · 할인 없으면 정가)
   function yLab(y) { return /^MY\d\d$/.test(y) ? '20' + y.slice(2) + '년식' : ''; }
 
-  // ══ J1207-09(차장님 12/7 "실시간 재고 부분 빼고 모델명만 추가" · "해당 차종만 뜨게" · 본부 답 = 카드 안2 + 안 쪽 안3) ══
-  //   재고 연동 전부 끔(매일 09:30 재고 갱신이 멈춤 → 팔린 차·옛 색이 남으면 틀린 정보) · 값(정가·할인)·색·시트·연식·재고 검색 안 씀
-  //   차 고르기 = 아래 FIXED 차종만(12/7 09:39 benzyoo.kr 차 고르기에 뜨던 차종 · 그 안 모델 = 그때 줄을 값 낮은 순으로 · 같은 이름 한 번)
-  //   모든 차종(가이드) = cars.json 전 차종 · 모델 = 가격표에 2026년식 이상이 있는 트림 이름
-  //   되살리기 = NOSTOCK = false(옛 화면 · 옛 파일 = site\_보관_1207\재고빼기전\)
-  var NOSTOCK = true;
-  var FIXED = [
-    ['A클래스', ['Mercedes-AMG A 45 S 4MATIC+']],
-    ['CLA', ['CLA 220', 'CLA 220 AMG Line']],
-    ['C클래스', ['C 200 AMG Line Special Edition']],
-    ['CLE', ['CLE 200 Coupé AMG Line', 'CLE 200 Cabriolet AMG Line', 'CLE 450 4MATIC Cabriolet', 'CLE 450 4MATIC Coupé AMG Line', 'CLE 450 4MATIC Cabriolet AMG Line', 'Mercedes-AMG CLE 53 4MATIC+ Coupé', 'Mercedes-AMG CLE 53 4MATIC+ Cabriolet']],
-    ['E클래스', ['E 200 EXCLUSIVE', 'E 200 AMG Line', 'E 220 d 4MATIC EXCLUSIVE', 'E 300 4MATIC EXCLUSIVE', 'E 350 e 4MATIC EXCLUSIVE with EQ Hybrid Technology', 'E 220 d 4MATIC AVANTGARDE', 'E 300 4MATIC AMG Line', 'E 450 4MATIC AMG Line (KR9)', 'E 450 4MATIC AMG Line (KR7)', 'E 450 4MATIC EXCLUSIVE', 'Mercedes-AMG E 53 HYBRID 4MATIC+ (KR4)']],
-    ['S클래스', ['S 350 d 4MATIC', 'S 450 4MATIC', 'S 450 4MATIC Long Exclusive', 'S 450 4MATIC Long AMG Line', 'S 500 4MATIC Long', 'Mercedes-AMG S 63 E Performance', 'S 580 4MATIC Long', 'Mercedes-Maybach S 580 4MATIC', 'Mercedes-Maybach S 580', 'Mercedes-Maybach S 580 MANUFAKTUR']],
-    ['GLA', ['GLA 250 4MATIC']],
-    ['GLB', ['GLB 250+ electric', 'Mercedes-AMG GLB 35 4MATIC']],
-    ['GLC', ['GLC 300 4MATIC Coupé AVANTGARDE', 'GLC 220 d 4MATIC', 'GLC 300 4MATIC AMG Line AIRMATIC®', 'GLC 300 4MATIC Coupé AMG Line (MY27 초기 생산분)', 'GLC 300 4MATIC Coupé AMG Line AIRMATIC®', 'Mercedes-AMG GLC 43 4MATIC', 'Mercedes-AMG GLC 53 4MATIC+', 'GLC 300 4MATIC']],
-    ['GLE', ['GLE 350 4MATIC', 'GLE 450 d 4MATIC Coupé AMG Line', 'GLE 450 4MATIC Coupé AMG Line', 'GLE 450 4MATIC AMG Line', 'GLE 450 4MATIC Coupé', 'Mercedes-AMG GLE 53 4MATIC+', 'Mercedes-AMG GLE 53 4MATIC+ Coupé']],
-    ['GLS', ['GLS 450 4MATIC 6-seater', 'GLS 450 4MATIC AMG Line', 'GLS 450 d 4MATIC AMG Line', 'GLS 450 4MATIC AMG Line 6-seater', 'GLS 580 4MATIC AMG Line', 'Mercedes-AMG GLS 63 4MATIC+', 'Mercedes-Maybach GLS 600', 'Mercedes-Maybach GLS 600 MANUFAKTUR']],
-    ['G클래스', ['Mercedes-AMG G 63']],
-    ['EQS', ['EQS 580 4MATIC SUV', 'Mercedes-Maybach EQS 680 SUV']],
-    ['AMG GT', ['Mercedes-AMG GT 43', 'Mercedes-AMG GT 55 4MATIC+ Coupe', 'Mercedes-AMG GT 55 4MATIC+', 'Mercedes-AMG GT 63 S E Performance', 'Mercedes-AMG GT 63 S E PERFORMANCE']],
-    ['SL', ['Mercedes-AMG SL 43', 'Mercedes-AMG SL 63 4MATIC+', 'Mercedes-Maybach SL 680 Monogram Series']]
-  ];
-  // 모델 이름 = 줄 이름 그대로 · 전산 구분 코드 "(KR9)" 같은 것만 떼고 같은 이름은 한 번(대소문자 무시) — 값이 빠져 같은 이름 두 줄이 겹쳐 보이지 않게
-  function mName(s) { return String(s || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(); }
-  function uniqNames(a) { var seen = {}, out = []; a.forEach(function (s) { var n = mName(s), k = n.toLowerCase(); if (n && !seen[k]) { seen[k] = 1; out.push(n); } }); return out; }
-  function nsRows(D, mode) {
-    var out = [];
-    if (mode === 'guide') {
-      D.cars.차종.forEach(function (f) {
-        var ts = (f.트림 || []).filter(function (t) { return (t.가격 || []).some(function (p) { return p.연식 >= 'MY26'; }); });
-        ts.sort(function (a, b) { return (priceOf(a, years(a)[0]) || 0) - (priceOf(b, years(b)[0]) || 0); });
-        uniqNames(ts.map(function (t) { return t.모델; })).forEach(function (n) { out.push({ 계열: f.이름, 모델: n }); });
-      });
-    } else FIXED.forEach(function (x) { uniqNames(x[1]).forEach(function (n) { out.push({ 계열: x[0], 모델: n }); }); });
-    return out;
-  }
-
   // 사진: 홈 famPhoto 와 같은 순서 · 색은 그 트림 재고에 있는 색의 공식 사진을 먼저(손님이 살 수 있는 색)
   function ck(x) { return String(x || '').replace(/\s+/g, '').replace(/메탈릭$/, ''); }
   function offPick(OFF, t) { var o = OFF && t && OFF[t.모델]; if (!o || !o.외장 || !o.외장.length) return null; var sc = (t.재고 || []).map(function (r) { return ck(S.ko(r.외장)); }); return o.외장.filter(function (c) { return sc.indexOf(ck(c.색)) >= 0; })[0] || o.외장[0]; }
@@ -334,7 +298,7 @@
           return { 이름: n, 표시: one.length === 1 ? one[0] : n, f: famObj(n), rows: rs, lo: lo, has: rs.length > 0 }; })
         .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });
     }
-    function lineOf(x) { if (NOSTOCK) return ''; return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }   // J1207-09: 카드 = 사진 + 이름만
+    function lineOf(x) { return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
     function findFam(q) { if (!q) return null; var l = famList(); return l.filter(function (x) { return x.이름 === q; })[0] || l.filter(function (x) { return S.famKey(x.이름) === S.famKey(q); })[0] || null; }
     function go(name) {
       closeSheet(); P.fam = name; P.y = ''; P.text = ''; var q = o.search ? $(o.search) : null; if (q) q.value = '';
@@ -352,8 +316,8 @@
       used.forEach(function (g) {
         var sec = el('div', 'pk-g'), grid = el('div', 'pk-grid'); secs.push({ g: g, e: sec }); sec.appendChild(el('h3', 'pk-gh', g));
         gs[g].forEach(function (x, i) {
-          var b = btn('pk-card' + (x.has || NOSTOCK ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam) b.setAttribute('aria-current', 'true');
-          im.appendChild(pic(famPhoto(P.D.OFF, x.f, false), !inSheet && i < 4)); b.appendChild(im); b.appendChild(el('b', 'pk-cn', x.표시)); if (x.표시 !== x.이름) b.setAttribute('aria-label', x.이름 + ' · ' + x.표시 + (lineOf(x) ? ' · ' + lineOf(x) : '')); if (lineOf(x)) b.appendChild(el('span', 'pk-cl num', lineOf(x)));
+          var b = btn('pk-card' + (x.has ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam) b.setAttribute('aria-current', 'true');
+          im.appendChild(pic(famPhoto(P.D.OFF, x.f, false), !inSheet && i < 4)); b.appendChild(im); b.appendChild(el('b', 'pk-cn', x.표시)); if (x.표시 !== x.이름) b.setAttribute('aria-label', x.이름 + ' · ' + x.표시 + ' · ' + lineOf(x)); b.appendChild(el('span', 'pk-cl num', lineOf(x)));
           b.addEventListener('click', function () { go(x.이름); }); grid.appendChild(b);
         });
         sec.appendChild(grid); wrap.appendChild(sec);
@@ -404,7 +368,7 @@
         c.appendChild(rt);
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
       }
-      var cl = colors(rs); if (cl) c.appendChild(cl);
+      var cl = S.NOCOLOR ? null : colors(rs); if (cl) c.appendChild(cl);   // J1208-02 고침(차장님 12/8 '가격나오는디자인에서 색깔부분만 빼라') · 되살리기 = NOCOLOR false
       var act = el('div', 'pk-act'), ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(r.모델, yy); }); act.appendChild(ask);
       if (r.t) act.appendChild(S.a('index.html?car=' + encodeURIComponent(r.모델) + (yy ? '&y=20' + r.연식.slice(2) : ''), 'pk-det', '자세히'));
       c.appendChild(act); return c;
@@ -415,15 +379,7 @@
       var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차 고르기');
       ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
       hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw); hero.appendChild(hd); v.appendChild(hero);
-      if (NOSTOCK) {   // J1207-09: 그 차종 모델 이름 목록(값·색·연식 없음) · 줄을 누르면 그 모델로 상담 판 · 아래 큰 단추 = 차종으로 상담
-        var ml = el('div', 'pk-mlist');
-        if (x.rows.length) {
-          ml.appendChild(el('h3', 'pk-mh', '모델'));
-          x.rows.forEach(function (r) { var m = btn('pk-m'); m.appendChild(S.nameEl('span', 'pk-mn', r.모델)); m.appendChild(el('span', 'pk-mgo', '상담')); m.addEventListener('click', function () { openAsk(r.모델, ''); }); ml.appendChild(m); });
-        } else ml.appendChild(el('p', 'pk-mnone', '모델은 상담으로 알려 드립니다.'));
-        var a0 = btn('pk-ask', '이 차 상담하기'); a0.addEventListener('click', function () { openAsk(x.표시 || x.이름, ''); }); ml.appendChild(a0);
-        v.appendChild(ml);
-      } else if (!x.has) {
+      if (!x.has) {
         var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));
         a.addEventListener('click', function () { openAsk(x.이름, ''); }); no.appendChild(a); v.appendChild(no);
       } else {
@@ -467,8 +423,7 @@
     window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
     if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
     Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; })]).then(function (a) {
-      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3] }; P.rows = NOSTOCK ? nsRows(P.D, P.mode) : build(P.D);
-      if (NOSTOCK) { P.text = ''; if (o.search && $(o.search)) $(o.search).hidden = true; }   // J1207-09: 재고 검색 끔
+      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3] }; P.rows = build(P.D);
       if (o.ready) o.ready(P.D); render();
     }).catch(function () { if (o.fail) o.fail(); });
     return P;
