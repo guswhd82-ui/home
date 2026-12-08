@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<title>벤츠 차 고르기 · 가격 · 이달 할인 · 재고 색상 — 유현종 차장</title>
-<meta name="description" content="지금 살 수 있는 메르세데스-벤츠 — 차종을 고르면 정가·이달 할인·벤츠파이낸셜 할부 값·있는 색을 한 곳에서. 유현종 차장 개인 상담 페이지.">
+<title>벤츠 차 고르기 · 차종별 모델 — 유현종 차장</title>
+<meta name="description" content="메르세데스-벤츠 차종을 고르면 그 차종의 모델 이름이 한눈에. 상담은 카톡·전화로. 유현종 차장 개인 상담 페이지.">
 <meta property="og:title" content="벤츠 차 고르기">
-<meta property="og:description" content="정가 · 이달 할인 · 재고 색상 — 유현종 차장 개인 상담 페이지">
-<link rel="stylesheet" href="site.css?v=1206u">
+<meta property="og:description" content="차종별 모델 — 유현종 차장 개인 상담 페이지">
+<link rel="stylesheet" href="site.css?v=1207a">
 </head>
 <body class="sub" ontouchstart=""><div class="app">
 <main class="wrap">
@@ -20,29 +20,24 @@
     <!-- J1206-19(본부·차장님): 차 값 + 재고 = '차 고르기' 하나(제목 = 메뉴 이름) · 위 기준 3줄 → 바닥 한 줄(S.setAsof) · 쪽 안 큰 상담 단추·풀이 3줄 뺌(아래 고정 카톡·전화 · 정가 뜻은 바닥 법적 한 줄) · 재고 쪽 검색창 이리로 -->
     <h2 id="pkH">차 고르기</h2>
     <div id="promoNote" class="stale" hidden></div>
-    <input id="q" class="search" type="search" placeholder="차종 · 색상 · 내장 검색 (예: E 200, 화이트)" aria-label="차 검색">
+    <!-- J1207-09(12/7 차장님 "실시간 재고 부분 빼고 모델명만"): 재고 검색창 뺌(옛 = <input id="q" class="search" …> · 옛 파일 site\_보관_1207\재고빼기전\) · 차종 카드 = 12/7 차종 고정 · 그 차 한 쪽 = 모델 이름 + 상담 -->
     <!-- J1206-18: 가로로 넘기던 차종 칩 + 목록 → 사진 고르기판 → 그 차 한 쪽(site.js S.pick · 차종 가이드와 같은 모양) -->
     <div id="pk"></div>
-    <p class="aA-other">여기 없는 차·연식은 상담으로 알려 드립니다.</p>
+    <p class="aA-other">여기 없는 차는 상담으로 알려 드립니다.</p>
   </section>
 </main>
 <div id="bottom"></div>
 </div>
-<script src="site.js?v=1206v"></script>
+<script src="site.js?v=1207a"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$; S.chrome('price.html');
   // A안 시안 12/6 J1206-13(차장님 "재고가 있는것만"): 줄 = cars.json 트림 중 그 연식 재고가 있는 것만 · 가격숨김 = '가격 상담'
   // J1206-18: 줄 만들기(build)·조건 고르기(promoOf)·금액 수식은 site.js S.pick 으로 옮김(글자 그대로 · 재고·차종 가이드도 같은 것을 씀)
   // J1206-19: 차 고르기 하나(옛 재고 쪽 = stock.html 은 이 쪽으로 넘김 · ?car= · ?model= 그대로) · 기준 = 바닥 한 줄 'M월 D일 기준 · 조건은 상담으로 확인'(자료 날짜) · 오래된 자료 경고(S.stale)는 그대로 위에
-  S.pick({ mode: 'pick', page: 'price.html', box: 'pk', title: 'pkH', search: 'q',
-    ready: function (D) {
-      var b = D.cars.기준 || {}; S.setAsof(b.재고);
-      var st = S.stale(b.재고); if (st) { $('promoNote').hidden = false; $('promoNote').textContent = st; }
-      if (D.promo && D.promo.모의) $('pkH').appendChild(S.el('span', 'mock', '조건은 모의'));
-      if (D.promo && !S.promoOK(D.promo)) { $('promoNote').hidden = false; $('promoNote').textContent = '이달 구매 조건을 확인 중입니다. 자세한 내용은 문의해 주세요.'; }
-    },
-    fail: function () { $('q').hidden = true; $('pk').textContent = ''; $('pk').appendChild(S.el('div', 'empty', '차 정보를 불러오지 못했습니다. 카톡으로 문의해 주세요.')); } });
+  // J1207-09: 값·재고를 안 보이므로 기준 날짜 줄·오래된 자료 경고·조건 확인 중 안내도 안 씀(옛 ready = site\_보관_1207\재고빼기전\price.html)
+  S.pick({ mode: 'pick', page: 'price.html', box: 'pk', title: 'pkH',
+    fail: function () { $('pk').textContent = ''; $('pk').appendChild(S.el('div', 'empty', '차 정보를 불러오지 못했습니다. 카톡으로 문의해 주세요.')); } });
 })();
 </script>
 </body>

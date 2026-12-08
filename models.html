@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <title>벤츠 모든 차종 — 유현종 차장</title>
-<meta name="description" content="메르세데스-벤츠 모든 차종 — 차종을 고르면 가격·이달 할인·지금 있는 색·그 차 글이 한 곳에. 유현종 차장 개인 상담 페이지.">
+<meta name="description" content="메르세데스-벤츠 모든 차종 — 차종을 고르면 모델 이름과 그 차 글이 한 곳에. 유현종 차장 개인 상담 페이지.">
 <meta property="og:title" content="벤츠 모든 차종">
-<meta property="og:description" content="차종 하나를 고르면 가격·색·글이 한 곳에 — 유현종 차장">
-<link rel="stylesheet" href="site.css?v=1206u">
+<meta property="og:description" content="차종 하나를 고르면 모델·글이 한 곳에 — 유현종 차장">
+<link rel="stylesheet" href="site.css?v=1207a">
 </head>
 <body class="sub" ontouchstart=""><div class="app">
 <main class="wrap">
@@ -20,19 +20,19 @@
     <h2 id="pkH">모든 차종</h2><!-- J1206-19: 제목 = 메뉴 이름(옛 '차종 가이드') -->
     <!-- J1206-18: 사진 없는 글 카드 21개('모델 n개 · 색 n조합 · 글 n편') + 차종 검색 → 사진 고르기판(전 차종 · 재고 없으면 '주문 상담') → 그 차 한 쪽(guide.html 과 같은 화면) -->
     <div id="pk"></div>
-    <p class="aA-other" id="pkOther" hidden>여기 없는 차·연식은 상담으로 알려 드립니다.</p>
+    <p class="aA-other" id="pkOther" hidden>여기 없는 차는 상담으로 알려 드립니다.</p>
   </section>
 </main>
 <div id="bottom"></div>
 </div>
-<script src="site.js?v=1206v"></script>
+<script src="site.js?v=1207a"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$; S.chrome('models.html');
   // J1206-18: 전 차종 사진 고르기판(재고 있는 차종 = 가장 낮은 값 · 없으면 '주문 상담') → 그 차 한 쪽(값·할인·있는 색·상담 · 그 차 글) = site.js S.pick
   //   옛 셈 글('모델 n개 · 지금 있는 색 n조합 · 글 n편')·차종 검색 뺌 · 옛 주소 guide.html?car=… 는 guide.html 이 같은 화면을 엶
   S.pick({ mode: 'guide', page: 'models.html', box: 'pk', title: 'pkH',
-    ready: function (D) { $('pkOther').hidden = false; S.setAsof((D.cars.기준 || {}).재고); },   // J1206-19: 바닥 기준 한 줄
+    ready: function (D) { $('pkOther').hidden = false; },   // J1207-09: 값·재고 안 보이므로 바닥 기준 날짜 줄 뺌(옛 = S.setAsof(재고 날짜))
     fail: function () { $('pk').appendChild(S.el('div', 'empty', '차종 정보를 불러오지 못했습니다. 카톡으로 문의해 주세요.')); } });
 })();
 </script>
