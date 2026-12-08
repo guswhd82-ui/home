@@ -369,9 +369,20 @@
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
       }
       var cl = S.NOCOLOR ? null : colors(rs); if (cl) c.appendChild(cl);   // J1208-02 고침(차장님 12/8 '가격나오는디자인에서 색깔부분만 빼라') · 되살리기 = NOCOLOR false
+      var ap = apOf(r.모델, r.연식); if (ap) { var ab = btn('pk-ap', '옵션표 보기');   /* 12/8 차장님 '옵션표 보기로 변경' */ ab.setAttribute('aria-haspopup', 'dialog'); ab.addEventListener('click', function () { openAp(r.모델, yy, ap); }); c.appendChild(ab); }   // J1208-03: 그 트림·그 연식 어프로치 쪽이 있을 때만
       var act = el('div', 'pk-act'), ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(r.모델, yy); }); act.appendChild(ask);
       if (r.t) act.appendChild(S.a('index.html?car=' + encodeURIComponent(r.모델) + (yy ? '&y=20' + r.연식.slice(2) : ''), 'pk-det', '자세히'));
       c.appendChild(act); return c;
+    }
+    // ── J1208-03(차장님 12/8 "차종별 어프로치 볼수있게 버튼만들어서 … 한장한장 다 짤라서 해당되는 차종에 붙여") ──
+    //   approach.json = 어프로치_자르기.py(쪽마다 자른 그림 · 쪽의 정가가 12월 확인값과 같은 쪽만) · 모델 이름 = 전산 꼬리 (KRn) 뗀 이름 · 같은 연식 쪽만(다른 연식 값이 섞이지 않게)
+    function apKey(s) { return String(s || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(); }
+    function apOf(name, y) { var A = P.D && P.D.AP, l = A && A[apKey(name)]; if (!l) return null; l = l.filter(function (x) { return x.연식 === y; }); return l.length ? l : null; }
+    function openAp(name, yy, list) {
+      var b = el('div', 'pk-apv');
+      list.forEach(function (x) { var a = el('a', 'pk-apa'); a.href = x.그림; a.target = '_blank'; a.rel = 'noopener'; var im = el('img'); im.src = x.그림; im.alt = apKey(name) + ' 옵션표'; im.decoding = 'async'; a.appendChild(im); b.appendChild(a); });
+      var ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(name, yy); }); b.appendChild(ask);
+      openSheet(apKey(name) + (yy ? ' · ' + yy : ''), b, true);
     }
     function sortRows(a, b) { var x = cash(a), y = cash(b); if (x == null && y != null) return 1; if (y == null && x != null) return -1; return (x || 0) - (y || 0) || (a.모델 < b.모델 ? -1 : 1); }
     // ── 2단계: 그 차 한 쪽 ──
@@ -422,8 +433,8 @@
     var tk = false; window.addEventListener('scroll', function () { if (tk || !spyBoard) return; tk = true; requestAnimationFrame(function () { tk = false; if (spyBoard) spyBoard.spy(160); }); }, { passive: true });
     window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
     if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
-    Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; })]).then(function (a) {
-      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3] }; P.rows = build(P.D);
+    Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; }), S.getJSON('approach.json').catch(function () { return null; })]).then(function (a) {
+      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {} }; P.rows = build(P.D);
       if (o.ready) o.ready(P.D); render();
     }).catch(function () { if (o.fail) o.fail(); });
     return P;
