@@ -1,0 +1,116 @@
+/* J1209-03 C안 시안(12/9 · 본부 주문 · 차장님 "최고의 퀄리티가 1순위") — 첫 화면만 새 꾸밈 · site.css 뒤에 덧붙이기만(옛 줄 안 고침)
+   살펴보기 = 고급 차 사이트 4곳(세 폭 1440·768·390) 공통점만 가져옴 · 로고·사진·글은 안 가져옴:
+   ① 맨 위 = 실제 사진 한 장을 크게 + 그 위 흰 제목  ② 제목은 굵기 낮추고 크게(가늘수록 고급)  ③ 색 = 검정·따뜻한 흰색 + 강조 1색
+   ④ 모서리 작게(4px) · 그림자 없음 · 선 1px  ⑤ 단추 = 사진이 먼저, 이름은 사진 위(PC) / 사진 칸 + 이름(폰)  ⑥ 여백 8의 배수(8·16·24·40·64)
+   선택자는 '#app' 을 붙여 site.css 의 홈 규칙(.b2 .aA …)보다 먼저 셈 */
+/* 색·모서리 값은 body 에서 바꿔 '더 보기' 안 카드(차종·추천)도 같은 꼴 · 파란 강조(--c-acc)는 가격 쪽이 써서 그대로 둠 */
+body.cA{--c-ink:#111214;--c-ink2:#45464b;--c-mute:#6a6b70;--c-bg:#f6f5f2;--c-line:#e2e0db;--c-rr:4px;--r-card:6px;--r-btn:6px;--sh-card:0 0 0 1px rgba(17,18,20,.08);--sh-lift:0 0 0 1px rgba(17,18,20,.14);background:#f6f5f2}
+body.cA #app{background:var(--c-bg)}
+body.cA #app .top{background:rgba(246,245,242,.92);border-bottom:1px solid var(--c-line);box-shadow:none;-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+body.cA #app .tact .ic,body.cA #app .tact .kt{box-shadow:none;border:1px solid var(--c-line);background:#fff}
+body.cA #app .tact .kt{border-radius:var(--c-rr)}
+
+/* 틀: PC 에서도 한 줄로 쌓음(옛 3칸 격자 끔) */
+html body.cA #app:not([data-v=fam]):not([data-v=car]) .aA{display:block;padding:0 16px;max-width:1184px}
+
+
+/* ① 맨 위 = 공식 사진 한 대 + 어두운 무대(배경·바닥 빛·그림자·바닥 비침은 CSS · 차 그림 자체는 그대로) */
+body.cA #app .cA-hero{position:relative;margin:0 -16px;height:min(46svh,370px);min-height:320px;overflow:hidden;color:#fff;
+  background:radial-gradient(90% 38% at 50% 84%,rgba(120,122,130,.34) 0%,rgba(120,122,130,0) 70%),radial-gradient(120% 70% at 50% 30%,#2d2e33 0%,#17181b 62%,#0e0f11 100%)}
+body.cA #app .cA-hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.035))}
+body.cA #app .cA-car{position:absolute;left:50%;bottom:9%;width:96%;max-width:none;height:auto;transform:translateX(-50%);filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));-webkit-box-reflect:below -4px linear-gradient(transparent 80%,rgba(255,255,255,.14))}
+body.cA #app .cA-copy{position:absolute;left:0;right:0;top:0;z-index:1;padding:28px 24px 0}
+body.cA #app .cA-cap{position:absolute;right:16px;bottom:12px;margin:0;font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.02em}
+body.cA #app .aA-who{color:rgba(255,255,255,.72);font-size:14px;font-weight:500;letter-spacing:.01em;margin:0 0 12px}
+body.cA #app .aA-who b{color:#fff;font-weight:600}
+body.cA #app .aA-h{color:#fff;font-size:28px;line-height:1.28;font-weight:500;letter-spacing:-.025em;margin:0;max-width:none}
+
+/* ⑤ 단추 3개 — 폰 = 사진 칸(왼쪽 104×72 · 밝은 무대 위 공식 사진) + 이름 · 줄 사이 1px 선 · 카드 꾸밈 끔 */
+body.cA #app .aA-btns{display:grid;gap:0;margin:16px 0 0}
+body.cA #app .aA-b{display:grid;grid-template-columns:104px 1fr;grid-template-rows:1fr 1fr;column-gap:16px;row-gap:2px;align-items:center;min-height:104px;padding:16px 40px 16px 0;border:0;border-bottom:1px solid var(--c-line);border-radius:0;background:transparent;box-shadow:none;color:var(--c-ink)}
+body.cA #app .aA-b:last-child{border-bottom:0}
+body.cA #app .aA-b b{grid-column:2;grid-row:1;align-self:end;margin:0;font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--c-ink)}
+body.cA #app .aA-b span{grid-column:2;grid-row:2;align-self:start;margin:0;font-size:15px;color:var(--c-mute)}
+body.cA #app .aA-b i{right:8px;width:8px;height:8px;border-width:2px 2px 0 0;opacity:1;color:var(--c-ink2)}
+body.cA #app .cA-ph{grid-column:1;grid-row:1/3;display:block;width:104px;height:72px;border-radius:var(--c-rr);overflow:hidden;font-style:normal;background:linear-gradient(180deg,#ecebe7 0%,#e2e0db 100%)}
+body.cA #app .cA-ph img{display:block;width:100%;height:100%;object-fit:contain;padding:6px;box-sizing:border-box;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+body.cA #app .cA-me{width:72px;justify-self:center;border-radius:50%;background:#2a2b2e}
+body.cA #app .cA-me img{object-fit:cover;padding:0;filter:none;object-position:50% 20%}
+body.cA #app .aA-ask{background:transparent;color:var(--c-ink)}
+body.cA #app .aA-ask span{color:var(--c-mute)}
+body.cA #app .aA-b:active{transform:none;background:rgba(17,18,20,.04)}
+
+/* '더 보기' = 글 단추 */
+body.cA #app .aA-more{margin:24px 0 8px;border-top:1px solid var(--c-line);font-size:16px;font-weight:600;color:var(--c-ink)}
+body.cA #app .aA-more small{font-size:13px;color:var(--c-mute)}
+
+/* 태블릿 넓은 쪽·PC: 글 = 왼쪽 위 · 차 = 오른쪽 아래(앞이 글 쪽) · 단추 = 밝은 무대 카드 2 + 검정 카드 1 */
+@media (min-width:900px){
+  html body.cA #app:not([data-v=fam]):not([data-v=car]) .aA{padding:24px 20px 0}
+  body.cA #app .cA-hero{margin:0;border-radius:var(--c-rr);height:min(64vh,560px);min-height:460px;
+    background:radial-gradient(60% 34% at 62% 84%,rgba(120,122,130,.34) 0%,rgba(120,122,130,0) 70%),radial-gradient(90% 90% at 62% 40%,#2d2e33 0%,#17181b 58%,#0e0f11 100%)}
+  body.cA #app .cA-hero::before{height:26%}
+  body.cA #app .cA-car{left:auto;right:4%;bottom:13%;width:min(60%,720px);transform:none}
+  body.cA #app .cA-copy{padding:64px 56px 0;right:auto;max-width:56%}
+  body.cA #app .aA-h,body.cA #app .aA-who{align-self:flex-start;grid-area:auto}
+  body.cA #app .aA-h{font-size:40px;line-height:1.22;font-weight:400;letter-spacing:-.03em}
+  body.cA #app .aA-who{font-size:15px;margin-bottom:16px}
+  body.cA #app .cA-cap{right:24px;bottom:16px;font-size:12px}
+  body.cA #app .aA-btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  body.cA #app .aA-b{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;aspect-ratio:4/3;min-height:0;padding:24px;border:0;border-radius:var(--c-rr);overflow:hidden;background:linear-gradient(180deg,#efeeea 0%,#e3e1dc 100%);color:var(--c-ink)}
+  body.cA #app .cA-ph{position:absolute;left:0;right:0;top:0;bottom:34%;width:auto;height:auto;border-radius:0;background:none}
+  body.cA #app .cA-ph img{padding:24px 24px 0;object-position:50% 70%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.22));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  body.cA #app .aA-b>b,body.cA #app .aA-b>span,body.cA #app .aA-b>i{position:relative;z-index:1}
+  body.cA #app .aA-b b{align-self:flex-start;font-size:22px}
+  body.cA #app .aA-b span{align-self:flex-start;margin-top:6px}
+  body.cA #app .aA-b i{position:absolute;top:auto;bottom:32px;right:26px}
+  body.cA #app .aA-ask{background:#17181b;color:#fff}
+  body.cA #app .aA-ask b{color:#fff}
+  body.cA #app .aA-ask span{color:rgba(255,255,255,.74)}
+  body.cA #app .aA-ask i{color:#fff}
+  body.cA #app .cA-me img{padding:0;filter:none;object-fit:cover}
+  body.cA #app .aA-ask .cA-me{left:24px;top:24px;right:auto;bottom:auto;width:88px;height:88px;border-radius:50%}
+  body.cA #app .aA-more{margin-top:40px}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){body.cA #app .aA-b:hover{box-shadow:none}body.cA #app .aA-b:hover .cA-st img{transform:translateY(-3px)}}
+@media (min-width:1100px){
+  body.cA #app .aA-h{font-size:48px}
+  body.cA #app .cA-copy{padding:72px 72px 0}
+}
+
+/* J1209-04 덧붙임(차장님 12/9 "차량 개별 클릭하는 곳은 통일감을 위해서 360도 동일하게") — 차 한 대 화면 사진 = 모두 공식 360(8각) 한 꼴
+   사진 없는 트림 = 같은 크기 빈 무대(16:7 · 바닥 그림자만) + '공식 360 사진 준비 중' · 실차 사진 링크는 숨김(첫 화면·차 화면 모두 공식 사진만) */
+body.cA.b2 .noimg3.cA-noimg{flex:0 0 100%;margin:0;border-radius:0;background:radial-gradient(46% 9% at 50% 82%,rgba(17,18,20,.16) 0%,rgba(17,18,20,0) 100%);justify-content:center;padding-bottom:6%;box-sizing:border-box}
+body.cA.b2 .noimg3.cA-noimg b{font-size:15px;font-weight:500;color:var(--c-mute)}
+body.cA #lReal{display:none!important}body.cA.b2 .hero2 .phototab{min-height:40px}
+
+/* J1209-06(차장님 12/9 "공식동영상이나 멋들어진거") — 맨 위 = 실제 장면 공식 영상·사진(가득 채움) · 글이 읽히게 위·아래 어둡게 · 옛 무대 배경·바닥 빛은 끔 */
+body.cA #app .cA-hero.cA-media{background:#0b0c0e}
+body.cA #app .cA-hero.cA-media::before{display:none}
+body.cA #app .cA-bg{position:absolute;inset:0;overflow:hidden}
+body.cA #app .cA-bg img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%)}
+body.cA #app .cA-bg iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
+body.cA #app .cA-play .cA-bg iframe{opacity:1}
+body.cA #app .cA-bg::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,9,.66) 0%,rgba(6,7,9,.34) 34%,rgba(6,7,9,0) 58%,rgba(6,7,9,0) 78%,rgba(6,7,9,.42) 100%)}
+body.cA #app .cA-hc .cA-bg::after{background:linear-gradient(180deg,rgba(6,7,9,.74) 0%,rgba(6,7,9,.42) 36%,rgba(6,7,9,0) 60%,rgba(6,7,9,0) 80%,rgba(6,7,9,.4) 100%)}
+body.cA #app .cA-media .cA-copy,body.cA #app .cA-media .cA-cap{z-index:2}
+body.cA #app .cA-media .cA-cap{color:rgba(255,255,255,.72);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+body.cA #app .cA-media .aA-h,body.cA #app .cA-media .aA-who{text-shadow:0 1px 12px rgba(0,0,0,.35)}
+@media (min-width:900px){
+  body.cA #app .cA-bg img{object-position:var(--pcpos,50% 50%)}
+  body.cA #app .cA-bg::after{background:linear-gradient(90deg,rgba(6,7,9,.7) 0%,rgba(6,7,9,.38) 34%,rgba(6,7,9,0) 58%),linear-gradient(180deg,rgba(6,7,9,0) 70%,rgba(6,7,9,.4) 100%)}
+  body.cA #app .cA-hc .cA-bg::after{background:linear-gradient(90deg,rgba(6,7,9,.74) 0%,rgba(6,7,9,.44) 36%,rgba(6,7,9,0) 60%),linear-gradient(180deg,rgba(6,7,9,0) 70%,rgba(6,7,9,.4) 100%)}
+}
+/* J1209-08 가안(영상): 그림(영상 한 장면)과 영상을 같은 크기·자리(크기·밀기는 index.html fit()) · 바탕 = 영상 하늘색과 같은 어두운 청회색 */
+body.cA #app .cA-ha.cA-media{background:#0c1114}
+body.cA #app .cA-ha .cA-bg img.cA-poster{inset:auto;top:50%;left:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%)}
+@media (max-width:899px){
+  /* 폰 = 글은 위 어두운 칸 · 영상은 그 아래 칸에만(차 앞모습이 글에 안 가림) · 이어지는 곳은 부드럽게 녹임 */
+  body.cA #app .cA-ha .cA-bg{top:136px}
+  body.cA #app .cA-ha .cA-bg::after{background:linear-gradient(180deg,#0c1114 0%,rgba(12,17,20,0) 26%,rgba(12,17,20,0) 78%,rgba(6,7,9,.5) 100%)}
+}
+@media (min-width:900px){
+  /* PC = 글은 왼쪽 어두운 칸 · 영상은 오른쪽 68%(차 앞모습이 글 오른쪽) · 왼쪽 끝은 바탕색으로 녹임 */
+  body.cA #app .cA-ha .cA-bg{left:32%}
+  body.cA #app .cA-ha .cA-bg::after{background:linear-gradient(90deg,#0c1114 0%,rgba(12,17,20,.55) 14%,rgba(12,17,20,0) 34%),linear-gradient(180deg,rgba(6,7,9,0) 72%,rgba(6,7,9,.42) 100%)}
+}

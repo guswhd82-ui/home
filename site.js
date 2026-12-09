@@ -8,7 +8,7 @@
     tel: '010-3820-8633', kakao: 'https://open.kakao.com/o/szY84nJi', blog: 'https://blog.naver.com/guswhd82',
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
     // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
-    menu: [['price.html', '차 고르기'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],
+    menu: [['price.html', '차량 선택'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],
     tabs: [['index.html', '홈', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['models.html', '차종', 'M3 13l2-5h14l2 5v6H3zM6 17h.01M18 17h.01M5 13h14'], ['stock.html', '재고', 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'], ['price.html', '가격', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'], ['about.html', '상담', 'M4 5h16v11H8l-4 4z']]
   };
   var $ = S.$ = function (id) { return document.getElementById(id); };
@@ -158,6 +158,8 @@
   };
   // ★할인 후 가격 수식 한 곳(10/31 · 가격계산 할인후() 와 같음): 정가 × (100 − Σ%) ÷ 100 → 원 단위 반올림 · 화면은 S.man 이 만 원 아래 버림 · 전산 견적값은 안 씀
   S.after = function (p) { var s = 0; for (var i = 1; i < arguments.length; i++) s += Number(arguments[i]) || 0; return Math.round(p * (100 - s) / 100); };
+  // 12/8 J1208-11: 엔진 표시 = 첫 2~3자리 숫자 + 바로 뒤 한 글자(d·e·s) — 'GLS 450 d 4MATIC' = 450d · 'GLS 450 4MATIC' = 450 · 같은 정가 짝 맞추기에서 다른 엔진끼리 안 붙게(AI층_만들기.py·가격계산.py 와 같은 규칙)
+  S.engOf = function (s) { var m = String(s || '').match(/(\d{2,3})(?:\s*([a-zA-Z])(?![a-zA-Z]))?/); return m ? m[1] + (m[2] || '').toLowerCase() : ''; };
   S.priceRow = function (r, promo, given) {   // 정가 줄 + (있으면) 이달 조건 → .row · given = 이미 고른 조건 줄(A안 시안 12/6 J1206-13: 차 값 쪽이 cars.json 트림 조건을 넘김 · 없으면 옛길 promoFor)
     if (r.가격상담) { var rw = el('div', 'row'), nn = el('div', 'n'); nn.appendChild(el('b', '', '가격 상담')); rw.appendChild(S.nameEl('div', 'c', r.모델)); rw.appendChild(nn); return rw; }   // 12/2 J1202-08: site_config '가격숨김' 줄(홈페이지_구성.py 가 prices.json 에 표시) = 금액 없이 '가격 상담'
     var row = el('div', 'row'), c = S.nameEl('div', 'c', r.모델), n = el('div', 'n', S.man(r.가격)), x = given !== undefined ? given : S.promoFor(promo, r);
@@ -183,7 +185,7 @@
     var top = el('div', cls || 'top'), bar = el('div', 'bar'), nm = S.a('index.html', 'nm', null), ph = el('img'); ph.src = 'img/me.webp'; ph.alt = ''; ph.width = 32; ph.height = 32; ph.onerror = function () { this.remove(); }; nm.appendChild(ph); nm.appendChild(el('b', '', S.name)); nm.appendChild(el('span', '', S.org)); bar.appendChild(nm);
     if (S.bottomTabs) bar.appendChild(S.a(S.kakao, 'k', '카톡 상담하기', 'kakao'));   /* J1206-15 7번: 단추 글 = 동사 */ top.appendChild(bar);
     var DRAFT = !/(^|\.)benzyoo\.kr$/.test(location.hostname);
-    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); if (DRAFT && p[0] === 'models.html') { a.classList.add('draft-q'); a.title = '본부 확인: 차 고르기와 합칠까(뺄까)'; } menu.appendChild(a); }); top.appendChild(menu);
+    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); if (DRAFT && p[0] === 'models.html') { a.classList.add('draft-q'); a.title = '본부 확인: 차량 선택과 합칠까(뺄까)'; } menu.appendChild(a); }); top.appendChild(menu);
     return top;
   };
   S.chrome = function (current) {
@@ -216,7 +218,7 @@
 /* ══ J1206-18 차 고르기 하나(차장님 12/6 "차선택하는게 불편하지 않아? · 하나하나 신경을 쓰라고") — 차 값(price)·재고(stock)·차종 가이드(guide) 세 쪽이 같이 씀 ══
    쓰는 법: SITE.pick({ mode: 'price'|'stock'|'guide', page: 'price.html', box: 'pk', title: 'pkH', asof: 'priceAsof', search: 'q'(재고만), ask: 'askBtn'(있으면 문자 글 따라감), ready: function (D) {…기준 글…}, fail: function () {…} })
    1단계 = 사진 고르기판: 갈래(세단·SUV·전기차·쿠페·AMG = S.GROUPS 홈 표) 단추 한 줄(화면 폭 안 · 누르면 그 갈래로 내려감) + 차종 카드(폰 2열 · PC 4열) = 공식 사진 · 이름 · 가장 낮은 값 한 줄('6,665만원부터' · 가격숨김만 = '가격 상담' · 가이드에서 재고 없음 = '주문 상담')
-   2단계 = 그 차 한 쪽(?car=<차종>): 큰 사진 · 이름 · '다른 차 고르기'(1단계 판이 아래서 올라옴) · 연식 · 트림 카드(값 · 할인 % 두 칸 · 있는 색 동그라미 · 이 차 상담하기 · 자세히 = 홈 차 한 대 화면)
+   2단계 = 그 차 한 쪽(?car=<차종>): 큰 사진 · 이름 · '다른 차량 선택'(1단계 판이 아래서 올라옴) · 연식 · 트림 카드(값 · 할인 % 두 칸 · 있는 색 동그라미 · 이 차 상담하기 · 자세히 = 홈 차 한 대 화면)
    숫자: 줄 = 옛 price.html build()(재고 있는 트림·연식만 · 가격숨김 = '가격 상담') · 조건 = promoOf(= 홈 index.html promoOf) · 금액 = S.priceRow 와 같은 수식(현금가 = S.after(정가, 할인율) · 할부 % = 할인율 + 금융할인율) · 새 숫자 없음
    ★재고 대수·색 개수 같은 숫자는 어디에도 안 씀(차장님 12/6 "댓수는 적지 말구") · 사진 = 홈 famPhoto 순서(official.json 공식 사진 → 트림 추천 사진 t.사진 → 회색 실루엣) · 사진 못 불러오면 실루엣으로 바꿈 */
 (function () {
@@ -237,7 +239,7 @@
     if (t.조건 && D.cars.기준 && D.cars.기준.조건월 === S.ym() && S.promoOK(D.promo)) { var c = t.조건.filter(function (x) { return x.연식 === y; })[0]; if (c) return c; }
     if (!S.promoOK(D.promo)) return null; var k = nm(t.모델), pr = priceOf(t, y);
     return D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && nm(x.모델) === k; })[0]
-      || D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && pr && x.정가 === pr && nm(x.모델).indexOf(k.slice(0, 6)) === 0; })[0] || null;
+      || D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && pr && x.정가 === pr && nm(x.모델).indexOf(k.slice(0, 6)) === 0 && S.engOf(x.모델) === S.engOf(t.모델); })[0] || null;   // 12/8 J1208-11 엔진 표시 같을 때만
   }
   function muiOn(D) { var v = D.cars && D.cars.기준 && D.cars.기준.무이자유효; if (!v) return false; var d = new Date(); return (d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)) <= v; }
   function muiOf(D, t, y) { if (!t || !t.무이자 || !muiOn(D)) return null; return t.무이자.filter(function (x) { return x.연식 === y; })[0] || null; }
@@ -362,6 +364,22 @@
     if (!seen) setTimeout(function () { Z.hint.classList.add('off'); setTimeout(function () { Z.hint.hidden = true; }, 600); }, 3000);
   }
   function closeZoom() { if (!ZM || ZM.z.hidden) return; ZM.z.hidden = true; document.documentElement.classList.remove('pk-zopen'); if (ZM.from && document.contains(ZM.from)) try { ZM.from.focus({ preventScroll: true }); } catch (e) {} }
+  // ── 12/8 본부 덧붙임: 자세히 화면(index.html)에도 카드와 같은 '옵션표 보기' — 같은 approach.json · 같은 트림·같은 연식 쪽만 · 같은 크게 보기 ──
+  var AP_P = null;
+  S.apButton = function (name, y, yy) {   // → Promise(단추 또는 null)
+    if (!AP_P) AP_P = S.getJSON('approach.json').then(function (j) { return (j && j.모델) || {}; }).catch(function () { return {}; });
+    return AP_P.then(function (A) {
+      var k = String(name || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(), l = (A[k] || []).filter(function (x) { return x.연식 === y; });
+      if (!l.length) return null;
+      var ttl = S.plainName(name) + (yy ? ' · ' + yy : ''), b = btn('pk-ap', '옵션표 보기'); b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () {
+        var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.'));
+        l.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (l.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); v.appendChild(a); });
+        openSheet(ttl, v, true);
+      });
+      return b;
+    });
+  };
 
   S.pick = function (o) {
     var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
@@ -405,7 +423,7 @@
       return wrap;
     }
     function openBoard() {
-      var b = board(true), bd = sheetEl().bd; openSheet('다른 차 고르기', b, true, function () { b.spy(bd.getBoundingClientRect().top + 80); });
+      var b = board(true), bd = sheetEl().bd; openSheet('다른 차량 선택', b, true, function () { b.spy(bd.getBoundingClientRect().top + 80); });
       var cur = b.querySelector('[aria-current]'); if (cur) setTimeout(function () { var r = cur.getBoundingClientRect(), br = bd.getBoundingClientRect(); if (r.bottom > br.bottom) bd.scrollTop += r.top - br.top - 96; }, 0);
     }
     // ── 이 차 상담하기: 카톡 · 문자(차 이름 담김) · 전화 — 주소·번호는 S.kakao · S.tel 그대로 ──
@@ -483,7 +501,7 @@
     function sortRows(a, b) { var x = cash(a), y = cash(b); if (x == null && y != null) return 1; if (y == null && x != null) return -1; return (x || 0) - (y || 0) || (a.모델 < b.모델 ? -1 : 1); }
     // ── 2단계: 그 차 한 쪽 ──
     function famView(x) {
-      var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차 고르기');
+      var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차량 선택');
       ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
       hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw); hero.appendChild(hd); v.appendChild(hero);
       if (!x.has) {
