@@ -62,7 +62,7 @@
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).catch(old); return true; } return old();
   };
   S.toast = function (m) { var x = el('div', 'pk-toast', m); x.setAttribute('role', 'status'); document.body.appendChild(x); x.getBoundingClientRect(); x.classList.add('on'); setTimeout(function () { x.classList.remove('on'); setTimeout(function () { x.remove(); }, 300); }, 2600); };
-  S.kakaoCopy = function (a, getText) { a.addEventListener('click', function () { var t = getText && getText(); if (!t) return; S.copyText(t); S.toast('첫 글을 복사했어요 · 카톡 창에 붙여넣기만 하세요'); }); return a; };
+  S.kakaoCopy = function (a, getText) { a.addEventListener('click', function () { var t = getText && getText(); if (!t) return; S.copyText(t); S.toast('상담 메시지를 복사했어요 · 카톡 창에 붙여넣기만 하세요'); }); return a; };
   S.ctaText = function () { return ''; };   // 아래 고정 '카톡 상담'이 복사할 글(차 고르기·자세히 화면이 바꿔 넣음)
   // J1206-15 쉬운 말 5번: 차종 칩 밑 설명 = 홈 index.html 의 GROUPS(차 분류 표 · 147줄) 값 그대로 옮김(새 분류 안 만듦 · 홈 표를 고치면 여기도) · 표에 없으면 설명 없음
   S.GROUPS = [['세단', /^(A|C|E|S|V)클래스$|^CLA$|^CLE$/], ['SUV', /^G클래스$|^GL/], ['전기차', /^EQ|일렉트릭/], ['쿠페·AMG', /AMG GT|^SL$/]];
@@ -100,6 +100,9 @@
   // 시트색 순서: 블랙 → 브라운 → 베이지 → 그 밖 특수색(차장님 10/28) · 투톤은 앞에 나온 색 기준 · 같은 칸이면 단색 먼저, 나머지는 원래 순서
   var INT_RANK = [[/블랙|black/i, 0], [/브라운|brown|통카|시에나|트러플|바히아|바이아|발라오|토바코|헤이즐넛|에스프레소|코냑/i, 1], [/베이지|beige|마키아토|macchiato|아이보리|실크/i, 2], [/레드|red|그레이|gr[ae]y|화이트|white|실버|블루|blue|자바|헬리오스|그린|오렌지|옐로/i, 3]];
   S.intRank = function (s) { var t = String(s || ''), best = 3, at = Infinity; INT_RANK.forEach(function (p) { var m = t.search(p[0]); if (m >= 0 && m < at) { at = m; best = p[1]; } }); return best; };
+  // 12/13 차장님 '시트는 대표색으로 · 블랙, 브라운, 베이지, 레드' = 투톤은 앞 색 기준 · 모르는 이름은 원래 이름 그대로(임의로 바꾸지 않음)
+  var SEAT_TONE = [[/블랙|black/i, '블랙'], [/브라운|brown|통카|시에나|트러플|바히아|바이아|발라오|토바코|헤이즐넛|에스프레소|코냑/i, '브라운'], [/베이지|beige|마키아토|macchiato|아이보리|실크/i, '베이지'], [/레드|red/i, '레드'], [/그레이|gr[ae]y|실버/i, '그레이'], [/화이트|white/i, '화이트'], [/그린|green/i, '그린'], [/블루|blue/i, '블루']];
+  S.seatTone = function (s) { var t = S.cleanInt(s), best = '', at = Infinity; SEAT_TONE.forEach(function (p) { var m = t.search(p[0]); if (m >= 0 && m < at) { at = m; best = p[1]; } }); return best || t; };
   S.intSort = function (list, key) { var k = key || function (x) { return x; }; return list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { var A = k(a[0]), B = k(b[0]); return (S.intRank(A) - S.intRank(B)) || ((/\//.test(A) ? 1 : 0) - (/\//.test(B) ? 1 : 0)) || (a[1] - b[1]); }).map(function (p) { return p[0]; }); };
 
   // 재고: 줄 목록 → 모델별 묶음 (★대수·합계는 쓰지 않는다)
@@ -265,7 +268,7 @@
   }
   function muiOn(D) { var v = D.cars && D.cars.기준 && D.cars.기준.무이자유효; if (!v) return false; var d = new Date(); return (d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2)) <= v; }
   function muiOf(D, t, y) { if (!t || !t.무이자 || !muiOn(D)) return null; return t.무이자.filter(function (x) { return x.연식 === y; })[0] || null; }
-  function muiTxt(m) { return '무이자 ' + (m.선수 ? m.개월.map(function (k) { return k + '개월 · 선수 ' + m.선수[k] + '%'; }).join(' / ') : m.개월.join('·') + '개월'); }
+  function muiTxt(m) { return '무이자 ' + (m.선수 ? m.개월.map(function (k) { return k + '개월 · 선수금 ' + m.선수[k] + '%'; }).join(' / ') : m.개월.join('·') + '개월'); }
   // J1206-19: 할부 값 = 홈 '차 한 대' 화면과 같은 값 → index.html calc() 글자 그대로(새 수식 없음 · 홈 calc 를 고치면 여기도)
   function calc(t, y, pm) {
     var pr = priceOf(t, y) || (pm && pm.정가) || null; if (!pr) return null; var r = pm ? (pm.할인율 || 0) : 0, m = pm ? (pm.금융할인율 || 0) : 0, o = { 정가: pr, 할인율: r, 최종가: S.after(pr, r), 금융할인율: m, 금융최종가: m ? S.after(pr, r, m) : null }; o.할인액 = pr - o.최종가;
@@ -398,7 +401,7 @@
       if (l.length) {
         var ttl = S.plainName(name) + (yy ? ' · ' + yy : ''); b = btn('pk-ap', '옵션표 보기'); b.setAttribute('aria-haspopup', 'dialog');
         b.addEventListener('click', function () {
-          var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.' + (l.some(function (x) { return x.가림; }) ? ' 옵션표 속 옛 가격은 가렸습니다. 가격은 위 가격 기준입니다.' : '')));
+          var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (l.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '')));
           l.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (l.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); v.appendChild(a); });
           openSheet(ttl, v, true);
         });
@@ -420,7 +423,7 @@
     function show(i) {
       var g = list[i], t = catTitle(fam, list, g), n = g.쪽.length, src = '자료 출처 메르세데스-벤츠 코리아' + (g.날짜 ? ' · ' + g.날짜 + ' 판' : '');
       s.tt.textContent = t; if (seg) [].forEach.call(seg.children, function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
-      body.textContent = ''; body.appendChild(el('p', 'pk-aph', '쪽을 누르면 화면 가득 크게 볼 수 있습니다. 모두 ' + n + '쪽입니다.'));
+      body.textContent = ''; body.appendChild(el('p', 'pk-aph', '페이지를 누르면 전체 화면으로 크게 볼 수 있습니다. 총 ' + n + '쪽입니다.'));
       g.쪽.forEach(function (p, k) {
         var fg = el('figure', 'pk-cpg'), a = btn('pk-apa'), im = el('img');
         a.setAttribute('aria-label', t + ' ' + (k + 1) + '쪽 크게 보기');
@@ -496,7 +499,7 @@
     function openAsk(name, yy) {
       var b = el('div', 'pk-askb'), t = el('span'), first = S.askText(name, yy); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
       // J1208-05 3번: 카톡 = 첫 글 복사 + 카톡 열기(오픈채팅 주소는 글 미리 넣기 못 함) · 문자 = 첫 글이 손님 말로 들어감(옛 '상담 신청: … 원하는 색 · 희망 시기를 남겨 주세요.' = 우리 말이 손님 이름으로 나가던 것)
-      var hint = el('p', 'pk-askh'); hint.appendChild(el('span', '', '카톡을 누르면 이 첫 글이 복사됩니다 · 붙여넣기만 하세요')); hint.appendChild(el('b', '', first)); b.appendChild(hint);
+      var hint = el('p', 'pk-askh'); hint.appendChild(el('span', '', '카톡 상담을 누르면 이 메시지가 복사됩니다 · 카톡 창에 붙여넣기만 하세요')); hint.appendChild(el('b', '', first)); b.appendChild(hint);
       b.appendChild(S.kakaoCopy(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'), function () { return first; }));
       b.appendChild(S.a(S.sms(first + '\n희망 시기: '), 'pk-btn', '문자로 상담 요청하기', 'sms'));
       b.appendChild(S.a('tel:' + S.tel, 'pk-btn', '전화하기', 'tel'));
@@ -506,24 +509,24 @@
     var EXT = ['화이트', '실버', '그레이', '블랙', '블루', '브라운', '그린', '레드'];   // = site.js extGroups 순서
     function rank(s) { for (var i = 0; i < EXT.length; i++) if (s.indexOf(EXT[i]) >= 0) return i; return 9; }
     function colors(rs) {
-      var ext = {}, names = []; rs.forEach(function (r) { var e = S.ko(r.외장); if (!e) return; if (!ext[e]) { ext[e] = []; names.push(e); } var i = S.cleanInt(r.내장); if (i && ext[e].indexOf(i) < 0) ext[e].push(i); });
+      var ext = {}, names = []; rs.forEach(function (r) { var e = S.ko(r.외장); if (!e) return; if (!ext[e]) { ext[e] = []; names.push(e); } var i = S.seatTone(r.내장); if (i && ext[e].indexOf(i) < 0) ext[e].push(i); });
       names.sort(function (a, b) { return rank(a) - rank(b); }); if (!names.length) return null;
       var d = el('details', 'pk-col'), sm = el('summary'), dots = el('span', 'pk-dots'), body = el('div', 'pk-colb');
       names.forEach(function (n) { dots.appendChild(S.swatch(n)); }); sm.appendChild(dots); sm.appendChild(el('span', 'pk-colt', '색상·시트 보기')); sm.setAttribute('aria-label', '있는 색 ' + names.join(', ') + ' · 색 이름과 시트 보기');
-      names.forEach(function (n) { var row = el('div', 'pk-cr'), tx = el('div'); row.appendChild(S.swatch(n)); tx.appendChild(el('b', '', n)); if (ext[n].length) { var se = el('span', '', '시트 '); S.intSort(ext[n]).forEach(function (s, k) { if (k) se.appendChild(document.createTextNode(' · ')); se.appendChild(el('i', 'pk-seat', s)); }); tx.appendChild(se); }   /* 시트 이름 하나는 줄에서 안 끊김 */ row.appendChild(tx); body.appendChild(row); });
+      names.forEach(function (n) { var row = el('div', 'pk-cr'), tx = el('div'); row.appendChild(S.swatch(n)); tx.appendChild(el('b', '', n)); if (ext[n].length) { var se = el('div', 'pk-seats'); se.appendChild(el('em', 'pk-seatl', '시트')); S.intSort(ext[n]).forEach(function (s) { var c = el('i', 'pk-seat'); c.appendChild(S.swatch(s, true)); c.appendChild(document.createTextNode(s)); se.appendChild(c); }); tx.appendChild(se); }   /* 12/13 외장(굵은 이름)과 시트(작은 '시트' 꼬리표 + 대표색 칩)를 눈으로 나눔 */ row.appendChild(tx); body.appendChild(row); });
       d.appendChild(sm); d.appendChild(body); return d;
     }
     // J1208-05 6번(차장님 12/8 '가격 풀이 펼침'): 정가 → 이달 할인 → 벤츠파이낸셜 → 기준 날짜를 영수증처럼 한 줄씩
-    //   값 = 홈 '자세히' 화면 '가격 내역 보기'(index.html renderDetail line())와 같은 수식·같은 값만(정가 · −할인액 = 정가 − 현금가 · −(현금가 − 할부가)) · 날짜 = cars.json 기준.재고(바닥 'M월 D일 기준'과 같음) · 조건 끝 = promo.json 유효기간(자세히 'M월 D일까지 조건'과 같음) · 새 숫자 없음
+    //   값 = 홈 '자세히' 화면 '가격 내역 보기'(index.html renderDetail line())와 같은 수식·같은 값만(정가 · −할인액 = 정가 − 현금가 · −(현금가 − 할부가)) · 날짜 = cars.json 기준.재고(바닥 'M월 D일 기준'과 같음) · 조건 끝 = promo.json 유효기간(자세히 'M월 D일까지 적용'과 같음) · 새 숫자 없음
     function calcBox(r, x, k) {
-      var d = el('details', 'pk-calc'), sm = el('summary', '', '가격 풀이 보기'), ls = el('div', 'pk-cl2'), mo = P.D.promo && P.D.promo.월 ? parseInt(P.D.promo.월.slice(5), 10) + '월' : '이달', cash0 = S.after(r.가격, x.할인율);
+      var d = el('details', 'pk-calc'), sm = el('summary', '', '가격 내역 보기'), ls = el('div', 'pk-cl2'), mo = P.D.promo && P.D.promo.월 ? parseInt(P.D.promo.월.slice(5), 10) + '월' : '이달', cash0 = S.after(r.가격, x.할인율);
       function ln(a, b, cls) { var q = el('div', cls || ''); q.appendChild(el('span', '', a)); q.appendChild(el('b', 'num', b)); ls.appendChild(q); }
       ln('정가 (권장 소비자가격)', S.man(r.가격));
       ln(mo + ' 할인 ' + x.할인율 + '%', '−' + S.man(r.가격 - cash0));
       ln('현금 구매', S.man(cash0), 'tot');
-      if (k && k.금융최종가) { ln('벤츠파이낸셜 할부 이용 시 ' + k.금융할인율 + '% 더', '−' + S.man(cash0 - k.금융최종가)); ln('벤츠파이낸셜 할부', S.man(k.금융최종가), 'tot fin'); }
+      if (k && k.금융최종가) { ln('벤츠파이낸셜 할부 이용 시 ' + k.금융할인율 + '% 추가 할인', '−' + S.man(cash0 - k.금융최종가)); ln('벤츠파이낸셜 할부', S.man(k.금융최종가), 'tot fin'); }
       var day = S.asofDay(P.D.cars.기준 && P.D.cars.기준.재고), end = P.D.promo && P.D.promo.유효기간 ? S.asofDay(P.D.promo.유효기간) : '';
-      var nt = [day ? day + ' 기준' : '', end ? end + '까지 조건' : '', k && k.금융최종가 ? '벤츠파이낸셜은 심사 후' : '', '등록비 별도'].filter(Boolean).join(' · ');
+      var nt = [day ? day + ' 기준' : '', end ? end + '까지 적용' : '', k && k.금융최종가 ? '벤츠파이낸셜은 심사 후' : '', '등록비 별도'].filter(Boolean).join(' · ');
       ls.appendChild(el('p', 'pk-cln', nt)); d.appendChild(sm); d.appendChild(ls); return d;
     }
     function cell(a, b, cls) { var c = el('div', cls || ''); c.appendChild(el('span', '', a)); c.appendChild(el('b', 'num', b)); return c; }
@@ -560,7 +563,7 @@
     function openAp(name, yy, list) {
       var b = el('div', 'pk-apv'), ttl = S.plainName(name) + (yy ? ' · ' + yy : '');
       // J1208-05 2번: 옛 = 그림 누르면 그림 파일만 새 창(사이트 밖) → 누르면 같은 창 안 크게 보기(손가락 확대·이동)
-      b.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.' + (list.some(function (x) { return x.가림; }) ? ' 옵션표 속 옛 가격은 가렸습니다. 가격은 위 가격 기준입니다.' : '')));
+      b.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (list.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '')));
       list.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (list.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); b.appendChild(a); });
       var ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(name, yy); }); b.appendChild(ask);
       openSheet(ttl, b, true);
@@ -597,7 +600,7 @@
       var q = S.norm(P.text), wrap = el('div', 'pk-res'), by = {};
       P.rows.forEach(function (r) { var hit = r.rs.filter(function (s) { return S.norm([r.계열, r.모델, s.외장, s.내장, s.연식].join(' ')).indexOf(q) >= 0; }); if (hit.length) (by[r.계열] = by[r.계열] || []).push([r, hit]); });
       var fams = Object.keys(by).sort(function (a, b) { return ord(a) - ord(b); });
-      if (!fams.length) { wrap.appendChild(el('div', 'empty', '조건에 맞는 차가 없습니다 — 다른 색·차종으로 보거나 문의해 주세요.')); return wrap; }
+      if (!fams.length) { wrap.appendChild(el('div', 'empty', '조건에 맞는 차가 없습니다. 다른 색상·차종으로 찾아보거나 문의해 주세요.')); return wrap; }
       fams.forEach(function (f) {
         var h = btn('pk-rh'); h.appendChild(el('b', '', f)); h.addEventListener('click', function () { go(f); }); wrap.appendChild(h);
         var list = el('div', 'pk-trims'); by[f].sort(function (a, b) { return sortRows(a[0], b[0]); }).forEach(function (p) { list.appendChild(trimCard(p[0], p[1], true)); }); wrap.appendChild(list);

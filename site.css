@@ -1436,7 +1436,11 @@ html body.sub .pk-t .pk-ask{background:var(--c-soft);color:var(--c-ink)}
 @media (hover:hover) and (pointer:fine){html body.sub .pk-t .pk-ask:hover{background:#e4e4e8}}
 html body.sub .pk-det{box-shadow:none;background:transparent;padding:0 var(--s2) 0 var(--s4);gap:6px}
 html body.sub .pk-det::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg)}
-html body.sub .pk-seat{font-style:normal;display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}   /* 짧은 이름은 한 덩어리 · 아주 긴 영어 원문 이름은 칸 안에서 접힘 */
+html body.sub .pk-seat{font-style:normal;display:inline-block;max-width:100%;vertical-align:top;overflow-wrap:anywhere}
+html body.sub .pk-seats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px}   /* 12/13 시트 = 외장 이름 아래 따로 한 줄 */
+html body.sub .pk-seatl{font-style:normal;font-size:13px;font-weight:600;color:var(--c-ink2);background:rgba(0,0,0,.06);border-radius:6px;padding:2px 8px}
+html body.sub .pk-seats .pk-seat{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--c-ink)}
+html body.sub .pk-seats .sw{width:14px;height:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);border-radius:50%}   /* 짧은 이름은 한 덩어리 · 아주 긴 영어 원문 이름은 칸 안에서 접힘 */
 @media (min-width:900px){html body.pk #bottom .wrap{max-width:1136px}html body.pk .ask{max-width:420px}}
 html body.sub .pk-t .pk-act{margin-top:auto;padding-top:var(--s3)}   /* PC 여러 칸: 카드 높이가 달라도 단추 줄은 맨 아래에 맞춤 */
 
