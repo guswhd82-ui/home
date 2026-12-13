@@ -356,8 +356,8 @@
     }, true);
     return ZM;
   }
-  function openZoom(src, title, from) {
-    var Z = zoomEl(); Z.from = from || document.activeElement; Z.tt.textContent = title || '옵션표'; Z.im.alt = (title || '') + ' 옵션표'; Z.im.src = src; Z.z.hidden = false; document.documentElement.classList.add('pk-zopen');
+  function openZoom(src, title, from, kind) {   // kind = '옵션표'(기본) · '카탈로그'(J1211 공식 카탈로그 쪽)
+    kind = kind || '옵션표'; var Z = zoomEl(); Z.from = from || document.activeElement; Z.tt.textContent = title || kind; Z.im.alt = (title || '') + ' ' + kind; Z.z.setAttribute('aria-label', kind + ' 크게 보기'); Z.im.src = src; Z.z.hidden = false; document.documentElement.classList.add('pk-zopen');
     Z.set(1); Z.sc.scrollTop = 0; Z.sc.scrollLeft = 0; setTimeout(function () { try { Z.z.querySelector('.pk-zx').focus({ preventScroll: true }); } catch (e) {} }, 30);
     var seen = true; try { seen = localStorage.getItem('pkZHint') === '1'; localStorage.setItem('pkZHint', '1'); } catch (e) { seen = !!Z.hintDone; }
     Z.hintDone = true; Z.hint.hidden = seen; Z.hint.classList.remove('off');
@@ -366,20 +366,61 @@
   function closeZoom() { if (!ZM || ZM.z.hidden) return; ZM.z.hidden = true; document.documentElement.classList.remove('pk-zopen'); if (ZM.from && document.contains(ZM.from)) try { ZM.from.focus({ preventScroll: true }); } catch (e) {} }
   // ── 12/8 본부 덧붙임: 자세히 화면(index.html)에도 카드와 같은 '옵션표 보기' — 같은 approach.json · 같은 트림·같은 연식 쪽만 · 같은 크게 보기 ──
   var AP_P = null;
-  S.apButton = function (name, y, yy) {   // → Promise(단추 또는 null)
+  S.apButton = function (name, y, yy) {   // → Promise(단추 또는 null) · J1211: 그 트림 차종의 공식 카탈로그가 있으면 '공식 카탈로그' 단추도 같이(둘이면 묶음 하나)
     if (!AP_P) AP_P = S.getJSON('approach.json').then(function (j) { return (j && j.모델) || {}; }).catch(function () { return {}; });
-    return AP_P.then(function (A) {
-      var k = String(name || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(), l = (A[k] || []).filter(function (x) { return x.연식 === y; });
-      if (!l.length) return null;
-      var ttl = S.plainName(name) + (yy ? ' · ' + yy : ''), b = btn('pk-ap', '옵션표 보기'); b.setAttribute('aria-haspopup', 'dialog');
-      b.addEventListener('click', function () {
-        var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.'));
-        l.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (l.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); v.appendChild(a); });
-        openSheet(ttl, v, true);
-      });
-      return b;
+    return Promise.all([AP_P, catData()]).then(function (r) {
+      var A = r[0], C = r[1];
+      // J1211-05: 전체 이름(KR7·KR9 처럼 값이 다른 트림은 approach.json 이 전체 이름으로 둠) 먼저 · 없으면 (KRn) 뗀 이름
+      var f = String(name || '').replace(/\s+/g, ' ').trim(), k = f.replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(), l = (A[f] || A[k] || []).filter(function (x) { return x.연식 === y; });
+      var b = null, tm = C && C.트림 && (C.트림[f] || C.트림[k]), cb = tm ? catButton(C, tm[0], tm[1], 'pk-ap pk-catd') : null;
+      if (l.length) {
+        var ttl = S.plainName(name) + (yy ? ' · ' + yy : ''); b = btn('pk-ap', '옵션표 보기'); b.setAttribute('aria-haspopup', 'dialog');
+        b.addEventListener('click', function () {
+          var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.' + (l.some(function (x) { return x.가림; }) ? ' 옵션표 속 옛 가격은 가렸습니다. 가격은 위 가격 기준입니다.' : '')));
+          l.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (l.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); v.appendChild(a); });
+          openSheet(ttl, v, true);
+        });
+      }
+      if (b && cb) { var w = el('div', 'pk-apw'); w.appendChild(b); w.appendChild(cb); return w; }
+      return b || cb;
     });
   };
+  // ── J1211(차장님 12/11 '공식 카달로그 바로볼수있게도 셋팅해놔'): 공식 카탈로그를 사이트 안에서 쪽 그림으로 바로 보기(내려받기 없음) ──
+  //   catalog_pages.json = 카탈로그_쪽그림.py(공식 PDF 쪽을 그대로 그림으로 · 글·사진·로고 손대지 않음 · 그림에 글자 안 넣음) · 차종마다 갈래(기본·AMG·마이바흐…) = 판 위 탭
+  //   ★내리는 스위치 = catalog_pages.json 의 "공개": false → 모든 화면에서 단추가 안 보임(옛 '카탈로그 다운로드' 줄은 그대로)
+  //   쪽 아래 = '자료 출처 메르세데스-벤츠 코리아 · 판 날짜'(HTML 글) · 판 맨 아래 = 공식 원본 주소(no-referrer = 공식 사이트가 다른 사이트 referer 면 404)
+  var CAT_P = null;
+  function catData() { if (!CAT_P) CAT_P = S.getJSON('catalog_pages.json').then(function (j) { return j && j.공개 !== false && j.목록 ? j : null; }).catch(function () { return null; }); return CAT_P; }
+  S.catData = catData;
+  function catTitle(fam, list, g) { return fam + (g.이름 && g.이름 !== '기본' ? ' ' + g.이름 : '') + ' 공식 카탈로그' + (g.날짜 ? ' · ' + g.날짜 + ' 판' : ''); }   // 갈래 하나뿐이어도 AMG·마이바흐면 제목에 씀(예 E클래스는 지금 AMG 판만 있음)
+  function openCat(fam, list, pick) {
+    var v = el('div', 'pk-apv pk-catv'), body = el('div', 'pk-catp'), seg = null, s = sheetEl();
+    function show(i) {
+      var g = list[i], t = catTitle(fam, list, g), n = g.쪽.length, src = '자료 출처 메르세데스-벤츠 코리아' + (g.날짜 ? ' · ' + g.날짜 + ' 판' : '');
+      s.tt.textContent = t; if (seg) [].forEach.call(seg.children, function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
+      body.textContent = ''; body.appendChild(el('p', 'pk-aph', '쪽을 누르면 화면 가득 크게 볼 수 있습니다. 모두 ' + n + '쪽입니다.'));
+      g.쪽.forEach(function (p, k) {
+        var fg = el('figure', 'pk-cpg'), a = btn('pk-apa'), im = el('img');
+        a.setAttribute('aria-label', t + ' ' + (k + 1) + '쪽 크게 보기');
+        im.loading = 'lazy'; im.decoding = 'async'; im.width = 1200; im.height = 900; im.alt = ''; im.src = p;   // loading 을 src 보다 먼저(src 를 먼저 넣으면 화면 밖 쪽까지 다 받아 버림)
+        a.appendChild(im); a.addEventListener('click', function () { openZoom(p, t + ' · ' + (k + 1) + '/' + n + '쪽', a, '카탈로그'); });
+        fg.appendChild(a); fg.appendChild(el('figcaption', 'pk-csrc', src)); body.appendChild(fg);
+      });
+      var og = el('p', 'pk-corig'), oa = el('a', '', 'Mercedes-Benz Korea 공식 카탈로그 원본');
+      oa.href = g.주소; oa.target = '_blank'; oa.rel = 'noreferrer noopener'; oa.setAttribute('referrerpolicy', 'no-referrer'); og.appendChild(oa); body.appendChild(og);
+      s.bd.scrollTop = 0;
+    }
+    if (list.length > 1) {
+      seg = el('div', 'pk-seg pk-cseg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '카탈로그 갈래'); seg.style.setProperty('--n', list.length);
+      list.forEach(function (g, i) { var b = btn('', g.이름); b.addEventListener('click', function () { show(i); }); seg.appendChild(b); }); v.appendChild(seg);
+    }
+    v.appendChild(body); openSheet(fam + ' 공식 카탈로그', v, true); show(Math.max(0, Math.min(pick || 0, list.length - 1)));
+  }
+  function catButton(C, fam, pick, cls) {   // C = catalog_pages.json(공개일 때만 · 아니면 null) — 그 차종 카탈로그가 없으면 null
+    var list = C && C.목록 && C.목록[fam]; if (!list || !list.length) return null;
+    var one = list.length === 1 && list[0].이름 !== '기본' ? ' · ' + list[0].이름 : '';   // 판이 하나뿐이고 기본이 아니면 단추에 갈래 이름(예 E클래스 = 'AMG' 판만 있음)
+    var b = btn(cls || 'pk-catb', '공식 카탈로그' + (cls ? '' : one)); b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', function () { openCat(fam, list, pick); }); return b;
+  }
 
   S.pick = function (o) {
     var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
@@ -489,11 +530,12 @@
     // ── J1208-03(차장님 12/8 "차종별 어프로치 볼수있게 버튼만들어서 … 한장한장 다 짤라서 해당되는 차종에 붙여") ──
     //   approach.json = 어프로치_자르기.py(쪽마다 자른 그림 · 쪽의 정가가 12월 확인값과 같은 쪽만) · 모델 이름 = 전산 꼬리 (KRn) 뗀 이름 · 같은 연식 쪽만(다른 연식 값이 섞이지 않게)
     function apKey(s) { return String(s || '').replace(/\s*\(KR\d+\)/g, '').replace(/\s+/g, ' ').trim(); }
-    function apOf(name, y) { var A = P.D && P.D.AP, l = A && A[apKey(name)]; if (!l) return null; l = l.filter(function (x) { return x.연식 === y; }); return l.length ? l : null; }
+    // J1211-05: 전체 이름(KR7·KR9 처럼 값이 다른 트림) 먼저 · 없으면 (KRn) 뗀 이름
+    function apOf(name, y) { var A = P.D && P.D.AP, l = A && (A[String(name || '').replace(/\s+/g, ' ').trim()] || A[apKey(name)]); if (!l) return null; l = l.filter(function (x) { return x.연식 === y; }); return l.length ? l : null; }
     function openAp(name, yy, list) {
       var b = el('div', 'pk-apv'), ttl = S.plainName(name) + (yy ? ' · ' + yy : '');
       // J1208-05 2번: 옛 = 그림 누르면 그림 파일만 새 창(사이트 밖) → 누르면 같은 창 안 크게 보기(손가락 확대·이동)
-      b.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.'));
+      b.appendChild(el('p', 'pk-aph', '표를 누르면 화면 가득 크게 볼 수 있습니다.' + (list.some(function (x) { return x.가림; }) ? ' 옵션표 속 옛 가격은 가렸습니다. 가격은 위 가격 기준입니다.' : '')));
       list.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (list.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); b.appendChild(a); });
       var ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(name, yy); }); b.appendChild(ask);
       openSheet(ttl, b, true);
@@ -503,7 +545,9 @@
     function famView(x) {
       var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차량 선택');
       ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
-      hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw); hero.appendChild(hd); v.appendChild(hero);
+      hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw);
+      var cb = catButton(P.D.CAT, x.이름, 0); if (cb) hd.appendChild(cb);   // J1211: 차종마다 '공식 카탈로그' 하나(이름 아래 · 폰은 한 줄 가득)
+      hero.appendChild(hd); v.appendChild(hero);
       if (!x.has) {
         var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));
         a.addEventListener('click', function () { openAsk(x.이름, ''); }); no.appendChild(a); v.appendChild(no);
@@ -548,8 +592,8 @@
     var tk = false; window.addEventListener('scroll', function () { if (tk || !spyBoard) return; tk = true; requestAnimationFrame(function () { tk = false; if (spyBoard) spyBoard.spy(160); }); }, { passive: true });
     window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
     if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
-    Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; }), S.getJSON('approach.json').catch(function () { return null; })]).then(function (a) {
-      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {} }; P.rows = build(P.D);
+    Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; }), S.getJSON('approach.json').catch(function () { return null; }), catData()]).then(function (a) {
+      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {}, CAT: a[5] }; P.rows = build(P.D);   // J1211 CAT = catalog_pages.json(없거나 '공개' false 면 null)
       if (o.ready) o.ready(P.D); render();
     }).catch(function () { if (o.fail) o.fail(); });
     return P;

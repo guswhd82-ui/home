@@ -1559,3 +1559,17 @@ html body.sub .dv-b{min-width:0;padding-top:6px}
 html body.sub .dv-b h3{margin:0 0 var(--s2);font-size:var(--t3);font-weight:700;line-height:1.3}
 html body.sub .dv-b p{margin:0 0 var(--s2);font-size:var(--t2);line-height:1.6;color:var(--c-ink2)}
 html body.sub .dv-b .post{margin-top:var(--s2)}
+/* J1211 공식 카탈로그 바로 보기(차장님 12/11) — 단추 = '옵션표 보기'와 같은 모양 · 차 한 쪽은 이름 아래 한 줄 가득(폰) · 판 = 옵션표 판과 같은 쪽 그림 + 쪽 아래 출처 한 줄 + 맨 아래 원본 주소 */
+html body.sub .pk-hd{flex-wrap:wrap}
+html body.sub .pk-catb{flex:1 0 100%;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #1a1a1a;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#1a1a1a;cursor:pointer}
+html body.sub .pk-catb:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-catb:hover{background:#1a1a1a;color:#fff}}
+@media (min-width:900px){html body.sub .pk-catb{flex:none;padding:8px 22px}}
+.pk-apw{display:flex;flex-direction:column}
+.pk-catp{display:flex;flex-direction:column;gap:18px}
+.pk-cpg{margin:0}
+.pk-cpg .pk-apa img{background:#f2f2f4}
+.pk-csrc{margin:6px 2px 0;font-size:12px;line-height:1.4;color:var(--c-mute)}
+.pk-corig{margin:6px 0 4px;font-size:var(--t1);text-align:center;color:var(--c-mute)}
+.pk-corig a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html body.sub .pk-catv .pk-cseg button{white-space:normal;line-height:1.2;font-size:14px;word-break:keep-all}

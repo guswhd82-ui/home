@@ -1,0 +1,1587 @@
+{
+ "기준": "2026-12-07",
+ "공개": true,
+ "목록": {
+  "S클래스": [
+   {
+    "이름": "기본",
+    "제목": "The new S-Class",
+    "날짜": "2026-09-14",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_S-Class_Catalogue_20260914.pdf",
+    "쪽": [
+     "img/catalog/8490c90dc7/p001.webp",
+     "img/catalog/8490c90dc7/p002.webp",
+     "img/catalog/8490c90dc7/p003.webp",
+     "img/catalog/8490c90dc7/p004.webp",
+     "img/catalog/8490c90dc7/p005.webp",
+     "img/catalog/8490c90dc7/p006.webp",
+     "img/catalog/8490c90dc7/p007.webp",
+     "img/catalog/8490c90dc7/p008.webp",
+     "img/catalog/8490c90dc7/p009.webp",
+     "img/catalog/8490c90dc7/p010.webp",
+     "img/catalog/8490c90dc7/p011.webp",
+     "img/catalog/8490c90dc7/p012.webp",
+     "img/catalog/8490c90dc7/p013.webp",
+     "img/catalog/8490c90dc7/p014.webp",
+     "img/catalog/8490c90dc7/p015.webp",
+     "img/catalog/8490c90dc7/p016.webp",
+     "img/catalog/8490c90dc7/p017.webp",
+     "img/catalog/8490c90dc7/p018.webp",
+     "img/catalog/8490c90dc7/p019.webp",
+     "img/catalog/8490c90dc7/p020.webp",
+     "img/catalog/8490c90dc7/p021.webp",
+     "img/catalog/8490c90dc7/p022.webp",
+     "img/catalog/8490c90dc7/p023.webp",
+     "img/catalog/8490c90dc7/p024.webp",
+     "img/catalog/8490c90dc7/p025.webp",
+     "img/catalog/8490c90dc7/p026.webp",
+     "img/catalog/8490c90dc7/p027.webp",
+     "img/catalog/8490c90dc7/p028.webp",
+     "img/catalog/8490c90dc7/p029.webp",
+     "img/catalog/8490c90dc7/p030.webp",
+     "img/catalog/8490c90dc7/p031.webp",
+     "img/catalog/8490c90dc7/p032.webp",
+     "img/catalog/8490c90dc7/p033.webp",
+     "img/catalog/8490c90dc7/p034.webp",
+     "img/catalog/8490c90dc7/p035.webp",
+     "img/catalog/8490c90dc7/p036.webp",
+     "img/catalog/8490c90dc7/p037.webp",
+     "img/catalog/8490c90dc7/p038.webp",
+     "img/catalog/8490c90dc7/p039.webp",
+     "img/catalog/8490c90dc7/p040.webp",
+     "img/catalog/8490c90dc7/p041.webp",
+     "img/catalog/8490c90dc7/p042.webp",
+     "img/catalog/8490c90dc7/p043.webp",
+     "img/catalog/8490c90dc7/p044.webp",
+     "img/catalog/8490c90dc7/p045.webp",
+     "img/catalog/8490c90dc7/p046.webp",
+     "img/catalog/8490c90dc7/p047.webp",
+     "img/catalog/8490c90dc7/p048.webp",
+     "img/catalog/8490c90dc7/p049.webp",
+     "img/catalog/8490c90dc7/p050.webp"
+    ]
+   }
+  ],
+  "E클래스": [
+   {
+    "이름": "AMG",
+    "제목": "The new Mercedes-AMG E-Class",
+    "날짜": "2026-05-19",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-AMG%20E-Class_Catalogue_20260519.pdf",
+    "쪽": [
+     "img/catalog/3e1f758dab/p001.webp",
+     "img/catalog/3e1f758dab/p002.webp",
+     "img/catalog/3e1f758dab/p003.webp",
+     "img/catalog/3e1f758dab/p004.webp",
+     "img/catalog/3e1f758dab/p005.webp",
+     "img/catalog/3e1f758dab/p006.webp",
+     "img/catalog/3e1f758dab/p007.webp",
+     "img/catalog/3e1f758dab/p008.webp",
+     "img/catalog/3e1f758dab/p009.webp",
+     "img/catalog/3e1f758dab/p010.webp",
+     "img/catalog/3e1f758dab/p011.webp",
+     "img/catalog/3e1f758dab/p012.webp",
+     "img/catalog/3e1f758dab/p013.webp",
+     "img/catalog/3e1f758dab/p014.webp",
+     "img/catalog/3e1f758dab/p015.webp",
+     "img/catalog/3e1f758dab/p016.webp",
+     "img/catalog/3e1f758dab/p017.webp",
+     "img/catalog/3e1f758dab/p018.webp",
+     "img/catalog/3e1f758dab/p019.webp",
+     "img/catalog/3e1f758dab/p020.webp",
+     "img/catalog/3e1f758dab/p021.webp",
+     "img/catalog/3e1f758dab/p022.webp",
+     "img/catalog/3e1f758dab/p023.webp"
+    ]
+   }
+  ],
+  "GLC": [
+   {
+    "이름": "기본",
+    "제목": "The new GLC & GLC Coupé",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20GLC%20n%20GLC%20Coupe_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/f4493c9b26/p001.webp",
+     "img/catalog/f4493c9b26/p002.webp",
+     "img/catalog/f4493c9b26/p003.webp",
+     "img/catalog/f4493c9b26/p004.webp",
+     "img/catalog/f4493c9b26/p005.webp",
+     "img/catalog/f4493c9b26/p006.webp",
+     "img/catalog/f4493c9b26/p007.webp",
+     "img/catalog/f4493c9b26/p008.webp",
+     "img/catalog/f4493c9b26/p009.webp",
+     "img/catalog/f4493c9b26/p010.webp",
+     "img/catalog/f4493c9b26/p011.webp",
+     "img/catalog/f4493c9b26/p012.webp",
+     "img/catalog/f4493c9b26/p013.webp",
+     "img/catalog/f4493c9b26/p014.webp",
+     "img/catalog/f4493c9b26/p015.webp",
+     "img/catalog/f4493c9b26/p016.webp",
+     "img/catalog/f4493c9b26/p017.webp",
+     "img/catalog/f4493c9b26/p018.webp",
+     "img/catalog/f4493c9b26/p019.webp",
+     "img/catalog/f4493c9b26/p020.webp",
+     "img/catalog/f4493c9b26/p021.webp",
+     "img/catalog/f4493c9b26/p022.webp",
+     "img/catalog/f4493c9b26/p023.webp",
+     "img/catalog/f4493c9b26/p024.webp",
+     "img/catalog/f4493c9b26/p025.webp",
+     "img/catalog/f4493c9b26/p026.webp",
+     "img/catalog/f4493c9b26/p027.webp",
+     "img/catalog/f4493c9b26/p028.webp",
+     "img/catalog/f4493c9b26/p029.webp",
+     "img/catalog/f4493c9b26/p030.webp",
+     "img/catalog/f4493c9b26/p031.webp",
+     "img/catalog/f4493c9b26/p032.webp",
+     "img/catalog/f4493c9b26/p033.webp",
+     "img/catalog/f4493c9b26/p034.webp",
+     "img/catalog/f4493c9b26/p035.webp",
+     "img/catalog/f4493c9b26/p036.webp",
+     "img/catalog/f4493c9b26/p037.webp",
+     "img/catalog/f4493c9b26/p038.webp",
+     "img/catalog/f4493c9b26/p039.webp",
+     "img/catalog/f4493c9b26/p040.webp",
+     "img/catalog/f4493c9b26/p041.webp",
+     "img/catalog/f4493c9b26/p042.webp",
+     "img/catalog/f4493c9b26/p043.webp",
+     "img/catalog/f4493c9b26/p044.webp",
+     "img/catalog/f4493c9b26/p045.webp",
+     "img/catalog/f4493c9b26/p046.webp",
+     "img/catalog/f4493c9b26/p047.webp",
+     "img/catalog/f4493c9b26/p048.webp",
+     "img/catalog/f4493c9b26/p049.webp",
+     "img/catalog/f4493c9b26/p050.webp",
+     "img/catalog/f4493c9b26/p051.webp",
+     "img/catalog/f4493c9b26/p052.webp",
+     "img/catalog/f4493c9b26/p053.webp",
+     "img/catalog/f4493c9b26/p054.webp",
+     "img/catalog/f4493c9b26/p055.webp",
+     "img/catalog/f4493c9b26/p056.webp",
+     "img/catalog/f4493c9b26/p057.webp",
+     "img/catalog/f4493c9b26/p058.webp",
+     "img/catalog/f4493c9b26/p059.webp",
+     "img/catalog/f4493c9b26/p060.webp",
+     "img/catalog/f4493c9b26/p061.webp",
+     "img/catalog/f4493c9b26/p062.webp",
+     "img/catalog/f4493c9b26/p063.webp",
+     "img/catalog/f4493c9b26/p064.webp",
+     "img/catalog/f4493c9b26/p065.webp",
+     "img/catalog/f4493c9b26/p066.webp",
+     "img/catalog/f4493c9b26/p067.webp",
+     "img/catalog/f4493c9b26/p068.webp",
+     "img/catalog/f4493c9b26/p069.webp",
+     "img/catalog/f4493c9b26/p070.webp",
+     "img/catalog/f4493c9b26/p071.webp",
+     "img/catalog/f4493c9b26/p072.webp",
+     "img/catalog/f4493c9b26/p073.webp"
+    ]
+   },
+   {
+    "이름": "AMG",
+    "제목": "The new Mercedes-AMG GLC & GLC Coupé",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-AMG%20GLC%20n%20GLC%20Coupe_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/55a27580d6/p001.webp",
+     "img/catalog/55a27580d6/p002.webp",
+     "img/catalog/55a27580d6/p003.webp",
+     "img/catalog/55a27580d6/p004.webp",
+     "img/catalog/55a27580d6/p005.webp",
+     "img/catalog/55a27580d6/p006.webp",
+     "img/catalog/55a27580d6/p007.webp",
+     "img/catalog/55a27580d6/p008.webp",
+     "img/catalog/55a27580d6/p009.webp",
+     "img/catalog/55a27580d6/p010.webp",
+     "img/catalog/55a27580d6/p011.webp",
+     "img/catalog/55a27580d6/p012.webp",
+     "img/catalog/55a27580d6/p013.webp",
+     "img/catalog/55a27580d6/p014.webp",
+     "img/catalog/55a27580d6/p015.webp",
+     "img/catalog/55a27580d6/p016.webp",
+     "img/catalog/55a27580d6/p017.webp",
+     "img/catalog/55a27580d6/p018.webp",
+     "img/catalog/55a27580d6/p019.webp",
+     "img/catalog/55a27580d6/p020.webp",
+     "img/catalog/55a27580d6/p021.webp",
+     "img/catalog/55a27580d6/p022.webp",
+     "img/catalog/55a27580d6/p023.webp",
+     "img/catalog/55a27580d6/p024.webp",
+     "img/catalog/55a27580d6/p025.webp",
+     "img/catalog/55a27580d6/p026.webp",
+     "img/catalog/55a27580d6/p027.webp",
+     "img/catalog/55a27580d6/p028.webp",
+     "img/catalog/55a27580d6/p029.webp",
+     "img/catalog/55a27580d6/p030.webp",
+     "img/catalog/55a27580d6/p031.webp",
+     "img/catalog/55a27580d6/p032.webp",
+     "img/catalog/55a27580d6/p033.webp",
+     "img/catalog/55a27580d6/p034.webp",
+     "img/catalog/55a27580d6/p035.webp",
+     "img/catalog/55a27580d6/p036.webp",
+     "img/catalog/55a27580d6/p037.webp",
+     "img/catalog/55a27580d6/p038.webp",
+     "img/catalog/55a27580d6/p039.webp",
+     "img/catalog/55a27580d6/p040.webp",
+     "img/catalog/55a27580d6/p041.webp",
+     "img/catalog/55a27580d6/p042.webp",
+     "img/catalog/55a27580d6/p043.webp",
+     "img/catalog/55a27580d6/p044.webp",
+     "img/catalog/55a27580d6/p045.webp",
+     "img/catalog/55a27580d6/p046.webp",
+     "img/catalog/55a27580d6/p047.webp",
+     "img/catalog/55a27580d6/p048.webp",
+     "img/catalog/55a27580d6/p049.webp",
+     "img/catalog/55a27580d6/p050.webp",
+     "img/catalog/55a27580d6/p051.webp",
+     "img/catalog/55a27580d6/p052.webp",
+     "img/catalog/55a27580d6/p053.webp",
+     "img/catalog/55a27580d6/p054.webp",
+     "img/catalog/55a27580d6/p055.webp",
+     "img/catalog/55a27580d6/p056.webp",
+     "img/catalog/55a27580d6/p057.webp",
+     "img/catalog/55a27580d6/p058.webp"
+    ]
+   }
+  ],
+  "GLS": [
+   {
+    "이름": "마이바흐",
+    "제목": "The new Mercedes-Maybach GLS",
+    "날짜": "2026-06-22",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-Maybach%20GLS_catalogue_20260622.pdf",
+    "쪽": [
+     "img/catalog/ca89b37f42/p001.webp",
+     "img/catalog/ca89b37f42/p002.webp",
+     "img/catalog/ca89b37f42/p003.webp",
+     "img/catalog/ca89b37f42/p004.webp",
+     "img/catalog/ca89b37f42/p005.webp",
+     "img/catalog/ca89b37f42/p006.webp",
+     "img/catalog/ca89b37f42/p007.webp",
+     "img/catalog/ca89b37f42/p008.webp",
+     "img/catalog/ca89b37f42/p009.webp",
+     "img/catalog/ca89b37f42/p010.webp",
+     "img/catalog/ca89b37f42/p011.webp",
+     "img/catalog/ca89b37f42/p012.webp",
+     "img/catalog/ca89b37f42/p013.webp",
+     "img/catalog/ca89b37f42/p014.webp",
+     "img/catalog/ca89b37f42/p015.webp",
+     "img/catalog/ca89b37f42/p016.webp",
+     "img/catalog/ca89b37f42/p017.webp",
+     "img/catalog/ca89b37f42/p018.webp",
+     "img/catalog/ca89b37f42/p019.webp",
+     "img/catalog/ca89b37f42/p020.webp",
+     "img/catalog/ca89b37f42/p021.webp",
+     "img/catalog/ca89b37f42/p022.webp",
+     "img/catalog/ca89b37f42/p023.webp",
+     "img/catalog/ca89b37f42/p024.webp",
+     "img/catalog/ca89b37f42/p025.webp",
+     "img/catalog/ca89b37f42/p026.webp",
+     "img/catalog/ca89b37f42/p027.webp",
+     "img/catalog/ca89b37f42/p028.webp",
+     "img/catalog/ca89b37f42/p029.webp",
+     "img/catalog/ca89b37f42/p030.webp",
+     "img/catalog/ca89b37f42/p031.webp",
+     "img/catalog/ca89b37f42/p032.webp",
+     "img/catalog/ca89b37f42/p033.webp",
+     "img/catalog/ca89b37f42/p034.webp",
+     "img/catalog/ca89b37f42/p035.webp",
+     "img/catalog/ca89b37f42/p036.webp",
+     "img/catalog/ca89b37f42/p037.webp",
+     "img/catalog/ca89b37f42/p038.webp",
+     "img/catalog/ca89b37f42/p039.webp",
+     "img/catalog/ca89b37f42/p040.webp",
+     "img/catalog/ca89b37f42/p041.webp",
+     "img/catalog/ca89b37f42/p042.webp",
+     "img/catalog/ca89b37f42/p043.webp",
+     "img/catalog/ca89b37f42/p044.webp",
+     "img/catalog/ca89b37f42/p045.webp",
+     "img/catalog/ca89b37f42/p046.webp",
+     "img/catalog/ca89b37f42/p047.webp",
+     "img/catalog/ca89b37f42/p048.webp",
+     "img/catalog/ca89b37f42/p049.webp",
+     "img/catalog/ca89b37f42/p050.webp",
+     "img/catalog/ca89b37f42/p051.webp",
+     "img/catalog/ca89b37f42/p052.webp",
+     "img/catalog/ca89b37f42/p053.webp",
+     "img/catalog/ca89b37f42/p054.webp",
+     "img/catalog/ca89b37f42/p055.webp",
+     "img/catalog/ca89b37f42/p056.webp",
+     "img/catalog/ca89b37f42/p057.webp"
+    ]
+   }
+  ],
+  "CLA": [
+   {
+    "이름": "기본",
+    "제목": "The all-new CLA",
+    "날짜": "2026-10-07",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20all-new%20CLA_catalogue_20261007.pdf",
+    "쪽": [
+     "img/catalog/8c2f8ea646/p001.webp",
+     "img/catalog/8c2f8ea646/p002.webp",
+     "img/catalog/8c2f8ea646/p003.webp",
+     "img/catalog/8c2f8ea646/p004.webp",
+     "img/catalog/8c2f8ea646/p005.webp",
+     "img/catalog/8c2f8ea646/p006.webp",
+     "img/catalog/8c2f8ea646/p007.webp",
+     "img/catalog/8c2f8ea646/p008.webp",
+     "img/catalog/8c2f8ea646/p009.webp",
+     "img/catalog/8c2f8ea646/p010.webp",
+     "img/catalog/8c2f8ea646/p011.webp",
+     "img/catalog/8c2f8ea646/p012.webp",
+     "img/catalog/8c2f8ea646/p013.webp",
+     "img/catalog/8c2f8ea646/p014.webp",
+     "img/catalog/8c2f8ea646/p015.webp",
+     "img/catalog/8c2f8ea646/p016.webp",
+     "img/catalog/8c2f8ea646/p017.webp",
+     "img/catalog/8c2f8ea646/p018.webp",
+     "img/catalog/8c2f8ea646/p019.webp",
+     "img/catalog/8c2f8ea646/p020.webp",
+     "img/catalog/8c2f8ea646/p021.webp",
+     "img/catalog/8c2f8ea646/p022.webp",
+     "img/catalog/8c2f8ea646/p023.webp",
+     "img/catalog/8c2f8ea646/p024.webp",
+     "img/catalog/8c2f8ea646/p025.webp",
+     "img/catalog/8c2f8ea646/p026.webp",
+     "img/catalog/8c2f8ea646/p027.webp",
+     "img/catalog/8c2f8ea646/p028.webp",
+     "img/catalog/8c2f8ea646/p029.webp",
+     "img/catalog/8c2f8ea646/p030.webp",
+     "img/catalog/8c2f8ea646/p031.webp",
+     "img/catalog/8c2f8ea646/p032.webp",
+     "img/catalog/8c2f8ea646/p033.webp"
+    ]
+   },
+   {
+    "이름": "AMG",
+    "제목": "The new Mercedes-AMG CLA",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-AMG%20CLA_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/0748e806dd/p001.webp",
+     "img/catalog/0748e806dd/p002.webp",
+     "img/catalog/0748e806dd/p003.webp",
+     "img/catalog/0748e806dd/p004.webp",
+     "img/catalog/0748e806dd/p005.webp",
+     "img/catalog/0748e806dd/p006.webp",
+     "img/catalog/0748e806dd/p007.webp",
+     "img/catalog/0748e806dd/p008.webp",
+     "img/catalog/0748e806dd/p009.webp",
+     "img/catalog/0748e806dd/p010.webp",
+     "img/catalog/0748e806dd/p011.webp",
+     "img/catalog/0748e806dd/p012.webp",
+     "img/catalog/0748e806dd/p013.webp",
+     "img/catalog/0748e806dd/p014.webp",
+     "img/catalog/0748e806dd/p015.webp",
+     "img/catalog/0748e806dd/p016.webp",
+     "img/catalog/0748e806dd/p017.webp",
+     "img/catalog/0748e806dd/p018.webp"
+    ]
+   }
+  ],
+  "GLE": [
+   {
+    "이름": "AMG",
+    "제목": "The new Mercedes-AMG GLE & GLE Coupé",
+    "날짜": "2026-06-19",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-AMG%20GLE%20n%20GLE%20Coupe_Catalogue_20260619.pdf",
+    "쪽": [
+     "img/catalog/23554bf14a/p001.webp",
+     "img/catalog/23554bf14a/p002.webp",
+     "img/catalog/23554bf14a/p003.webp",
+     "img/catalog/23554bf14a/p004.webp",
+     "img/catalog/23554bf14a/p005.webp",
+     "img/catalog/23554bf14a/p006.webp",
+     "img/catalog/23554bf14a/p007.webp",
+     "img/catalog/23554bf14a/p008.webp",
+     "img/catalog/23554bf14a/p009.webp",
+     "img/catalog/23554bf14a/p010.webp",
+     "img/catalog/23554bf14a/p011.webp",
+     "img/catalog/23554bf14a/p012.webp",
+     "img/catalog/23554bf14a/p013.webp",
+     "img/catalog/23554bf14a/p014.webp",
+     "img/catalog/23554bf14a/p015.webp",
+     "img/catalog/23554bf14a/p016.webp",
+     "img/catalog/23554bf14a/p017.webp",
+     "img/catalog/23554bf14a/p018.webp",
+     "img/catalog/23554bf14a/p019.webp",
+     "img/catalog/23554bf14a/p020.webp",
+     "img/catalog/23554bf14a/p021.webp",
+     "img/catalog/23554bf14a/p022.webp",
+     "img/catalog/23554bf14a/p023.webp",
+     "img/catalog/23554bf14a/p024.webp",
+     "img/catalog/23554bf14a/p025.webp",
+     "img/catalog/23554bf14a/p026.webp",
+     "img/catalog/23554bf14a/p027.webp",
+     "img/catalog/23554bf14a/p028.webp",
+     "img/catalog/23554bf14a/p029.webp",
+     "img/catalog/23554bf14a/p030.webp",
+     "img/catalog/23554bf14a/p031.webp",
+     "img/catalog/23554bf14a/p032.webp",
+     "img/catalog/23554bf14a/p033.webp",
+     "img/catalog/23554bf14a/p034.webp",
+     "img/catalog/23554bf14a/p035.webp",
+     "img/catalog/23554bf14a/p036.webp",
+     "img/catalog/23554bf14a/p037.webp",
+     "img/catalog/23554bf14a/p038.webp",
+     "img/catalog/23554bf14a/p039.webp",
+     "img/catalog/23554bf14a/p040.webp",
+     "img/catalog/23554bf14a/p041.webp",
+     "img/catalog/23554bf14a/p042.webp",
+     "img/catalog/23554bf14a/p043.webp",
+     "img/catalog/23554bf14a/p044.webp",
+     "img/catalog/23554bf14a/p045.webp",
+     "img/catalog/23554bf14a/p046.webp",
+     "img/catalog/23554bf14a/p047.webp",
+     "img/catalog/23554bf14a/p048.webp",
+     "img/catalog/23554bf14a/p049.webp",
+     "img/catalog/23554bf14a/p050.webp",
+     "img/catalog/23554bf14a/p051.webp",
+     "img/catalog/23554bf14a/p052.webp",
+     "img/catalog/23554bf14a/p053.webp",
+     "img/catalog/23554bf14a/p054.webp"
+    ]
+   }
+  ],
+  "A클래스": [
+   {
+    "이름": "해치백",
+    "제목": "The new A-Class",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_A-Class_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/c796692441/p001.webp",
+     "img/catalog/c796692441/p002.webp",
+     "img/catalog/c796692441/p003.webp",
+     "img/catalog/c796692441/p004.webp",
+     "img/catalog/c796692441/p005.webp",
+     "img/catalog/c796692441/p006.webp",
+     "img/catalog/c796692441/p007.webp",
+     "img/catalog/c796692441/p008.webp",
+     "img/catalog/c796692441/p009.webp",
+     "img/catalog/c796692441/p010.webp",
+     "img/catalog/c796692441/p011.webp",
+     "img/catalog/c796692441/p012.webp",
+     "img/catalog/c796692441/p013.webp",
+     "img/catalog/c796692441/p014.webp",
+     "img/catalog/c796692441/p015.webp",
+     "img/catalog/c796692441/p016.webp",
+     "img/catalog/c796692441/p017.webp",
+     "img/catalog/c796692441/p018.webp",
+     "img/catalog/c796692441/p019.webp",
+     "img/catalog/c796692441/p020.webp",
+     "img/catalog/c796692441/p021.webp",
+     "img/catalog/c796692441/p022.webp",
+     "img/catalog/c796692441/p023.webp",
+     "img/catalog/c796692441/p024.webp",
+     "img/catalog/c796692441/p025.webp",
+     "img/catalog/c796692441/p026.webp",
+     "img/catalog/c796692441/p027.webp",
+     "img/catalog/c796692441/p028.webp",
+     "img/catalog/c796692441/p029.webp",
+     "img/catalog/c796692441/p030.webp",
+     "img/catalog/c796692441/p031.webp"
+    ]
+   },
+   {
+    "이름": "세단",
+    "제목": "The new A-Class Sedan",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_The%20new%20A-Class%20Sedan_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/7fb5c04020/p001.webp",
+     "img/catalog/7fb5c04020/p002.webp",
+     "img/catalog/7fb5c04020/p003.webp",
+     "img/catalog/7fb5c04020/p004.webp",
+     "img/catalog/7fb5c04020/p005.webp",
+     "img/catalog/7fb5c04020/p006.webp",
+     "img/catalog/7fb5c04020/p007.webp",
+     "img/catalog/7fb5c04020/p008.webp",
+     "img/catalog/7fb5c04020/p009.webp",
+     "img/catalog/7fb5c04020/p010.webp",
+     "img/catalog/7fb5c04020/p011.webp",
+     "img/catalog/7fb5c04020/p012.webp",
+     "img/catalog/7fb5c04020/p013.webp",
+     "img/catalog/7fb5c04020/p014.webp",
+     "img/catalog/7fb5c04020/p015.webp",
+     "img/catalog/7fb5c04020/p016.webp",
+     "img/catalog/7fb5c04020/p017.webp",
+     "img/catalog/7fb5c04020/p018.webp",
+     "img/catalog/7fb5c04020/p019.webp",
+     "img/catalog/7fb5c04020/p020.webp",
+     "img/catalog/7fb5c04020/p021.webp",
+     "img/catalog/7fb5c04020/p022.webp",
+     "img/catalog/7fb5c04020/p023.webp",
+     "img/catalog/7fb5c04020/p024.webp",
+     "img/catalog/7fb5c04020/p025.webp",
+     "img/catalog/7fb5c04020/p026.webp",
+     "img/catalog/7fb5c04020/p027.webp",
+     "img/catalog/7fb5c04020/p028.webp",
+     "img/catalog/7fb5c04020/p029.webp",
+     "img/catalog/7fb5c04020/p030.webp",
+     "img/catalog/7fb5c04020/p031.webp"
+    ]
+   },
+   {
+    "이름": "AMG 세단",
+    "제목": "The new Mercedes-AMG A-Class Sedan",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-AMG%20A-Class%20Sedan_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/42516aa694/p001.webp",
+     "img/catalog/42516aa694/p002.webp",
+     "img/catalog/42516aa694/p003.webp",
+     "img/catalog/42516aa694/p004.webp",
+     "img/catalog/42516aa694/p005.webp",
+     "img/catalog/42516aa694/p006.webp",
+     "img/catalog/42516aa694/p007.webp",
+     "img/catalog/42516aa694/p008.webp",
+     "img/catalog/42516aa694/p009.webp",
+     "img/catalog/42516aa694/p010.webp",
+     "img/catalog/42516aa694/p011.webp",
+     "img/catalog/42516aa694/p012.webp",
+     "img/catalog/42516aa694/p013.webp",
+     "img/catalog/42516aa694/p014.webp",
+     "img/catalog/42516aa694/p015.webp",
+     "img/catalog/42516aa694/p016.webp",
+     "img/catalog/42516aa694/p017.webp",
+     "img/catalog/42516aa694/p018.webp",
+     "img/catalog/42516aa694/p019.webp",
+     "img/catalog/42516aa694/p020.webp",
+     "img/catalog/42516aa694/p021.webp",
+     "img/catalog/42516aa694/p022.webp",
+     "img/catalog/42516aa694/p023.webp",
+     "img/catalog/42516aa694/p024.webp",
+     "img/catalog/42516aa694/p025.webp",
+     "img/catalog/42516aa694/p026.webp",
+     "img/catalog/42516aa694/p027.webp",
+     "img/catalog/42516aa694/p028.webp",
+     "img/catalog/42516aa694/p029.webp",
+     "img/catalog/42516aa694/p030.webp",
+     "img/catalog/42516aa694/p031.webp",
+     "img/catalog/42516aa694/p032.webp",
+     "img/catalog/42516aa694/p033.webp",
+     "img/catalog/42516aa694/p034.webp",
+     "img/catalog/42516aa694/p035.webp",
+     "img/catalog/42516aa694/p036.webp"
+    ]
+   }
+  ],
+  "SL": [
+   {
+    "이름": "마이바흐",
+    "제목": "The all-new Mercedes-Maybach SL",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20all-new%20Mercedes-Maybach%20SL_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/f121005f5d/p001.webp",
+     "img/catalog/f121005f5d/p002.webp",
+     "img/catalog/f121005f5d/p003.webp",
+     "img/catalog/f121005f5d/p004.webp",
+     "img/catalog/f121005f5d/p005.webp",
+     "img/catalog/f121005f5d/p006.webp",
+     "img/catalog/f121005f5d/p007.webp",
+     "img/catalog/f121005f5d/p008.webp",
+     "img/catalog/f121005f5d/p009.webp",
+     "img/catalog/f121005f5d/p010.webp",
+     "img/catalog/f121005f5d/p011.webp",
+     "img/catalog/f121005f5d/p012.webp",
+     "img/catalog/f121005f5d/p013.webp",
+     "img/catalog/f121005f5d/p014.webp",
+     "img/catalog/f121005f5d/p015.webp",
+     "img/catalog/f121005f5d/p016.webp",
+     "img/catalog/f121005f5d/p017.webp",
+     "img/catalog/f121005f5d/p018.webp",
+     "img/catalog/f121005f5d/p019.webp",
+     "img/catalog/f121005f5d/p020.webp",
+     "img/catalog/f121005f5d/p021.webp",
+     "img/catalog/f121005f5d/p022.webp",
+     "img/catalog/f121005f5d/p023.webp",
+     "img/catalog/f121005f5d/p024.webp",
+     "img/catalog/f121005f5d/p025.webp",
+     "img/catalog/f121005f5d/p026.webp",
+     "img/catalog/f121005f5d/p027.webp",
+     "img/catalog/f121005f5d/p028.webp",
+     "img/catalog/f121005f5d/p029.webp",
+     "img/catalog/f121005f5d/p030.webp",
+     "img/catalog/f121005f5d/p031.webp",
+     "img/catalog/f121005f5d/p032.webp",
+     "img/catalog/f121005f5d/p033.webp"
+    ]
+   }
+  ],
+  "AMG GT": [
+   {
+    "이름": "쿠페",
+    "제목": "The new Mercedes-AMG GT Coupé",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-AMG%20GT%20Coupe_Catalogue_260424.pdf",
+    "쪽": [
+     "img/catalog/4de3bbfc43/p001.webp",
+     "img/catalog/4de3bbfc43/p002.webp",
+     "img/catalog/4de3bbfc43/p003.webp",
+     "img/catalog/4de3bbfc43/p004.webp",
+     "img/catalog/4de3bbfc43/p005.webp",
+     "img/catalog/4de3bbfc43/p006.webp",
+     "img/catalog/4de3bbfc43/p007.webp",
+     "img/catalog/4de3bbfc43/p008.webp",
+     "img/catalog/4de3bbfc43/p009.webp",
+     "img/catalog/4de3bbfc43/p010.webp",
+     "img/catalog/4de3bbfc43/p011.webp",
+     "img/catalog/4de3bbfc43/p012.webp",
+     "img/catalog/4de3bbfc43/p013.webp",
+     "img/catalog/4de3bbfc43/p014.webp",
+     "img/catalog/4de3bbfc43/p015.webp",
+     "img/catalog/4de3bbfc43/p016.webp",
+     "img/catalog/4de3bbfc43/p017.webp",
+     "img/catalog/4de3bbfc43/p018.webp",
+     "img/catalog/4de3bbfc43/p019.webp",
+     "img/catalog/4de3bbfc43/p020.webp",
+     "img/catalog/4de3bbfc43/p021.webp",
+     "img/catalog/4de3bbfc43/p022.webp",
+     "img/catalog/4de3bbfc43/p023.webp",
+     "img/catalog/4de3bbfc43/p024.webp",
+     "img/catalog/4de3bbfc43/p025.webp",
+     "img/catalog/4de3bbfc43/p026.webp",
+     "img/catalog/4de3bbfc43/p027.webp",
+     "img/catalog/4de3bbfc43/p028.webp",
+     "img/catalog/4de3bbfc43/p029.webp",
+     "img/catalog/4de3bbfc43/p030.webp"
+    ]
+   },
+   {
+    "이름": "4도어",
+    "제목": "Mercedes-AMG GT 4-Door Coupé",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20Mercedes-AMG%20GT%204Door_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/ea6c0006a4/p001.webp",
+     "img/catalog/ea6c0006a4/p002.webp",
+     "img/catalog/ea6c0006a4/p003.webp",
+     "img/catalog/ea6c0006a4/p004.webp",
+     "img/catalog/ea6c0006a4/p005.webp",
+     "img/catalog/ea6c0006a4/p006.webp",
+     "img/catalog/ea6c0006a4/p007.webp",
+     "img/catalog/ea6c0006a4/p008.webp",
+     "img/catalog/ea6c0006a4/p009.webp",
+     "img/catalog/ea6c0006a4/p010.webp",
+     "img/catalog/ea6c0006a4/p011.webp",
+     "img/catalog/ea6c0006a4/p012.webp",
+     "img/catalog/ea6c0006a4/p013.webp",
+     "img/catalog/ea6c0006a4/p014.webp",
+     "img/catalog/ea6c0006a4/p015.webp",
+     "img/catalog/ea6c0006a4/p016.webp",
+     "img/catalog/ea6c0006a4/p017.webp",
+     "img/catalog/ea6c0006a4/p018.webp",
+     "img/catalog/ea6c0006a4/p019.webp",
+     "img/catalog/ea6c0006a4/p020.webp",
+     "img/catalog/ea6c0006a4/p021.webp",
+     "img/catalog/ea6c0006a4/p022.webp",
+     "img/catalog/ea6c0006a4/p023.webp",
+     "img/catalog/ea6c0006a4/p024.webp",
+     "img/catalog/ea6c0006a4/p025.webp",
+     "img/catalog/ea6c0006a4/p026.webp",
+     "img/catalog/ea6c0006a4/p027.webp",
+     "img/catalog/ea6c0006a4/p028.webp",
+     "img/catalog/ea6c0006a4/p029.webp",
+     "img/catalog/ea6c0006a4/p030.webp",
+     "img/catalog/ea6c0006a4/p031.webp",
+     "img/catalog/ea6c0006a4/p032.webp",
+     "img/catalog/ea6c0006a4/p033.webp",
+     "img/catalog/ea6c0006a4/p034.webp",
+     "img/catalog/ea6c0006a4/p035.webp",
+     "img/catalog/ea6c0006a4/p036.webp",
+     "img/catalog/ea6c0006a4/p037.webp",
+     "img/catalog/ea6c0006a4/p038.webp",
+     "img/catalog/ea6c0006a4/p039.webp",
+     "img/catalog/ea6c0006a4/p040.webp",
+     "img/catalog/ea6c0006a4/p041.webp",
+     "img/catalog/ea6c0006a4/p042.webp",
+     "img/catalog/ea6c0006a4/p043.webp",
+     "img/catalog/ea6c0006a4/p044.webp",
+     "img/catalog/ea6c0006a4/p045.webp",
+     "img/catalog/ea6c0006a4/p046.webp",
+     "img/catalog/ea6c0006a4/p047.webp",
+     "img/catalog/ea6c0006a4/p048.webp",
+     "img/catalog/ea6c0006a4/p049.webp",
+     "img/catalog/ea6c0006a4/p050.webp",
+     "img/catalog/ea6c0006a4/p051.webp",
+     "img/catalog/ea6c0006a4/p052.webp",
+     "img/catalog/ea6c0006a4/p053.webp",
+     "img/catalog/ea6c0006a4/p054.webp",
+     "img/catalog/ea6c0006a4/p055.webp",
+     "img/catalog/ea6c0006a4/p056.webp",
+     "img/catalog/ea6c0006a4/p057.webp",
+     "img/catalog/ea6c0006a4/p058.webp",
+     "img/catalog/ea6c0006a4/p059.webp",
+     "img/catalog/ea6c0006a4/p060.webp",
+     "img/catalog/ea6c0006a4/p061.webp",
+     "img/catalog/ea6c0006a4/p062.webp",
+     "img/catalog/ea6c0006a4/p063.webp",
+     "img/catalog/ea6c0006a4/p064.webp",
+     "img/catalog/ea6c0006a4/p065.webp",
+     "img/catalog/ea6c0006a4/p066.webp",
+     "img/catalog/ea6c0006a4/p067.webp",
+     "img/catalog/ea6c0006a4/p068.webp",
+     "img/catalog/ea6c0006a4/p069.webp",
+     "img/catalog/ea6c0006a4/p070.webp",
+     "img/catalog/ea6c0006a4/p071.webp",
+     "img/catalog/ea6c0006a4/p072.webp",
+     "img/catalog/ea6c0006a4/p073.webp",
+     "img/catalog/ea6c0006a4/p074.webp",
+     "img/catalog/ea6c0006a4/p075.webp",
+     "img/catalog/ea6c0006a4/p076.webp",
+     "img/catalog/ea6c0006a4/p077.webp",
+     "img/catalog/ea6c0006a4/p078.webp",
+     "img/catalog/ea6c0006a4/p079.webp",
+     "img/catalog/ea6c0006a4/p080.webp",
+     "img/catalog/ea6c0006a4/p081.webp",
+     "img/catalog/ea6c0006a4/p082.webp",
+     "img/catalog/ea6c0006a4/p083.webp",
+     "img/catalog/ea6c0006a4/p084.webp",
+     "img/catalog/ea6c0006a4/p085.webp",
+     "img/catalog/ea6c0006a4/p086.webp",
+     "img/catalog/ea6c0006a4/p087.webp",
+     "img/catalog/ea6c0006a4/p088.webp",
+     "img/catalog/ea6c0006a4/p089.webp",
+     "img/catalog/ea6c0006a4/p090.webp"
+    ]
+   }
+  ],
+  "EQS": [
+   {
+    "이름": "세단",
+    "제목": "The new EQS",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20EQS_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/4e02763868/p001.webp",
+     "img/catalog/4e02763868/p002.webp",
+     "img/catalog/4e02763868/p003.webp",
+     "img/catalog/4e02763868/p004.webp",
+     "img/catalog/4e02763868/p005.webp",
+     "img/catalog/4e02763868/p006.webp",
+     "img/catalog/4e02763868/p007.webp",
+     "img/catalog/4e02763868/p008.webp",
+     "img/catalog/4e02763868/p009.webp",
+     "img/catalog/4e02763868/p010.webp",
+     "img/catalog/4e02763868/p011.webp",
+     "img/catalog/4e02763868/p012.webp",
+     "img/catalog/4e02763868/p013.webp",
+     "img/catalog/4e02763868/p014.webp",
+     "img/catalog/4e02763868/p015.webp",
+     "img/catalog/4e02763868/p016.webp",
+     "img/catalog/4e02763868/p017.webp",
+     "img/catalog/4e02763868/p018.webp",
+     "img/catalog/4e02763868/p019.webp",
+     "img/catalog/4e02763868/p020.webp",
+     "img/catalog/4e02763868/p021.webp",
+     "img/catalog/4e02763868/p022.webp",
+     "img/catalog/4e02763868/p023.webp",
+     "img/catalog/4e02763868/p024.webp",
+     "img/catalog/4e02763868/p025.webp",
+     "img/catalog/4e02763868/p026.webp",
+     "img/catalog/4e02763868/p027.webp",
+     "img/catalog/4e02763868/p028.webp",
+     "img/catalog/4e02763868/p029.webp",
+     "img/catalog/4e02763868/p030.webp",
+     "img/catalog/4e02763868/p031.webp",
+     "img/catalog/4e02763868/p032.webp",
+     "img/catalog/4e02763868/p033.webp",
+     "img/catalog/4e02763868/p034.webp",
+     "img/catalog/4e02763868/p035.webp",
+     "img/catalog/4e02763868/p036.webp",
+     "img/catalog/4e02763868/p037.webp",
+     "img/catalog/4e02763868/p038.webp",
+     "img/catalog/4e02763868/p039.webp",
+     "img/catalog/4e02763868/p040.webp",
+     "img/catalog/4e02763868/p041.webp",
+     "img/catalog/4e02763868/p042.webp",
+     "img/catalog/4e02763868/p043.webp",
+     "img/catalog/4e02763868/p044.webp",
+     "img/catalog/4e02763868/p045.webp",
+     "img/catalog/4e02763868/p046.webp",
+     "img/catalog/4e02763868/p047.webp",
+     "img/catalog/4e02763868/p048.webp",
+     "img/catalog/4e02763868/p049.webp",
+     "img/catalog/4e02763868/p050.webp",
+     "img/catalog/4e02763868/p051.webp",
+     "img/catalog/4e02763868/p052.webp",
+     "img/catalog/4e02763868/p053.webp",
+     "img/catalog/4e02763868/p054.webp",
+     "img/catalog/4e02763868/p055.webp",
+     "img/catalog/4e02763868/p056.webp",
+     "img/catalog/4e02763868/p057.webp",
+     "img/catalog/4e02763868/p058.webp",
+     "img/catalog/4e02763868/p059.webp"
+    ]
+   }
+  ],
+  "EQE": [
+   {
+    "이름": "세단",
+    "제목": "The new EQE",
+    "날짜": "2026-04-29",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_EQE_Catalogue_20260429.pdf",
+    "쪽": [
+     "img/catalog/33365cd9f7/p001.webp",
+     "img/catalog/33365cd9f7/p002.webp",
+     "img/catalog/33365cd9f7/p003.webp",
+     "img/catalog/33365cd9f7/p004.webp",
+     "img/catalog/33365cd9f7/p005.webp",
+     "img/catalog/33365cd9f7/p006.webp",
+     "img/catalog/33365cd9f7/p007.webp",
+     "img/catalog/33365cd9f7/p008.webp",
+     "img/catalog/33365cd9f7/p009.webp",
+     "img/catalog/33365cd9f7/p010.webp",
+     "img/catalog/33365cd9f7/p011.webp",
+     "img/catalog/33365cd9f7/p012.webp",
+     "img/catalog/33365cd9f7/p013.webp",
+     "img/catalog/33365cd9f7/p014.webp",
+     "img/catalog/33365cd9f7/p015.webp",
+     "img/catalog/33365cd9f7/p016.webp",
+     "img/catalog/33365cd9f7/p017.webp",
+     "img/catalog/33365cd9f7/p018.webp",
+     "img/catalog/33365cd9f7/p019.webp",
+     "img/catalog/33365cd9f7/p020.webp",
+     "img/catalog/33365cd9f7/p021.webp",
+     "img/catalog/33365cd9f7/p022.webp",
+     "img/catalog/33365cd9f7/p023.webp",
+     "img/catalog/33365cd9f7/p024.webp",
+     "img/catalog/33365cd9f7/p025.webp",
+     "img/catalog/33365cd9f7/p026.webp",
+     "img/catalog/33365cd9f7/p027.webp",
+     "img/catalog/33365cd9f7/p028.webp",
+     "img/catalog/33365cd9f7/p029.webp",
+     "img/catalog/33365cd9f7/p030.webp",
+     "img/catalog/33365cd9f7/p031.webp",
+     "img/catalog/33365cd9f7/p032.webp",
+     "img/catalog/33365cd9f7/p033.webp",
+     "img/catalog/33365cd9f7/p034.webp"
+    ]
+   },
+   {
+    "이름": "SUV",
+    "제목": "The new EQE SUV",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20EQE%20SUV_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/1ad60612c8/p001.webp",
+     "img/catalog/1ad60612c8/p002.webp",
+     "img/catalog/1ad60612c8/p003.webp",
+     "img/catalog/1ad60612c8/p004.webp",
+     "img/catalog/1ad60612c8/p005.webp",
+     "img/catalog/1ad60612c8/p006.webp",
+     "img/catalog/1ad60612c8/p007.webp",
+     "img/catalog/1ad60612c8/p008.webp",
+     "img/catalog/1ad60612c8/p009.webp",
+     "img/catalog/1ad60612c8/p010.webp",
+     "img/catalog/1ad60612c8/p011.webp",
+     "img/catalog/1ad60612c8/p012.webp",
+     "img/catalog/1ad60612c8/p013.webp",
+     "img/catalog/1ad60612c8/p014.webp",
+     "img/catalog/1ad60612c8/p015.webp",
+     "img/catalog/1ad60612c8/p016.webp",
+     "img/catalog/1ad60612c8/p017.webp",
+     "img/catalog/1ad60612c8/p018.webp",
+     "img/catalog/1ad60612c8/p019.webp",
+     "img/catalog/1ad60612c8/p020.webp",
+     "img/catalog/1ad60612c8/p021.webp",
+     "img/catalog/1ad60612c8/p022.webp",
+     "img/catalog/1ad60612c8/p023.webp",
+     "img/catalog/1ad60612c8/p024.webp",
+     "img/catalog/1ad60612c8/p025.webp",
+     "img/catalog/1ad60612c8/p026.webp",
+     "img/catalog/1ad60612c8/p027.webp",
+     "img/catalog/1ad60612c8/p028.webp",
+     "img/catalog/1ad60612c8/p029.webp",
+     "img/catalog/1ad60612c8/p030.webp",
+     "img/catalog/1ad60612c8/p031.webp",
+     "img/catalog/1ad60612c8/p032.webp",
+     "img/catalog/1ad60612c8/p033.webp",
+     "img/catalog/1ad60612c8/p034.webp",
+     "img/catalog/1ad60612c8/p035.webp",
+     "img/catalog/1ad60612c8/p036.webp",
+     "img/catalog/1ad60612c8/p037.webp",
+     "img/catalog/1ad60612c8/p038.webp",
+     "img/catalog/1ad60612c8/p039.webp",
+     "img/catalog/1ad60612c8/p040.webp",
+     "img/catalog/1ad60612c8/p041.webp",
+     "img/catalog/1ad60612c8/p042.webp",
+     "img/catalog/1ad60612c8/p043.webp",
+     "img/catalog/1ad60612c8/p044.webp",
+     "img/catalog/1ad60612c8/p045.webp",
+     "img/catalog/1ad60612c8/p046.webp",
+     "img/catalog/1ad60612c8/p047.webp",
+     "img/catalog/1ad60612c8/p048.webp",
+     "img/catalog/1ad60612c8/p049.webp",
+     "img/catalog/1ad60612c8/p050.webp"
+    ]
+   }
+  ],
+  "GLB": [
+   {
+    "이름": "일렉트릭",
+    "제목": "The all-new electric GLB",
+    "날짜": "2026-10-28",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20all-new%20electric%20GLB_catalogue_20261028.pdf",
+    "쪽": [
+     "img/catalog/92ec03100c/p001.webp",
+     "img/catalog/92ec03100c/p002.webp",
+     "img/catalog/92ec03100c/p003.webp",
+     "img/catalog/92ec03100c/p004.webp",
+     "img/catalog/92ec03100c/p005.webp",
+     "img/catalog/92ec03100c/p006.webp",
+     "img/catalog/92ec03100c/p007.webp",
+     "img/catalog/92ec03100c/p008.webp",
+     "img/catalog/92ec03100c/p009.webp",
+     "img/catalog/92ec03100c/p010.webp",
+     "img/catalog/92ec03100c/p011.webp",
+     "img/catalog/92ec03100c/p012.webp",
+     "img/catalog/92ec03100c/p013.webp",
+     "img/catalog/92ec03100c/p014.webp",
+     "img/catalog/92ec03100c/p015.webp",
+     "img/catalog/92ec03100c/p016.webp",
+     "img/catalog/92ec03100c/p017.webp",
+     "img/catalog/92ec03100c/p018.webp",
+     "img/catalog/92ec03100c/p019.webp",
+     "img/catalog/92ec03100c/p020.webp",
+     "img/catalog/92ec03100c/p021.webp",
+     "img/catalog/92ec03100c/p022.webp",
+     "img/catalog/92ec03100c/p023.webp",
+     "img/catalog/92ec03100c/p024.webp",
+     "img/catalog/92ec03100c/p025.webp",
+     "img/catalog/92ec03100c/p026.webp",
+     "img/catalog/92ec03100c/p027.webp",
+     "img/catalog/92ec03100c/p028.webp",
+     "img/catalog/92ec03100c/p029.webp",
+     "img/catalog/92ec03100c/p030.webp",
+     "img/catalog/92ec03100c/p031.webp",
+     "img/catalog/92ec03100c/p032.webp",
+     "img/catalog/92ec03100c/p033.webp",
+     "img/catalog/92ec03100c/p034.webp",
+     "img/catalog/92ec03100c/p035.webp",
+     "img/catalog/92ec03100c/p036.webp"
+    ]
+   }
+  ],
+  "C클래스": [
+   {
+    "이름": "기본",
+    "제목": "C-Class",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_C-Class_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/54c49531f2/p001.webp",
+     "img/catalog/54c49531f2/p002.webp",
+     "img/catalog/54c49531f2/p003.webp",
+     "img/catalog/54c49531f2/p004.webp",
+     "img/catalog/54c49531f2/p005.webp",
+     "img/catalog/54c49531f2/p006.webp",
+     "img/catalog/54c49531f2/p007.webp",
+     "img/catalog/54c49531f2/p008.webp",
+     "img/catalog/54c49531f2/p009.webp",
+     "img/catalog/54c49531f2/p010.webp",
+     "img/catalog/54c49531f2/p011.webp",
+     "img/catalog/54c49531f2/p012.webp",
+     "img/catalog/54c49531f2/p013.webp",
+     "img/catalog/54c49531f2/p014.webp",
+     "img/catalog/54c49531f2/p015.webp",
+     "img/catalog/54c49531f2/p016.webp",
+     "img/catalog/54c49531f2/p017.webp",
+     "img/catalog/54c49531f2/p018.webp",
+     "img/catalog/54c49531f2/p019.webp",
+     "img/catalog/54c49531f2/p020.webp",
+     "img/catalog/54c49531f2/p021.webp",
+     "img/catalog/54c49531f2/p022.webp",
+     "img/catalog/54c49531f2/p023.webp",
+     "img/catalog/54c49531f2/p024.webp",
+     "img/catalog/54c49531f2/p025.webp",
+     "img/catalog/54c49531f2/p026.webp",
+     "img/catalog/54c49531f2/p027.webp",
+     "img/catalog/54c49531f2/p028.webp",
+     "img/catalog/54c49531f2/p029.webp",
+     "img/catalog/54c49531f2/p030.webp",
+     "img/catalog/54c49531f2/p031.webp",
+     "img/catalog/54c49531f2/p032.webp",
+     "img/catalog/54c49531f2/p033.webp",
+     "img/catalog/54c49531f2/p034.webp",
+     "img/catalog/54c49531f2/p035.webp",
+     "img/catalog/54c49531f2/p036.webp",
+     "img/catalog/54c49531f2/p037.webp",
+     "img/catalog/54c49531f2/p038.webp",
+     "img/catalog/54c49531f2/p039.webp",
+     "img/catalog/54c49531f2/p040.webp",
+     "img/catalog/54c49531f2/p041.webp",
+     "img/catalog/54c49531f2/p042.webp",
+     "img/catalog/54c49531f2/p043.webp",
+     "img/catalog/54c49531f2/p044.webp",
+     "img/catalog/54c49531f2/p045.webp",
+     "img/catalog/54c49531f2/p046.webp",
+     "img/catalog/54c49531f2/p047.webp",
+     "img/catalog/54c49531f2/p048.webp",
+     "img/catalog/54c49531f2/p049.webp",
+     "img/catalog/54c49531f2/p050.webp",
+     "img/catalog/54c49531f2/p051.webp",
+     "img/catalog/54c49531f2/p052.webp",
+     "img/catalog/54c49531f2/p053.webp"
+    ]
+   }
+  ],
+  "GLA": [
+   {
+    "이름": "기본",
+    "제목": "The new GLA",
+    "날짜": "2026-07-07",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/Mercedes-Benz_GLA_Catalogue_20260707.pdf",
+    "쪽": [
+     "img/catalog/47da30eea4/p001.webp",
+     "img/catalog/47da30eea4/p002.webp",
+     "img/catalog/47da30eea4/p003.webp",
+     "img/catalog/47da30eea4/p004.webp",
+     "img/catalog/47da30eea4/p005.webp",
+     "img/catalog/47da30eea4/p006.webp",
+     "img/catalog/47da30eea4/p007.webp",
+     "img/catalog/47da30eea4/p008.webp",
+     "img/catalog/47da30eea4/p009.webp",
+     "img/catalog/47da30eea4/p010.webp",
+     "img/catalog/47da30eea4/p011.webp",
+     "img/catalog/47da30eea4/p012.webp",
+     "img/catalog/47da30eea4/p013.webp",
+     "img/catalog/47da30eea4/p014.webp",
+     "img/catalog/47da30eea4/p015.webp",
+     "img/catalog/47da30eea4/p016.webp",
+     "img/catalog/47da30eea4/p017.webp",
+     "img/catalog/47da30eea4/p018.webp",
+     "img/catalog/47da30eea4/p019.webp",
+     "img/catalog/47da30eea4/p020.webp",
+     "img/catalog/47da30eea4/p021.webp",
+     "img/catalog/47da30eea4/p022.webp",
+     "img/catalog/47da30eea4/p023.webp",
+     "img/catalog/47da30eea4/p024.webp",
+     "img/catalog/47da30eea4/p025.webp",
+     "img/catalog/47da30eea4/p026.webp",
+     "img/catalog/47da30eea4/p027.webp"
+    ]
+   }
+  ],
+  "EQA": [
+   {
+    "이름": "기본",
+    "제목": "The new EQA",
+    "날짜": "2026-09-02",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20EQA_Catalogue_20260902.pdf",
+    "쪽": [
+     "img/catalog/dff558da83/p001.webp",
+     "img/catalog/dff558da83/p002.webp",
+     "img/catalog/dff558da83/p003.webp",
+     "img/catalog/dff558da83/p004.webp",
+     "img/catalog/dff558da83/p005.webp",
+     "img/catalog/dff558da83/p006.webp",
+     "img/catalog/dff558da83/p007.webp",
+     "img/catalog/dff558da83/p008.webp",
+     "img/catalog/dff558da83/p009.webp",
+     "img/catalog/dff558da83/p010.webp",
+     "img/catalog/dff558da83/p011.webp",
+     "img/catalog/dff558da83/p012.webp",
+     "img/catalog/dff558da83/p013.webp",
+     "img/catalog/dff558da83/p014.webp",
+     "img/catalog/dff558da83/p015.webp",
+     "img/catalog/dff558da83/p016.webp",
+     "img/catalog/dff558da83/p017.webp",
+     "img/catalog/dff558da83/p018.webp",
+     "img/catalog/dff558da83/p019.webp",
+     "img/catalog/dff558da83/p020.webp",
+     "img/catalog/dff558da83/p021.webp",
+     "img/catalog/dff558da83/p022.webp",
+     "img/catalog/dff558da83/p023.webp",
+     "img/catalog/dff558da83/p024.webp",
+     "img/catalog/dff558da83/p025.webp",
+     "img/catalog/dff558da83/p026.webp",
+     "img/catalog/dff558da83/p027.webp",
+     "img/catalog/dff558da83/p028.webp",
+     "img/catalog/dff558da83/p029.webp",
+     "img/catalog/dff558da83/p030.webp",
+     "img/catalog/dff558da83/p031.webp",
+     "img/catalog/dff558da83/p032.webp",
+     "img/catalog/dff558da83/p033.webp",
+     "img/catalog/dff558da83/p034.webp",
+     "img/catalog/dff558da83/p035.webp",
+     "img/catalog/dff558da83/p036.webp",
+     "img/catalog/dff558da83/p037.webp",
+     "img/catalog/dff558da83/p038.webp",
+     "img/catalog/dff558da83/p039.webp",
+     "img/catalog/dff558da83/p040.webp"
+    ]
+   }
+  ],
+  "EQB": [
+   {
+    "이름": "기본",
+    "제목": "The new EQB",
+    "날짜": "2026-04-24",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20EQB_Catalogue_20260424.pdf",
+    "쪽": [
+     "img/catalog/98adc49d4b/p001.webp",
+     "img/catalog/98adc49d4b/p002.webp",
+     "img/catalog/98adc49d4b/p003.webp",
+     "img/catalog/98adc49d4b/p004.webp",
+     "img/catalog/98adc49d4b/p005.webp",
+     "img/catalog/98adc49d4b/p006.webp",
+     "img/catalog/98adc49d4b/p007.webp",
+     "img/catalog/98adc49d4b/p008.webp",
+     "img/catalog/98adc49d4b/p009.webp",
+     "img/catalog/98adc49d4b/p010.webp",
+     "img/catalog/98adc49d4b/p011.webp",
+     "img/catalog/98adc49d4b/p012.webp",
+     "img/catalog/98adc49d4b/p013.webp",
+     "img/catalog/98adc49d4b/p014.webp",
+     "img/catalog/98adc49d4b/p015.webp",
+     "img/catalog/98adc49d4b/p016.webp",
+     "img/catalog/98adc49d4b/p017.webp",
+     "img/catalog/98adc49d4b/p018.webp",
+     "img/catalog/98adc49d4b/p019.webp",
+     "img/catalog/98adc49d4b/p020.webp",
+     "img/catalog/98adc49d4b/p021.webp",
+     "img/catalog/98adc49d4b/p022.webp",
+     "img/catalog/98adc49d4b/p023.webp",
+     "img/catalog/98adc49d4b/p024.webp",
+     "img/catalog/98adc49d4b/p025.webp",
+     "img/catalog/98adc49d4b/p026.webp",
+     "img/catalog/98adc49d4b/p027.webp",
+     "img/catalog/98adc49d4b/p028.webp",
+     "img/catalog/98adc49d4b/p029.webp",
+     "img/catalog/98adc49d4b/p030.webp",
+     "img/catalog/98adc49d4b/p031.webp",
+     "img/catalog/98adc49d4b/p032.webp",
+     "img/catalog/98adc49d4b/p033.webp",
+     "img/catalog/98adc49d4b/p034.webp",
+     "img/catalog/98adc49d4b/p035.webp",
+     "img/catalog/98adc49d4b/p036.webp",
+     "img/catalog/98adc49d4b/p037.webp",
+     "img/catalog/98adc49d4b/p038.webp"
+    ]
+   }
+  ],
+  "V클래스": [
+   {
+    "이름": "기본",
+    "제목": "The new V-Class",
+    "날짜": "2026-10-29",
+    "주소": "https://www.mercedes-benz.co.kr/content/dam/south-korea/passenger-cars/model/catalog/2026/The%20new%20V-Class_catalogue_20261029.pdf",
+    "쪽": [
+     "img/catalog/118f0bc665/p001.webp",
+     "img/catalog/118f0bc665/p002.webp",
+     "img/catalog/118f0bc665/p003.webp",
+     "img/catalog/118f0bc665/p004.webp",
+     "img/catalog/118f0bc665/p005.webp",
+     "img/catalog/118f0bc665/p006.webp",
+     "img/catalog/118f0bc665/p007.webp",
+     "img/catalog/118f0bc665/p008.webp",
+     "img/catalog/118f0bc665/p009.webp",
+     "img/catalog/118f0bc665/p010.webp",
+     "img/catalog/118f0bc665/p011.webp",
+     "img/catalog/118f0bc665/p012.webp",
+     "img/catalog/118f0bc665/p013.webp",
+     "img/catalog/118f0bc665/p014.webp",
+     "img/catalog/118f0bc665/p015.webp",
+     "img/catalog/118f0bc665/p016.webp",
+     "img/catalog/118f0bc665/p017.webp",
+     "img/catalog/118f0bc665/p018.webp",
+     "img/catalog/118f0bc665/p019.webp",
+     "img/catalog/118f0bc665/p020.webp",
+     "img/catalog/118f0bc665/p021.webp",
+     "img/catalog/118f0bc665/p022.webp",
+     "img/catalog/118f0bc665/p023.webp",
+     "img/catalog/118f0bc665/p024.webp",
+     "img/catalog/118f0bc665/p025.webp",
+     "img/catalog/118f0bc665/p026.webp",
+     "img/catalog/118f0bc665/p027.webp",
+     "img/catalog/118f0bc665/p028.webp",
+     "img/catalog/118f0bc665/p029.webp",
+     "img/catalog/118f0bc665/p030.webp",
+     "img/catalog/118f0bc665/p031.webp",
+     "img/catalog/118f0bc665/p032.webp",
+     "img/catalog/118f0bc665/p033.webp",
+     "img/catalog/118f0bc665/p034.webp",
+     "img/catalog/118f0bc665/p035.webp",
+     "img/catalog/118f0bc665/p036.webp",
+     "img/catalog/118f0bc665/p037.webp",
+     "img/catalog/118f0bc665/p038.webp",
+     "img/catalog/118f0bc665/p039.webp"
+    ]
+   }
+  ]
+ },
+ "트림": {
+  "S 350 d 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "S 350 d 4MATIC (CY25/2)": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC (표준)": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC (CY25/2) (표준)": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "S 450 d 4MATIC AMG Line": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC Long Exclusive": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC (롱)": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC Sedan long": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC (CY25/2) (롱)": [
+   "S클래스",
+   0
+  ],
+  "S 450 4MATIC Long AMG Line": [
+   "S클래스",
+   0
+  ],
+  "S 500 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "S 500 4MATIC (CY25/2)": [
+   "S클래스",
+   0
+  ],
+  "S 500 4MATIC Long": [
+   "S클래스",
+   0
+  ],
+  "S 580 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "S 580 4MATIC Long": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-AMG S 63 E Performance": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 580": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 580 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 580 MANUFAKTUR": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 680": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 680 4MATIC": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-Maybach S 680 \"V12 Edition\"": [
+   "S클래스",
+   0
+  ],
+  "Mercedes-AMG E 53 HYBRID 4MATIC+": [
+   "E클래스",
+   0
+  ],
+  "Mercedes-AMG E 53 HYBRID 4MATIC+ (KR3)": [
+   "E클래스",
+   0
+  ],
+  "Mercedes-AMG E 53 HYBRID 4MATIC+ (KR4)": [
+   "E클래스",
+   0
+  ],
+  "Mercedes-AMG E 53 HYBRID 4MATIC+ Edition 1": [
+   "E클래스",
+   0
+  ],
+  "M-AMG E 53 4MATIC+": [
+   "E클래스",
+   0
+  ],
+  "GLC 300 4MATIC": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC Coupé": [
+   "GLC",
+   0
+  ],
+  "GLC 220 d 4MATIC": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC AVANTGARDE": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC Coupé AVANTGARDE": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC electric AMG Line (Launch Edition)": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC AMG Line": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC electric AMG Line+ (Launch Edition)": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC Coupé AMG Line": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC Coupé AMG Line (MY27 초기 생산분)": [
+   "GLC",
+   0
+  ],
+  "GLC 300 4MATIC Coupé AMG Line AIRMATIC®": [
+   "GLC",
+   0
+  ],
+  "Mercedes-AMG GLC 43 4MATIC": [
+   "GLC",
+   1
+  ],
+  "Mercedes-AMG GLC 53 4MATIC+": [
+   "GLC",
+   1
+  ],
+  "Mercedes-AMG GLC 43 4MATIC Coupé": [
+   "GLC",
+   1
+  ],
+  "Mercedes-AMG GLC 53 4MATIC+ Coupé": [
+   "GLC",
+   1
+  ],
+  "Mercedes-Maybach GLS 600": [
+   "GLS",
+   0
+  ],
+  "Mercedes-Maybach GLS 600 MANUFAKTUR": [
+   "GLS",
+   0
+  ],
+  "CLA 200 electric Essential": [
+   "CLA",
+   0
+  ],
+  "CLA 200 electric Advanced": [
+   "CLA",
+   0
+  ],
+  "CLA 250 4MATIC Progressive": [
+   "CLA",
+   0
+  ],
+  "CLA 200 electric AMG Line": [
+   "CLA",
+   0
+  ],
+  "CLA 220": [
+   "CLA",
+   0
+  ],
+  "CLA 220 AMG Line": [
+   "CLA",
+   0
+  ],
+  "CLA 250+ electric": [
+   "CLA",
+   0
+  ],
+  "CLA 250 4MATIC AMG Line": [
+   "CLA",
+   0
+  ],
+  "CLA 250+ electric AMG Line": [
+   "CLA",
+   0
+  ],
+  "Mercedes-AMG CLA 45 S 4MATIC+": [
+   "CLA",
+   1
+  ],
+  "Mercedes-AMG CLA 45 S 4MATIC+ Final Edition": [
+   "CLA",
+   1
+  ],
+  "Mercedes-AMG GLE 53 4MATIC+": [
+   "GLE",
+   0
+  ],
+  "Mercedes-AMG GLE 53 4MATIC+ Coupé": [
+   "GLE",
+   0
+  ],
+  "A 220": [
+   "A클래스",
+   0
+  ],
+  "A 220 Sedan": [
+   "A클래스",
+   1
+  ],
+  "Mercedes-AMG A 35 4MATIC": [
+   "A클래스",
+   0
+  ],
+  "Mercedes-AMG A 45 S 4MATIC+": [
+   "A클래스",
+   0
+  ],
+  "Mercedes-AMG A 45 S 4MATIC+ Limited Edition": [
+   "A클래스",
+   0
+  ],
+  "Mercedes-Maybach SL 680": [
+   "SL",
+   0
+  ],
+  "Mercedes-Maybach SL 680 Monogram Series": [
+   "SL",
+   0
+  ],
+  "Mercedes-AMG GT 43": [
+   "AMG GT",
+   1
+  ],
+  "Mercedes-AMG GT 43 4MATIC+": [
+   "AMG GT",
+   1
+  ],
+  "Mercedes-AMG GT 55 4MATIC+": [
+   "AMG GT",
+   1
+  ],
+  "Mercedes-AMG GT 55 4MATIC+ Coupe": [
+   "AMG GT",
+   0
+  ],
+  "Mercedes-AMG GT 63 S E Performance": [
+   "AMG GT",
+   1
+  ],
+  "EQS 350": [
+   "EQS",
+   0
+  ],
+  "EQS 400": [
+   "EQS",
+   0
+  ],
+  "EQS 450 4MATIC SUV": [
+   "EQS",
+   0
+  ],
+  "EQS 580 4MATIC SUV": [
+   "EQS",
+   0
+  ],
+  "Mercedes-Maybach EQS 680 SUV": [
+   "EQS",
+   0
+  ],
+  "EQE 350+ SUV": [
+   "EQE",
+   1
+  ],
+  "EQE 350+": [
+   "EQE",
+   0
+  ],
+  "EQE 350 4MATIC SUV": [
+   "EQE",
+   1
+  ],
+  "EQE 500 4MATIC SUV": [
+   "EQE",
+   1
+  ],
+  "EQE 500 4MATIC": [
+   "EQE",
+   0
+  ],
+  "GLB 250+ electric": [
+   "GLB",
+   0
+  ],
+  "C 200 AVANTGARDE": [
+   "C클래스",
+   0
+  ],
+  "C 200 Special Edition": [
+   "C클래스",
+   0
+  ],
+  "C 200 AMG Line Special Edition": [
+   "C클래스",
+   0
+  ],
+  "C 200 AMG Line": [
+   "C클래스",
+   0
+  ],
+  "GLA 250 4MATIC AMG Line": [
+   "GLA",
+   0
+  ],
+  "GLA 250 4MATIC": [
+   "GLA",
+   0
+  ],
+  "EQA 250 Progressive": [
+   "EQA",
+   0
+  ],
+  "EQA 250 AMG Line": [
+   "EQA",
+   0
+  ],
+  "EQB 300 4MATIC Progressive": [
+   "EQB",
+   0
+  ],
+  "EQB 300 4MATIC AMG Line": [
+   "EQB",
+   0
+  ],
+  "V 300 d 4MATIC EXCLUSIVE": [
+   "V클래스",
+   0
+  ]
+ }
+}
