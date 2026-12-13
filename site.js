@@ -228,6 +228,23 @@
   var ORDER = ['A클래스', 'CLA', 'C클래스', 'CLE', 'E클래스', 'S클래스', '마이바흐', 'V클래스', 'GLA', 'GLB', 'GLC', 'GLE', 'GLS', 'G클래스', 'EQA', 'EQB', 'EQE', 'EQS', 'CLA 일렉트릭', 'GLC 일렉트릭', 'AMG GT', 'SL'];
   function ord(f) { var i = ORDER.indexOf(f); if (i < 0) i = ORDER.findIndex(function (o) { return S.famKey(f).indexOf(S.famKey(o)) === 0; }); return i < 0 ? 99 : i; }
   function grp(f) { return S.kind(f) || '기타'; }
+  // 12/13 본부(차장님 '세단, suv, amg, 마이바흐 이렇게 구성해' + '전기차도 추가') = 고르기판 갈래 5개 · 트림 이름으로 나눔(마이바흐 > AMG > 전기차 > SUV > 세단)
+  //   AMG = 'Mercedes-AMG' 차만('AMG Line' 아님) · 전기차 = EQ 차종·electric·with EQ Technology('EQ Hybrid' 플러그인은 아님) · SUV = G·GL 차종·이름에 SUV · V클래스 = SUV · 나머지 = 세단
+  var PK_G = ['세단', 'SUV', '전기차', 'AMG', '마이바흐'];
+  function subOf(fam, model) {
+    var m = String(model || '');
+    if (/Maybach|마이바흐/i.test(m) || fam === '마이바흐') return '마이바흐';
+    if (/Mercedes-AMG|M-AMG|^AMG /.test(m) || fam === 'AMG GT') return 'AMG';
+    if (/^EQ/.test(fam) || /electric|with EQ Technology|일렉트릭/i.test(m) || /일렉트릭/.test(fam)) return '전기차';
+    if (/^G클래스$|^GL|^V클래스$/.test(fam) || /\bSUV\b/.test(m)) return 'SUV';
+    return '세단';
+  }
+  function subName(fam, sub) {
+    if (sub === '마이바흐') return fam === '마이바흐' ? fam : '마이바흐 ' + fam;
+    if (sub === 'AMG') return /^AMG/.test(fam) ? fam : 'AMG ' + fam;
+    if (sub === '전기차') return /^EQ|일렉트릭/.test(fam) ? fam : fam === 'G클래스' ? 'G클래스 EQ' : fam + ' 일렉트릭';
+    return fam;
+  }
   // ↓ index.html 과 같은 함수(nm · priceOf · years · promoOf · 무이자) — 고치면 홈도 같이
   function nm(s) { return String(s || '').toLowerCase().replace(/[éèê]/g, 'e').replace(/mercedes-amg|m-amg/g, 'amg').replace(/mercedes-maybach/g, 'maybach').replace(/manufkatur/g, 'manufaktur').replace(/rof ed\.?/g, 'rof edition').replace(/[^a-z0-9+가-힣]/g, ''); }
   function priceOf(t, y) { var p = (t.가격 || []).filter(function (x) { return x.연식 === y; })[0]; return p ? p.원 : null; }
@@ -404,7 +421,7 @@
         a.setAttribute('aria-label', t + ' ' + (k + 1) + '쪽 크게 보기');
         im.loading = 'lazy'; im.decoding = 'async'; im.width = 1200; im.height = 900; im.alt = ''; im.src = p;   // loading 을 src 보다 먼저(src 를 먼저 넣으면 화면 밖 쪽까지 다 받아 버림)
         a.appendChild(im); a.addEventListener('click', function () { openZoom(p, t + ' · ' + (k + 1) + '/' + n + '쪽', a, '카탈로그'); });
-        fg.appendChild(a); fg.appendChild(el('figcaption', 'pk-csrc', src)); body.appendChild(fg);
+        fg.appendChild(a); body.appendChild(fg);   // 12/13 차장님 '출처표시는 다빼' = 쪽 아래 '자료 출처 …' 줄 뺌(src 는 안 씀)
       });
       var og = el('p', 'pk-corig'), oa = el('a', '', 'Mercedes-Benz Korea 공식 카탈로그 원본');
       oa.href = g.주소; oa.target = '_blank'; oa.rel = 'noreferrer noopener'; oa.setAttribute('referrerpolicy', 'no-referrer'); og.appendChild(oa); body.appendChild(og);
@@ -423,29 +440,32 @@
   }
 
   S.pick = function (o) {
-    var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
+    var P = { mode: o.mode, page: o.page, D: null, rows: [], fam: S.param('car'), g: S.param('g') || '', text: S.param('model'), y: '' }, box = $(o.box), asofEl = o.asof ? $(o.asof) : null, titleEl = o.title ? $(o.title) : null;
     document.body.classList.add('pk');
     function famObj(name) { return P.D.cars.차종.filter(function (f) { return f.이름 === name; })[0] || { 이름: name, 트림: [] }; }
     // 고르기판에 놓을 차종: 차 값·재고 = 재고 있는 차종만 · 가이드 = 전부(재고 없으면 '주문 상담')
     function famList() {
-      var by = {}; P.rows.forEach(function (r) { (by[r.계열] = by[r.계열] || []).push(r); });
-      var names = Object.keys(by); if (P.mode === 'guide') P.D.cars.차종.forEach(function (f) { if (names.indexOf(f.이름) < 0) names.push(f.이름); });
-      return names.map(function (n) { var rs = by[n] || [], lo = null, fm = {}; rs.forEach(function (r) { var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm);
+      // 12/13: 카드 = 차종 × 갈래(subOf) · 한 차종이 세단·AMG·마이바흐 카드로 나뉠 수 있음(예 S클래스 · 마이바흐 S클래스)
+      var by = {}, keys = []; P.rows.forEach(function (r) { var g = subOf(r.계열, r.모델), k = r.계열 + '|' + g; if (!by[k]) { by[k] = []; keys.push(k); } by[k].push(r); });
+      if (P.mode === 'guide') P.D.cars.차종.forEach(function (f) { var gs = {}; (f.트림 || []).forEach(function (t) { gs[subOf(f.이름, t.모델)] = 1; }); if (!Object.keys(gs).length) gs[subOf(f.이름, '')] = 1; Object.keys(gs).forEach(function (g) { var k = f.이름 + '|' + g; if (keys.indexOf(k) < 0) keys.push(k); }); });
+      return keys.map(function (k) { var n = k.split('|')[0], g = k.split('|')[1], rs = by[k] || [], lo = null, fm = {}; rs.forEach(function (r) { var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm);
           // J1206-19 ④(차장님): 재고 트림이 한 모델군뿐이면 카드 이름 = 그 모델군(예 A클래스 → AMG A 45 S · 'A클래스 8,230만원부터'가 비싸 보이는 오해 방지) · 이름 = family() 결과만
-          return { 이름: n, 표시: one.length === 1 ? one[0] : n, f: famObj(n), rows: rs, lo: lo, has: rs.length > 0 }; })
+          var f0 = famObj(n), tr = (f0.트림 || []).filter(function (t) { return subOf(n, t.모델) === g; });
+          return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: tr.length ? { 이름: n, 트림: tr } : f0, rows: rs, lo: lo, has: rs.length > 0 }; })
         .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });
     }
     function lineOf(x) { return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
-    function findFam(q) { if (!q) return null; var l = famList(); return l.filter(function (x) { return x.이름 === q; })[0] || l.filter(function (x) { return S.famKey(x.이름) === S.famKey(q); })[0] || null; }
-    function go(name) {
-      closeSheet(); P.fam = name; P.y = ''; P.text = ''; var q = o.search ? $(o.search) : null; if (q) q.value = '';
-      try { history.pushState(null, '', P.page + '?car=' + encodeURIComponent(name)); } catch (e) {}
+    function findFam(q) { if (!q) return null; var l = famList(), hit = function (x) { return x.이름 === q || S.famKey(x.이름) === S.famKey(q); }, s = l.filter(hit);   // 12/13: ?g=<갈래> 가 있으면 그 갈래 카드 · 없으면(옛 주소) 그 차종 첫 카드
+      return s.filter(function (x) { return x.g === P.g; })[0] || s.filter(function (x) { return x.이름 === q; })[0] || s[0] || null; }
+    function go(name, g) {
+      closeSheet(); P.fam = name; P.g = g || ''; P.y = ''; P.text = ''; var q = o.search ? $(o.search) : null; if (q) q.value = '';
+      try { history.pushState(null, '', P.page + '?car=' + encodeURIComponent(name) + (g ? '&g=' + encodeURIComponent(g) : '')); } catch (e) {}
       render(); window.scrollTo(0, 0);
     }
     // ── 1단계: 사진 고르기판 ──
     function board(inSheet) {
-      var wrap = el('div', 'pk-board'), list = famList(), gs = {}, order = S.GROUPS.map(function (g) { return g[0]; }).concat(['기타']), secs = [];
-      list.forEach(function (x) { (gs[grp(x.이름)] = gs[grp(x.이름)] || []).push(x); });
+      var wrap = el('div', 'pk-board'), list = famList(), gs = {}, order = PK_G, secs = [];
+      list.forEach(function (x) { (gs[x.g] = gs[x.g] || []).push(x); });
       var used = order.filter(function (g) { return gs[g]; }), seg = el('div', 'pk-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '차 분류'); seg.style.setProperty('--n', used.length);
       function mark(g) { [].forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === g)); }); }
       used.forEach(function (g) { var b = btn('', g); b.dataset.g = g; b.addEventListener('click', function () { var s = secs.filter(function (x) { return x.g === g; })[0]; mark(g); wrap.dataset.lock = '1'; setTimeout(function () { wrap.dataset.lock = ''; }, 700); if (s) s.e.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' }); }); seg.appendChild(b); });
@@ -453,9 +473,9 @@
       used.forEach(function (g) {
         var sec = el('div', 'pk-g'), grid = el('div', 'pk-grid'); secs.push({ g: g, e: sec }); sec.appendChild(el('h3', 'pk-gh', g));
         gs[g].forEach(function (x, i) {
-          var b = btn('pk-card' + (x.has ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam) b.setAttribute('aria-current', 'true');
+          var b = btn('pk-card' + (x.has ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam && (!P.g || x.g === P.g)) b.setAttribute('aria-current', 'true');
           im.appendChild(pic(famPhoto(P.D.OFF, x.f, false), !inSheet && i < 4)); b.appendChild(im); b.appendChild(el('b', 'pk-cn', x.표시)); if (x.표시 !== x.이름) b.setAttribute('aria-label', x.이름 + ' · ' + x.표시 + ' · ' + lineOf(x)); b.appendChild(el('span', 'pk-cl num', lineOf(x)));
-          b.addEventListener('click', function () { go(x.이름); }); grid.appendChild(b);
+          b.addEventListener('click', function () { go(x.이름, x.g); }); grid.appendChild(b);
         });
         sec.appendChild(grid); wrap.appendChild(sec);
       });
@@ -582,7 +602,7 @@
     function render() {
       box.textContent = ''; spyBoard = null; var x = P.text ? null : findFam(P.fam), fam = !!x;
       if (P.text) box.appendChild(results());
-      else if (x) { P.fam = x.이름; box.appendChild(famView(x)); }
+      else if (x) { P.fam = x.이름; P.g = x.g; box.appendChild(famView(x)); }
       else { P.fam = ''; var b = board(false); spyBoard = b; box.appendChild(b); }
       document.body.classList.toggle('pk-fam', fam);
       if (asofEl) { if (fam) box.appendChild(asofEl); else if (titleEl) titleEl.parentNode.insertBefore(asofEl, titleEl.nextSibling); }   // (J1206-19 쪽들은 asof 를 안 넘김 · 기준 = 바닥 한 줄 S.setAsof)
@@ -590,7 +610,7 @@
       S.ctaText = function () { return fam ? S.askText(x.표시 || x.이름, '') : ''; };   // J1208-05 3번: 그 차 한 쪽이면 아래 '카톡 상담'도 그 차 첫 글 복사
     }
     var tk = false; window.addEventListener('scroll', function () { if (tk || !spyBoard) return; tk = true; requestAnimationFrame(function () { tk = false; if (spyBoard) spyBoard.spy(160); }); }, { passive: true });
-    window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.y = ''; render(); });
+    window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.g = S.param('g') || ''; P.y = ''; render(); });
     if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
     Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; }), S.getJSON('approach.json').catch(function () { return null; }), catData()]).then(function (a) {
       P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {}, CAT: a[5] }; P.rows = build(P.D);   // J1211 CAT = catalog_pages.json(없거나 '공개' false 면 null)
