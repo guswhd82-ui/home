@@ -20,11 +20,11 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유현종 차장 사진과 E클래스 공식 사진">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=1211c">
-<link rel="stylesheet" href="c.css?v=1209a"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
+<link rel="stylesheet" href="site.css?v=1213c">
+<link rel="stylesheet" href="c.css?v=1213c"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
 <script>try{if(localStorage.getItem('bz-seen'))document.documentElement.className+=' seen';localStorage.setItem('bz-seen','1')}catch(e){}</script><!-- 10/31 A안: 첫 방문만 담당자 칸 등장 움직임(두 번째부터 끔) -->
 <link rel="alternate" type="text/html" href="ai-summary.html" title="트림별 가격 · 재고 · 시승 요약">
-<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.google.com"><!-- 12/13 영상 빨리: 유튜브 주소에 미리 연결 -->
+<link rel="preload" href="img/hero/maybach_s_900.webp" as="image" media="(max-width:899px)"><!-- 12/13 첫 그림 먼저 받기 -->
 <body class="home b2 cA"><div class="app" id="app">
 <!-- 한 화면 '내 벤츠 고르기' v3 — 데이터: cars.json(차종·트림·가격·재고·글·시승) + promo.json(이달 조건 · 월 지나면 숨김) · 대수 없음 · 연락처는 블로그 공개분만 -->
 <!-- 10/29 두 사이트 개선: ①재고 상태 한 곳 stOf(재고 목록에 있으면 '재고 있음' 하나 · 차장님 10/29 지시) ②차종 사용 설명서 manOf(8개만) ③담당자 칸·관리 3줄 ④주소 동기화 syncURL·?car=<id>&y=<연식> ⑤견적·시승 문자 = 고른 값만·미정 표기·자리표시자 없음 ⑦영어 색 이름 S.ko·정가 기준 문구 ⑧og:image ⑨블로그·설명서 = 담당자 소개 -->
@@ -52,35 +52,25 @@
   <script>
   (function () {
     var H = {
-      a: { yt: 'u1PhhV-UlXE', from: 20.3, show: 24.8, end: 37.4, img: 'img/hero/maybach_s', h: 800, pos: '50% 50%', alt: 'Mercedes-Maybach S-Class 공식 영상 한 장면', cap: 'Mercedes-Maybach S-Class · 벤츠 공식 영상' },   // 20.3초부터 몰래 틀고 24.8초(그림과 같은 장면)에 영상으로 바꿈 · 37.4초에 그림으로 녹아들고 되감음(녹는 0.8초 동안 38.5초쯤 큰 제목 글자가 비쳐 12/9 앞당김)
+      a: { mp4: 'img/hero/maybach_s.mp4', img: 'img/hero/maybach_s', h: 800, pos: '50% 50%', alt: 'Mercedes-Maybach S-Class 공식 영상 한 장면', cap: 'Mercedes-Maybach S-Class · 벤츠 공식 영상' },   // 20.3초부터 몰래 틀고 24.8초(그림과 같은 장면)에 영상으로 바꿈 · 37.4초에 그림으로 녹아들고 되감음(녹는 0.8초 동안 38.5초쯤 큰 제목 글자가 비쳐 12/9 앞당김)
     };   // J1209-09 실제 판: 나·다안(카탈로그 사진 · 사용 약관 확인 못 함)은 안 올림 = 시안 폴더 site_시안\C안_1209 에만
     var k = 'a', o = H[k], bg = document.getElementById('cBg'), hero = document.getElementById('cHero');
     hero.classList.add('cA-h' + k);
     var im = document.createElement('img'); im.className = 'cA-poster'; im.alt = o.alt; im.decoding = 'async'; im.setAttribute('fetchpriority', 'high'); im.src = o.img + '_1600.webp'; im.srcset = o.img + '_900.webp 900w, ' + o.img + '_1600.webp 1600w'; im.sizes = '(min-width:900px) 1184px, 100vw'; im.width = 1600; im.height = o.h;
     im.style.setProperty('--pos', o.pos); im.style.setProperty('--pcpos', o.pcpos || o.pos); bg.appendChild(im);
-    if (!o.yt) return;
-    // 영상 안 그림은 2:1(위아래 검은 띠 포함 16:9) → 띠가 안 보이게 2:1 기준으로 칸을 덮음 · 그림(poster)과 영상을 같은 크기·같은 자리에 둠(바뀔 때 안 튐)
-    // 글과 차가 안 겹치게 영상 칸을 나눔(c.css): 폰 = 글 아래 칸 · PC = 글 오른쪽 칸(왼쪽 32%는 어두운 바탕에 글)
+    // 12/13 차장님 '영상이 나오는데까지 시간이 너무 오래' + '받아서 사이트 바로올려' + '동영상도 바로' = 유튜브(제목·단추 4.8초 가림 기다림) 대신 우리 사이트 영상 파일
+    //   img/hero/maybach_s.mp4 = 공식 영상 24.8~37.4초(그림 maybach_s 와 같은 장면에서 시작) · 위아래 검은 띠 자름(2:1 · 그림과 같은 비율) · 1280×640 · 소리 없음 · 끝→처음 0.8초 녹임(되감기 티 안 남) · 약 1MB
+    //   만든 법 = 공식 영상 20~38초 → 자르기·녹임 · 옛 유튜브 코드 = 보관 판
+    if (!o.mp4) return;
     function fit() { var w = bg.clientWidth, h = bg.clientHeight, s = Math.max(w / 2, h) * 1.01;
-      bg.querySelectorAll('img.cA-poster, iframe').forEach(function (f) { f.style.width = (2 * s) + 'px'; f.style.height = ((f.tagName === 'IFRAME' ? 1.125 : 1) * s) + 'px'; }); }
+      bg.querySelectorAll('img.cA-poster, video').forEach(function (f) { f.style.width = (2 * s) + 'px'; f.style.height = s + 'px'; }); }
     fit(); window.addEventListener('resize', fit);
-    // 영상: 페이지가 다 읽힌 뒤에만 붙임(폰 첫 화면 느리지 않게) · 데이터 절약·움직임 줄이기 켠 폰은 그림만 · 누르기 막음(소리·유튜브 단추 안 뜸)
     var save = (navigator.connection && navigator.connection.saveData) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (save) return;
-    function go() {
-      var holder = document.createElement('div'); bg.appendChild(holder);
-      window.onYouTubeIframeAPIReady = function () {
-        var vis = false, since = 0, pl = new YT.Player(holder, { host: 'https://www.youtube-nocookie.com', videoId: o.yt,
-          playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, disablekb: 1, fs: 0, start: Math.floor(o.from) },
-          events: {
-            onReady: function (e) { var f = e.target.getIframe(); f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.title = o.cap; fit(); e.target.mute(); e.target.playVideo(); },
-            onStateChange: function (e) { if (e.data === 1 && !since) since = Date.now(); if (e.data === 0) back(); } } });
-        function back() { if (!vis && since === -1) return; vis = false; hero.classList.remove('cA-play'); since = -1; setTimeout(function () { pl.seekTo(o.from, true); pl.playVideo(); since = Date.now(); }, 900); }   // 그림으로 녹아든 뒤(0.8초) 되감기
-        setInterval(function () { try { var t = pl.getCurrentTime(); if (!vis && since > 0 && Date.now() - since > 4800 && t >= o.show && t < o.show + 1.5) { vis = true; hero.classList.add('cA-play'); } else if (t >= o.end && (vis || since > 0)) back(); } catch (x) {} }, 80);   // 4.8초 = 유튜브 제목·정지 표시가 사라지는 때(12/9 잼 4.3초 + 여유) · 장면을 놓치면 끝에서 다시
-      };
-      var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
-    }
-    go();   // 12/13 차장님 '영상이 나오는데까지 시간이 너무 오래' = 페이지 다 읽힘+0.6초 기다리던 것 없앰 · 바로 붙임(그림이 먼저 보이고 영상은 뒤에서 준비)
+    if (save) return;   // 데이터 절약·움직임 줄이기 켠 폰은 그림만
+    var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.disablePictureInPicture = true;
+    v.addEventListener('playing', function () { hero.classList.add('cA-play'); });
+    v.src = o.mp4; bg.appendChild(v); fit(); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});   // 자동 재생이 막힌 폰 = 그림 그대로
   })();
   </script>
   <div class="aA-btns">
