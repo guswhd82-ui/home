@@ -23,8 +23,8 @@
   S.ym = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); };
   // 12/13 차장님 '전체 표기를 통일해 · 공식 명칭으로' = 손님 눈에 보이는 차종 이름은 벤츠코리아 공식 사이트 표기(mercedes-benz.co.kr 모델 목록 12/13 확인)
   //   자료(cars.json)의 이름('E클래스')은 그대로 두고 보일 때만 바꿈(가격·조건 맞추기 코드가 자료 이름을 씀)
-  S.OFFNAME = { 'A클래스': 'A-Class', 'C클래스': 'C-Class', 'E클래스': 'E-Class', 'S클래스': 'S-Class', 'G클래스': 'G-Class', 'V클래스': 'V-Class', '마이바흐': 'Mercedes-Maybach', 'AMG GT': 'Mercedes-AMG GT', 'CLA 일렉트릭': 'CLA (전기)', 'GLC 일렉트릭': 'GLC (전기)' };
-  S.offName = function (s) { s = String(s || ''); return S.OFFNAME[s] || s.replace(/([A-Z])클래스/g, '$1-Class'); };
+  S.OFFNAME = { '마이바흐': 'Maybach', 'AMG GT': 'AMG GT', 'CLA 일렉트릭': 'CLA Electric', 'GLC 일렉트릭': 'GLC Electric' };   // 12/13 차장님 '영어만써 깔끔하게 · e s cle 이렇게' = 클래스 → 글자 하나(E·S) · 한글 없음
+  S.offName = function (s) { s = String(s || ''); return S.OFFNAME[s] || s.replace(/([A-Z])클래스/g, '$1'); };
   S.famKey = function (s) { return S.norm(s).replace('클래스', '').replace('mercedes-', '').replace('amg', ''); };
   // J1206-19(차장님 "이런 문장들 어떻게 생각해?"): 기준 = 자료의 날짜만 'M월 D일 기준 · 조건은 상담으로 확인' 한 줄(시각·자료 이름·가격표 날짜·반영 같은 안쪽 말 안 씀) · 날짜는 자료에서(글자로 박지 않음)
   S.asofDay = function (s) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' : ''; };
@@ -243,11 +243,11 @@
     if (/^G클래스$|^GL|^V클래스$/.test(fam) || /\bSUV\b/.test(m)) return 'SUV';
     return '세단';
   }
-  function subName(fam, sub) {   // 12/13 공식 표기(S.offName) · AMG·마이바흐 = 벤츠 공식 꼴 'Mercedes-AMG …' · 'Mercedes-Maybach …' · 전기 = 공식 사이트 연료 표시 '(전기)'
-    var o = S.offName(fam).replace(/^Mercedes-AMG /, '').replace(/^Mercedes-Maybach$/, 'S-Class');
-    if (sub === '마이바흐') return 'Mercedes-Maybach ' + (fam === 'EQS' ? 'EQS SUV' : o);
-    if (sub === 'AMG') return 'Mercedes-AMG ' + o;
-    if (sub === '전기차') return /^EQ|\(전기\)/.test(S.offName(fam)) ? S.offName(fam) : o + ' (전기)';
+  function subName(fam, sub) {   // 12/13 차장님 '영어만써 깔끔하게' = E · AMG E · Maybach S · CLA Electric
+    var o = S.offName(fam).replace(/^AMG /, '');
+    if (sub === '마이바흐') return 'Maybach ' + o;
+    if (sub === 'AMG') return 'AMG ' + o;
+    if (sub === '전기차') return /^EQ|Electric$/.test(S.offName(fam)) ? S.offName(fam) : o + ' Electric';
     return S.offName(fam);
   }
   // ↓ index.html 과 같은 함수(nm · priceOf · years · promoOf · 무이자) — 고치면 홈도 같이
