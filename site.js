@@ -451,7 +451,7 @@
       return keys.map(function (k) { var n = k.split('|')[0], g = k.split('|')[1], rs = by[k] || [], lo = null, fm = {}; rs.forEach(function (r) { var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm);
           // J1206-19 ④(차장님): 재고 트림이 한 모델군뿐이면 카드 이름 = 그 모델군(예 A클래스 → AMG A 45 S · 'A클래스 8,230만원부터'가 비싸 보이는 오해 방지) · 이름 = family() 결과만
           var f0 = famObj(n), tr = (f0.트림 || []).filter(function (t) { return subOf(n, t.모델) === g; });
-          return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: tr.length ? { 이름: n, 트림: tr } : f0, rows: rs, lo: lo, has: rs.length > 0 }; })
+          return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: tr.length && famPhoto(P.D.OFF, { 이름: n, 트림: tr }, false) ? { 이름: n, 트림: tr } : f0,   /* 그 갈래 트림에 사진이 없으면(예 CLA 220) 차종 전체 사진 */ rows: rs, lo: lo, has: rs.length > 0 }; })
         .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });
     }
     function lineOf(x) { return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
