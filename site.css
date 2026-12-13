@@ -1442,7 +1442,7 @@ html body.sub .pk-t .pk-act{margin-top:auto;padding-top:var(--s3)}   /* PC 여�
 
 /* ══════════ J1206-19 다듬기(본부 6개 + 차장님 덧붙임) — 덧붙이기만 ══════════ */
 /* 위 메뉴 = 폰에서 한 줄 4칸 같은 폭(가로 넘김 없음) · PC 는 오른쪽 한 줄 그대로 */
-html body.sub .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);overflow:visible;padding:0 var(--s4) var(--s3)}
+html body.sub .menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);overflow:visible;padding:0 var(--s4) var(--s3)}
 html body.sub .menu a{display:flex;align-items:center;justify-content:center;padding:0 2px;white-space:nowrap;min-width:0;text-align:center}
 @media (min-width:900px){html body.sub .menu{display:flex;grid-template-columns:none;gap:var(--s2);padding:0}html body.sub .menu a{padding:0 var(--s4)}}
 /* 차 고르기: 차 한 쪽에서는 검색창 숨김 */
@@ -1535,7 +1535,7 @@ body.b2.pk-pick>.ptop{display:block;position:sticky;top:0;z-index:20;background:
 .ptop .bar a.nm img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:var(--c-soft)}
 .ptop .bar a.nm b{font-weight:700}
 .ptop .bar a.nm span{font-size:var(--t1);font-weight:400;color:var(--c-mute)}
-.ptop .menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);padding:0 var(--s4) var(--s3)}
+.ptop .menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);padding:0 var(--s4) var(--s3)}
 .ptop .menu a{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 2px;border-radius:var(--r-btn);background:var(--c-soft);color:var(--c-ink2);font-size:var(--t2);font-weight:600;text-decoration:none;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 .ptop .menu a[aria-current=page]{background:var(--c-ink);color:#fff}
 .ptop .menu a:active{transform:scale(.97)}
@@ -1573,3 +1573,6 @@ html body.sub .pk-catb:active{transform:scale(.98)}
 .pk-corig{margin:6px 0 4px;font-size:var(--t1);text-align:center;color:var(--c-mute)}
 .pk-corig a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html body.sub .pk-catv .pk-cseg button{white-space:normal;line-height:1.2;font-size:14px;word-break:keep-all}
+
+/* 12/13 메뉴 5칸(재고 되살림) · 폰 좁은 칸에서 글이 안 넘치게 */
+@media (max-width:420px){html body.sub .menu a,.ptop .menu a{padding-left:2px;padding-right:2px;font-size:13px;letter-spacing:-.02em;justify-content:center;text-align:center}}

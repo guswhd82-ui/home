@@ -8,7 +8,7 @@
     tel: '010-3820-8633', kakao: 'https://open.kakao.com/o/szY84nJi', blog: 'https://blog.naver.com/guswhd82',
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
     // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
-    menu: [['price.html', '차량 선택'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],
+    menu: [['price.html', '차량 선택'], ['stock.html', '재고'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],   /* 12/13 차장님 '재고도 지금 안보이네' = 재고 칸 되살림(5칸) */
     tabs: [['index.html', '홈', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['models.html', '차종', 'M3 13l2-5h14l2 5v6H3zM6 17h.01M18 17h.01M5 13h14'], ['stock.html', '재고', 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'], ['price.html', '가격', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'], ['about.html', '상담', 'M4 5h16v11H8l-4 4z']]
   };
   var $ = S.$ = function (id) { return document.getElementById(id); };
@@ -16,11 +16,15 @@
   S.a = function (href, cls, txt, kind) { var a = el('a', cls, txt); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } if (kind) a.setAttribute('data-track', kind); return a; };
   S.norm = function (s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); };
   S.man = function (n) { var m = Math.floor(n / 10000), e = Math.floor(m / 10000), r = m % 10000; return e ? (r ? e + '억 ' + r.toLocaleString('ko-KR') + '만원' : e + '억원') : m.toLocaleString('ko-KR') + '만원'; };   // 만 원 아래 절삭 · 1억 4,000만원 식
-  var NOCOLOR = S.NOCOLOR = true;   // (아래 차 고르기 묶음은 S.NOCOLOR) J1208-02 고침(차장님 12/8 "가격나오는디자인에서 색깔부분만 빼라") · 재고 색 동그라미·색상·시트 보기·색 n 배지 안 씀 · 되살리기 = false
+  var NOCOLOR = S.NOCOLOR = false;   /* 12/13 차장님 '외장 시트 색상도'(안 보인다) = 되살림 */   // (아래 차 고르기 묶음은 S.NOCOLOR) J1208-02 고침(차장님 12/8 "가격나오는디자인에서 색깔부분만 빼라") · 재고 색 동그라미·색상·시트 보기·색 n 배지 안 씀 · 되살리기 = false
   S.getJSON = function (u) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
   S.sms = function (text) { return 'sms:' + S.tel.replace(/-/g, '') + '?&body=' + encodeURIComponent(text); };
   S.param = function (k) { return new URLSearchParams(location.search).get(k) || ''; };
   S.ym = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); };
+  // 12/13 차장님 '전체 표기를 통일해 · 공식 명칭으로' = 손님 눈에 보이는 차종 이름은 벤츠코리아 공식 사이트 표기(mercedes-benz.co.kr 모델 목록 12/13 확인)
+  //   자료(cars.json)의 이름('E클래스')은 그대로 두고 보일 때만 바꿈(가격·조건 맞추기 코드가 자료 이름을 씀)
+  S.OFFNAME = { 'A클래스': 'A-Class', 'C클래스': 'C-Class', 'E클래스': 'E-Class', 'S클래스': 'S-Class', 'G클래스': 'G-Class', 'V클래스': 'V-Class', '마이바흐': 'Mercedes-Maybach', 'AMG GT': 'Mercedes-AMG GT', 'CLA 일렉트릭': 'CLA (전기)', 'GLC 일렉트릭': 'GLC (전기)' };
+  S.offName = function (s) { s = String(s || ''); return S.OFFNAME[s] || s.replace(/([A-Z])클래스/g, '$1-Class'); };
   S.famKey = function (s) { return S.norm(s).replace('클래스', '').replace('mercedes-', '').replace('amg', ''); };
   // J1206-19(차장님 "이런 문장들 어떻게 생각해?"): 기준 = 자료의 날짜만 'M월 D일 기준 · 조건은 상담으로 확인' 한 줄(시각·자료 이름·가격표 날짜·반영 같은 안쪽 말 안 씀) · 날짜는 자료에서(글자로 박지 않음)
   S.asofDay = function (s) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일' : ''; };
@@ -239,11 +243,12 @@
     if (/^G클래스$|^GL|^V클래스$/.test(fam) || /\bSUV\b/.test(m)) return 'SUV';
     return '세단';
   }
-  function subName(fam, sub) {
-    if (sub === '마이바흐') return fam === '마이바흐' ? fam : '마이바흐 ' + fam;
-    if (sub === 'AMG') return /^AMG/.test(fam) ? fam : 'AMG ' + fam;
-    if (sub === '전기차') return /^EQ|일렉트릭/.test(fam) ? fam : fam === 'G클래스' ? 'G클래스 EQ' : fam + ' 일렉트릭';
-    return fam;
+  function subName(fam, sub) {   // 12/13 공식 표기(S.offName) · AMG·마이바흐 = 벤츠 공식 꼴 'Mercedes-AMG …' · 'Mercedes-Maybach …' · 전기 = 공식 사이트 연료 표시 '(전기)'
+    var o = S.offName(fam).replace(/^Mercedes-AMG /, '').replace(/^Mercedes-Maybach$/, 'S-Class');
+    if (sub === '마이바흐') return 'Mercedes-Maybach ' + (fam === 'EQS' ? 'EQS SUV' : o);
+    if (sub === 'AMG') return 'Mercedes-AMG ' + o;
+    if (sub === '전기차') return /^EQ|\(전기\)/.test(S.offName(fam)) ? S.offName(fam) : o + ' (전기)';
+    return S.offName(fam);
   }
   // ↓ index.html 과 같은 함수(nm · priceOf · years · promoOf · 무이자) — 고치면 홈도 같이
   function nm(s) { return String(s || '').toLowerCase().replace(/[éèê]/g, 'e').replace(/mercedes-amg|m-amg/g, 'amg').replace(/mercedes-maybach/g, 'maybach').replace(/manufkatur/g, 'manufaktur').replace(/rof ed\.?/g, 'rof edition').replace(/[^a-z0-9+가-힣]/g, ''); }
@@ -409,7 +414,7 @@
   var CAT_P = null;
   function catData() { if (!CAT_P) CAT_P = S.getJSON('catalog_pages.json').then(function (j) { return j && j.공개 !== false && j.목록 ? j : null; }).catch(function () { return null; }); return CAT_P; }
   S.catData = catData;
-  function catTitle(fam, list, g) { return fam + (g.이름 && g.이름 !== '기본' ? ' ' + g.이름 : '') + ' 공식 카탈로그' + (g.날짜 ? ' · ' + g.날짜 + ' 판' : ''); }   // 갈래 하나뿐이어도 AMG·마이바흐면 제목에 씀(예 E클래스는 지금 AMG 판만 있음)
+  function catTitle(fam, list, g) { return S.offName(fam) + (g.이름 && g.이름 !== '기본' ? ' ' + g.이름 : '') + ' 공식 카탈로그' + (g.날짜 ? ' · ' + g.날짜 + ' 판' : ''); }   // 갈래 하나뿐이어도 AMG·마이바흐면 제목에 씀(예 E클래스는 지금 AMG 판만 있음)
   function openCat(fam, list, pick) {
     var v = el('div', 'pk-apv pk-catv'), body = el('div', 'pk-catp'), seg = null, s = sheetEl();
     function show(i) {
