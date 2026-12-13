@@ -4,7 +4,7 @@
    연락처는 블로그에 이미 공개된 것만. 손님 정보·내부 정보 없음. */
 (function () {
   var S = window.SITE = {
-    name: '유현종 차장', org: '메르세데스-벤츠 서초',
+    name: '유현종 차장', org: '한성자동차 서초전시장',   /* 12/13 표기 통일 = 첫 화면 머리와 같게 */
     tel: '010-3820-8633', kakao: 'https://open.kakao.com/o/szY84nJi', blog: 'https://blog.naver.com/guswhd82',
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
     // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
@@ -571,7 +571,8 @@
       var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차량 선택');
       ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
       hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw);
-      var cb = catButton(P.D.CAT, x.이름, 0); if (cb) hd.appendChild(cb);   // J1211: 차종마다 '공식 카탈로그' 하나(이름 아래 · 폰은 한 줄 가득)
+      var cl0 = P.D.CAT && P.D.CAT.목록 && P.D.CAT.목록[x.이름], clf = cl0 ? cl0.filter(function (g) { var n = String(g.이름 || ''); return x.g === 'AMG' ? /AMG/.test(n) : x.g === '마이바흐' ? /마이바흐/.test(n) : !/AMG|마이바흐/.test(n); }) : null, cm = {}; if (clf) cm[x.이름] = clf;   /* 12/13 고르기판 갈래와 같은 판만(E 세단에 'AMG' 판이 뜨던 것) */
+      var cb = catButton(clf && clf.length ? { 목록: cm } : null, x.이름, 0); if (cb) hd.appendChild(cb);   // J1211: 차종마다 '공식 카탈로그' 하나(이름 아래 · 폰은 한 줄 가득)
       hero.appendChild(hd); v.appendChild(hero);
       if (!x.has) {
         var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));
@@ -623,4 +624,21 @@
     }).catch(function () { if (o.fail) o.fail(); });
     return P;
   };
+})();
+
+/* 12/13 차장님 '전체 표기를 통일해 · 공식 명칭으로 · 영어만써 깔끔하게(e s cle)' — 화면에 보이는 글만 바꿈(자료·주소·계산은 그대로)
+   'E클래스' → 'E' · 'AMG E클래스' → 'AMG E' · '벤츠 파이낸셜' → '벤츠파이낸셜' · 화면이 새로 그려질 때마다(MutationObserver) · 입력칸·스크립트 안은 안 건드림 */
+(function () {
+  var RX = [[/([A-Z])클래스/g, '$1'], [/벤츠 파이낸셜/g, '벤츠파이낸셜']], busy = false;
+  function fix(s) { for (var i = 0; i < RX.length; i++) s = s.replace(RX[i][0], RX[i][1]); return s; }
+  function walk(root) {
+    if (!root) return; var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT; return /클래스|벤츠 파이낸셜/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; } }), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (x) { var v = fix(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
+    if (/클래스|벤츠 파이낸셜/.test(document.title)) document.title = fix(document.title);
+  }
+  function run() { busy = false; walk(document.body); }
+  function later() { if (!busy) { busy = true; (window.requestAnimationFrame || setTimeout)(run); } }
+  function start() { run(); if (window.MutationObserver) new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

@@ -174,7 +174,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1213e"></script>
+<script src="site.js?v=1213f"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -365,7 +365,7 @@
     if (!pick) { var ni = el('div', 'noimg3 cA-noimg'); ni.appendChild(el('b', '', '공식 360 사진 준비 중')); sp.appendChild(ni); hn.textContent = ''; return; }   // J1209-04 덧붙임 시안: 사진 없는 트림도 같은 틀(같은 크기·같은 글 줄) · 실차 사진으로 대신 안 함
     [1, 2, 3, 4, 5, 6, 7, 0].forEach(function (ix, n) { var im = el('img'); im.alt = t.모델 + ' ' + pick.색 + ' 공식 사진 ' + (n + 1) + '/8'; im.decoding = 'async'; im.draggable = false; if (n && n !== at) im.loading = 'lazy'; im.src = pick.그림[ix]; sp.appendChild(im); dd.appendChild(el('i', n === at ? 'on' : '')); });
     sp.scrollLeft = at * sp.clientWidth;
-    hn.textContent = '공식 참고 사진';   // J1208-05 1번: 옛 '공식 참고 사진 · <재고 색 이름> · 밀어서 돌려 보기' → 색 이름·'밀어서' 뺌(‹ › 단추·점은 그대로)
+    hn.textContent = '';   /* 12/13 차장님 '출처표시는 다빼' */   // J1208-05 1번: 옛 '공식 참고 사진 · <재고 색 이름> · 밀어서 돌려 보기' → 색 이름·'밀어서' 뺌(‹ › 단추·점은 그대로)
   }
   function renderDetail() {
     var t = st.trim, d = $('detail'); d.hidden = !t; dock(); var tm = $('trimMan'); if (tm) { tm.textContent = ''; var mo0 = st.fam && manOf(st.fam, null, st.sub); if (mo0) tm.appendChild(manLink(mo0, 'manlink sm')); } if (!t) { syncURL(); seo(); return; }
