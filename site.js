@@ -8,7 +8,8 @@
     tel: '010-3820-8633', kakao: 'https://open.kakao.com/o/szY84nJi', blog: 'https://blog.naver.com/guswhd82',
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
     // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
-    menu: [['price.html', '차량 선택'], ['stock.html', '재고'], ['new.html', '신차'], ['models.html', '모든 차종'], ['about.html', '상담']],   /* 12/13 차장님 '재고도 지금 안보이네' = 재고 칸 되살림(5칸) */
+    // J1214-03(본부 12/14 · 차장님 '모든차종은 사실상 차량선택하고 중복'): '모든 차종' 칸 뺌(4칸) · models.html 파일·주소는 남김 · 되살리기 = ['models.html', '모든 차종'] 를 '신차' 뒤에 다시 + site.css 끝 J1214-03 메뉴 4칸 줄 지움
+    menu: [['price.html', '차량 선택'], ['stock.html', '재고'], ['new.html', '신차'], ['about.html', '상담']],   /* 12/13 차장님 '재고도 지금 안보이네' = 재고 칸 되살림 */
     tabs: [['index.html', '홈', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['models.html', '차종', 'M3 13l2-5h14l2 5v6H3zM6 17h.01M18 17h.01M5 13h14'], ['stock.html', '재고', 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'], ['price.html', '가격', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'], ['about.html', '상담', 'M4 5h16v11H8l-4 4z']]
   };
   var $ = S.$ = function (id) { return document.getElementById(id); };
@@ -191,8 +192,8 @@
   S.topBar = function (current, cls) {
     var top = el('div', cls || 'top'), bar = el('div', 'bar'), nm = S.a('index.html', 'nm', null), ph = el('img'); ph.src = 'img/me.webp'; ph.alt = ''; ph.width = 32; ph.height = 32; ph.onerror = function () { this.remove(); }; nm.appendChild(ph); nm.appendChild(el('b', '', S.name)); nm.appendChild(el('span', '', S.org)); bar.appendChild(nm);
     if (S.bottomTabs) bar.appendChild(S.a(S.kakao, 'k', '카톡 상담하기', 'kakao'));   /* J1206-15 7번: 단추 글 = 동사 */ top.appendChild(bar);
-    var DRAFT = !/(^|\.)benzyoo\.kr$/.test(location.hostname);
-    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); if (DRAFT && p[0] === 'models.html') { a.classList.add('draft-q'); a.title = '본부 확인: 차량 선택과 합칠까(뺄까)'; } menu.appendChild(a); }); top.appendChild(menu);
+    // J1214-03: '뺄까' 시안 표시 뺌(본부 결정 끝 = 모든 차종 칸 뺌)
+    var menu = el('nav', 'menu'); menu.setAttribute('aria-label', '메뉴'); S.menu.forEach(function (p) { var a = S.a(p[0], '', p[1]); if (p[0] === current) a.setAttribute('aria-current', 'page'); menu.appendChild(a); }); top.appendChild(menu);
     return top;
   };
   S.chrome = function (current) {
@@ -549,11 +550,23 @@
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
         c.appendChild(calcBox(r, x, k));
       }
-      var cl = S.NOCOLOR ? null : colors(rs); if (cl) c.appendChild(cl);   // J1208-02 고침(차장님 12/8 '가격나오는디자인에서 색깔부분만 빼라') · 되살리기 = NOCOLOR false
-      var ap = apOf(r.모델, r.연식); if (ap) { var ab = btn('pk-ap', '옵션표 보기');   /* 12/8 차장님 '옵션표 보기로 변경' */ ab.setAttribute('aria-haspopup', 'dialog'); ab.addEventListener('click', function () { openAp(r.모델, yy, ap); }); c.appendChild(ab); }   // J1208-03: 그 트림·그 연식 어프로치 쪽이 있을 때만
-      var act = el('div', 'pk-act'), ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(r.모델, yy); }); act.appendChild(ask);
-      if (r.t) act.appendChild(S.a('index.html?car=' + encodeURIComponent(r.모델) + (yy ? '&y=20' + r.연식.slice(2) : ''), 'pk-det', '자세히'));
-      c.appendChild(act); return c;
+      // J1214-03(차장님 12/14 '이차 상담하기는 사실상 안쓰일것' · '색상, 시트색상 자세히 확인 이런느낌' · '댓수는 적지마'):
+      //   옛 = 색상·시트 보기(펼침) · 옵션표 보기 · [이 차 상담하기 | 자세히] → 새 = [옵션표 보기 | 공식 카탈로그] 한 줄 · 큰 단추 '색상·시트 자세히 보기 >' 하나(자세히 화면 맨 위 겉모습·실내 360 으로)
+      //   상담 = 화면 맨 아래 카톡·전화 줄 그대로 · 자세히 화면이 없는 트림(r.t 없음)만 옛 색상·시트 펼침을 남김
+      var det = r.t ? 'index.html?car=' + encodeURIComponent(r.모델) + (yy ? '&y=20' + r.연식.slice(2) : '') : '';
+      var cl = S.NOCOLOR || det ? null : colors(rs); if (cl) c.appendChild(cl);
+      // 카탈로그 = catalog_pages.json 트림 지도(자세히 화면 S.apButton 과 같은 길) · 그 트림의 갈래가 맞는 판만(E 200 에 E AMG 판 안 붙임) · 없으면 두 줄 다 자리 없음
+      //   J1214-03 덧붙임(차장님 '옵션표 보기 위에 카달로그 보기 추가해 다운받을수있는 링크도'): [카탈로그 보기(사이트 안 쪽 그림) | 카탈로그 PDF 받기(공식 PDF · no-referrer)] → 그 아래 옵션표 보기
+      var C = P.D.CAT, fn = String(r.모델 || '').replace(/\s+/g, ' ').trim(), tm = C && C.트림 && (C.트림[fn] || C.트림[apKey(fn)]), cbt = tm ? catButton(C, tm[0], tm[1], 'pk-ap pk-catd') : null;
+      //   12/14 본부 2차: '공식 카탈로그' 큰 단추 한 줄(옵션표 바로 위) + 그 밑 작은 글 링크 '카탈로그 PDF 받기'
+      if (cbt) {
+        var cg = C.목록[tm[0]], g0 = cg[Math.max(0, Math.min(tm[1] || 0, cg.length - 1))], cr = el('div', 'pk-docs'); cr.appendChild(cbt);
+        if (g0 && g0.주소) { var pa = S.a(g0.주소, 'pk-pdf', '카탈로그 PDF 받기'); pa.target = '_blank'; pa.rel = 'noreferrer noopener'; pa.setAttribute('referrerpolicy', 'no-referrer'); pa.setAttribute('aria-label', S.offName(tm[0]) + (g0.이름 && g0.이름 !== '기본' ? ' ' + g0.이름 : '') + ' 공식 카탈로그 PDF 받기 · 벤츠코리아 사이트'); cr.appendChild(pa); }
+        c.appendChild(cr);
+      }
+      var ap = apOf(r.모델, r.연식); if (ap) { var ab = btn('pk-ap', '옵션표 보기');   /* 12/8 차장님 '옵션표 보기로 변경' */ ab.setAttribute('aria-haspopup', 'dialog'); ab.addEventListener('click', function () { openAp(r.모델, yy, ap); }); var ar = el('div', 'pk-docs'); ar.appendChild(ab); c.appendChild(ar); }   // J1208-03: 그 트림·그 연식 어프로치 쪽이 있을 때만
+      if (det) { var act = el('div', 'pk-act'); act.appendChild(S.a(det, 'pk-go', '색상·시트 자세히 보기')); c.appendChild(act); }
+      return c;
     }
     // ── J1208-03(차장님 12/8 "차종별 어프로치 볼수있게 버튼만들어서 … 한장한장 다 짤라서 해당되는 차종에 붙여") ──
     //   approach.json = 어프로치_자르기.py(쪽마다 자른 그림 · 쪽의 정가가 12월 확인값과 같은 쪽만) · 모델 이름 = 전산 꼬리 (KRn) 뗀 이름 · 같은 연식 쪽만(다른 연식 값이 섞이지 않게)
@@ -574,8 +587,7 @@
       var v = el('div', 'pk-fam'), hero = el('div', 'pk-hero'), ph = el('div', 'pk-hph'), hd = el('div', 'pk-hd'), sw = btn('pk-swap', '다른 차량 선택');
       ph.appendChild(pic(famPhoto(P.D.OFF, x.f, true), true, x.이름 + ' 공식 사진')); hero.appendChild(ph);
       hd.appendChild(el('h2', 'pk-name', x.표시 || x.이름)); /* J1206-19 ④: 고르기판 카드 이름과 같게(모델군 하나면 그 이름) */ sw.setAttribute('aria-haspopup', 'dialog'); sw.addEventListener('click', openBoard); hd.appendChild(sw);
-      var cl0 = P.D.CAT && P.D.CAT.목록 && P.D.CAT.목록[x.이름], clf = cl0 ? cl0.filter(function (g) { var n = String(g.이름 || ''); return x.g === 'AMG' ? /AMG/.test(n) : x.g === '마이바흐' ? /마이바흐/.test(n) : !/AMG|마이바흐/.test(n); }) : null, cm = {}; if (clf) cm[x.이름] = clf;   /* 12/13 고르기판 갈래와 같은 판만(E 세단에 'AMG' 판이 뜨던 것) */
-      var cb = catButton(clf && clf.length ? { 목록: cm } : null, x.이름, 0); if (cb) hd.appendChild(cb);   // J1211: 차종마다 '공식 카탈로그' 하나(이름 아래 · 폰은 한 줄 가득)
+      // J1214-03(본부 12/14): 차종 머리 '공식 카탈로그' 큰 단추 뺌 = 트림 카드마다 같은 단추가 있어 겹침(옛 줄 = J1211 catButton(…, x.이름, 0) · 갈래 거르기는 카드 쪽 트림 지도가 대신)
       hero.appendChild(hd); v.appendChild(hero);
       if (!x.has) {
         var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));

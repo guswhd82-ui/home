@@ -1655,3 +1655,19 @@ body.b2 #app #detail .d3-li:first-child{border-top:0}
 body.b2 #app #detail .d3-li i{font-style:normal;color:#aaa;font-size:18px}
 body.b2.pk-car .dock .btn[data-track=kakao]{flex:2}
 body.b2.pk-car .dock .btn[data-track=tel]{flex:1}
+
+/* J1214-03(차장님 12/14): 트림 카드 단추 = [옵션표 보기 | 공식 카탈로그] 한 줄 + 큰 단추 '색상·시트 자세히 보기 >' 하나(옛 '이 차 상담하기 | 자세히' 대신) */
+.pk-t .pk-docs{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.pk-t .pk-docs.two{grid-template-columns:1fr 1fr}
+.pk-t .pk-docs .pk-ap{margin:0;min-width:0;white-space:nowrap}
+html body.sub .pk-t .pk-go{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 var(--s4);border-radius:var(--r-btn);background:var(--c-ink);color:#fff;font-size:var(--t2);font-weight:700;text-decoration:none}
+html body.sub .pk-t .pk-go::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+html body.sub .pk-t .pk-go:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-t .pk-go:hover{background:#000}}
+@media (prefers-reduced-motion:reduce){html body.sub .pk-t .pk-go:active{transform:none}}/* J1214-03 덧붙임: 카탈로그 줄 [보기 | PDF 받기] → 아래 옵션표 줄(줄 사이 8px) · PDF = 링크(밑줄 없음) */
+.pk-t .pk-docs+.pk-docs{margin-top:8px}
+.pk-t a.pk-ap.pk-pdf{text-decoration:none}/* J1214-03 본부 2차: 카탈로그 = 큰 단추 한 줄 + 그 밑 작은 글 링크 'PDF 받기' · 메뉴 4칸('모든 차종' 뺌 · 되살리면 이 메뉴 두 줄 지움) */
+.pk-t .pk-docs .pk-pdf{justify-self:center;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;font-size:14px;font-weight:600;color:var(--c-ink2,#555);text-decoration:underline;text-underline-offset:3px}
+.pk-t .pk-docs .pk-pdf::after{content:"\2193";font-size:13px;text-decoration:none}
+html body.sub .menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ptop .menu{grid-template-columns:repeat(4,minmax(0,1fr))}
