@@ -123,4 +123,40 @@
   drag(img, function (dx) { if (Math.abs(dx) < 40) return false; turn(dx < 0 ? 1 : -1); return true; });
   drag(vr, function (dx, dy) { var k = 95 / (vr.clientWidth || 360); yaw += dx * k; pitch -= dy * k; look(); hint.hidden = true; return true; });
   window.addEventListener('resize', function () { if (!ov.hidden && tab === 'int') lay(); });
+
+  // ── J1214-01 차 상세 '실내 360' 탭: 창을 띄우지 않고 사진 자리에서 바로 · 위 큐브 코드(면 6장 · 가로 95°)를 그대로 씀 ──
+  //   부르는 법: window.__color.inline(넣을 칸, official.json 의 '실내' 목록, 차 이름) — 부를 때 처음 그림을 받음(탭 누를 때만)
+  //   좌우로만 돎(위아래 각도 고정) · touch-action:pan-y = 세로로 쓸면 화면이 그대로 내려감 · 시트 = 아래 작은 단추(늘 보임)
+  window.__color.inline = function (host, list, title) {
+    if (!host || !list || !list.length) return null;
+    host.textContent = '';
+    var v = el('div', 'd3v'), w = el('div', 'd3w'), fs = [], tip = el('div', 'd3hint', '← 좌우로 밀어 둘러보기 →'), cap = el('div', 'd3sn', ''), row = el('div', 'd3chips');
+    ['f', 'r', 'b', 'l', 'u', 'd'].forEach(function () { var f = el('img', 'd3f'); f.alt = ''; f.draggable = false; f.decoding = 'async'; fs.push(f); w.appendChild(f); });
+    v.appendChild(w); v.appendChild(tip); v.tabIndex = 0; v.setAttribute('role', 'img'); v.setAttribute('aria-label', (title || '') + ' 실내 360 · 좌우로 밀어 돌리기 · 화살표 키');
+    host.appendChild(v); host.appendChild(cap); if (list.length > 1) host.appendChild(row);
+    var yw = 0, pt = -8, PP = 400, k = 0;
+    function lay2() {
+      var ww = v.clientWidth || 360; PP = ww / 2 / Math.tan(95 / 2 * Math.PI / 180); v.style.perspective = PP + 'px';
+      var tf = ['translateZ(-' + F / 2 + 'px)', 'rotateY(-90deg) translateZ(-' + F / 2 + 'px)', 'rotateY(180deg) translateZ(-' + F / 2 + 'px)',
+        'rotateY(90deg) translateZ(-' + F / 2 + 'px)', 'rotateX(-90deg) translateZ(-' + F / 2 + 'px)', 'rotateX(90deg) translateZ(-' + F / 2 + 'px)'];
+      fs.forEach(function (f, i) { f.style.width = f.style.height = (F + 2) + 'px'; f.style.margin = -(F + 2) / 2 + 'px 0 0 ' + -(F + 2) / 2 + 'px'; f.style.transform = tf[i]; });
+      look2();
+    }
+    function look2() { w.style.transform = 'translateZ(' + PP + 'px) rotateX(' + pt + 'deg) rotateY(' + yw + 'deg)'; }
+    function show(i) {
+      k = i; var s = list[i]; fs.forEach(function (f, n) { f.src = abs(s.면[n]); });
+      cap.textContent = '시트 · ' + s.시트 + ' · 공식 사진';
+      [].forEach.call(row.children, function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+      lay2();
+    }
+    list.forEach(function (s, i) { var b = el('button', 'd3chip', s.시트); b.type = 'button'; b.addEventListener('click', function () { show(i); }); row.appendChild(b); });
+    var sx = null, id = null;
+    v.addEventListener('pointerdown', function (e) { sx = e.clientX; id = e.pointerId; });
+    v.addEventListener('pointermove', function (e) { if (sx == null || e.pointerId !== id) return; var dx = e.clientX - sx; sx = e.clientX; yw += dx * 95 / (v.clientWidth || 360); look2(); tip.hidden = true; });
+    function up() { sx = null; id = null; } v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up); v.addEventListener('pointerleave', up);
+    v.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') yw += 10; else if (e.key === 'ArrowRight') yw -= 10; else return; look2(); e.preventDefault(); });
+    window.addEventListener('resize', function () { if (host.contains(v) && !host.hidden) lay2(); });
+    show(0);
+    return { show: show };
+  };
 })();

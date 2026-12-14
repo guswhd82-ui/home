@@ -1580,3 +1580,78 @@ html body.sub .pk-catv .pk-cseg button{white-space:normal;line-height:1.2;font-s
 
 /* 12/13 메뉴 5칸(재고 되살림) · 폰 좁은 칸에서 글이 안 넘치게 */
 @media (max-width:420px){html body.sub .menu a,.ptop .menu a{padding-left:2px;padding-right:2px;font-size:13px;letter-spacing:-.02em;justify-content:center;text-align:center}}
+
+/* ══════════ J1214-01 차 상세 개편(차장님 12/14 '이대로 넣어' · 시안 = 아이디어\GPT토론\차화면시안_1213\siane2.html) — 덧붙이기만 · #detail.d3 안에서만 ══════════
+   위 머리 = 사진 24px + 이름 한 줄(메뉴 줄 숨김) · 사진 + [겉모습|실내 360] · 가격 3줄(접지 않음) · 재고 있는 색 · 시승 신청 · 옵션표·카탈로그 · 더 알아보기 · 아래 고정 카톡 상담 + 전화 */
+body.b2.pk-car>.ptop .menu{display:none}
+body.b2.pk-car>.ptop .bar{min-height:44px;padding:10px 20px}
+body.b2.pk-car>.ptop .bar a.nm{min-height:24px;gap:8px;font-size:14px}
+body.b2.pk-car>.ptop .bar a.nm img{width:24px;height:24px}
+body.b2.pk-car>.ptop .bar a.nm span{font-size:14px;color:#666}
+body.b2.pk-car>.ptop .bar a.nm span::before{content:"· "}
+body.b2.pk-car #app #rec,body.b2.pk-car #app section.more,body.b2.pk-car #app #careFold{display:none!important}
+body.b2 #app #detail.d3{display:block;max-width:560px;margin:0 auto;padding:0 0 8px}
+body.b2 #app #detail.d3>.crumb{display:flex;width:100%;min-height:44px;padding:0 20px;background:#fff;font-size:15px;font-weight:500;color:#333;box-sizing:border-box}
+body.b2 #app #detail .d3-hero{position:sticky;top:auto;margin:0;padding:0;border:0;border-radius:0;background:#fff}
+body.b2 #app #detail .d3-hero #dExt{position:relative}
+body.b2 #app #detail .d3-hero .spin img{aspect-ratio:412/250;transform:none;padding:0 12px;object-fit:contain;background:#fff}
+body.b2 #app #detail .d3-hero .noimg3{flex:0 0 100%;margin:0;border-radius:0;aspect-ratio:412/250}
+body.b2 #app #detail .d3-hero .hint{position:absolute;left:0;right:0;bottom:6px;justify-content:center;min-height:0;padding:0}
+body.b2 #app #detail .d3-hero .hint #dHint{display:none}
+body.b2 #app #detail .d3-int{background:#fff}
+body.b2 #app #detail .d3v{position:relative;width:100%;aspect-ratio:412/250;overflow:hidden;background:#111;touch-action:pan-y;cursor:grab;outline-offset:-3px}
+body.b2 #app #detail .d3w{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+body.b2 #app #detail .d3f{position:absolute;left:0;top:0;display:block;max-width:none;-webkit-user-select:none;user-select:none;pointer-events:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+body.b2 #app #detail .d3hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none}
+body.b2 #app #detail .d3sn{padding:8px 20px 0;font-size:13px;color:#666;background:#fff}
+body.b2 #app #detail .d3chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px 10px;background:#fff}
+body.b2 #app #detail .d3chip{min-height:36px;padding:0 12px;border:1px solid #ddd;border-radius:999px;background:#fff;font:inherit;font-size:13px;color:#333;cursor:pointer}
+body.b2 #app #detail .d3chip[aria-pressed=true]{border-color:#111;background:#111;color:#fff;font-weight:600}
+body.b2 #app #detail .d3-noint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;border-radius:0;aspect-ratio:412/250;text-align:center;padding:0 20px}
+body.b2 #app #detail .d3-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 20px 0;padding:5px;border-radius:14px;background:#eeede9}
+body.b2 #app #detail .d3-tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:16px;font-weight:600;color:#555;cursor:pointer}
+body.b2 #app #detail .d3-tabs button[aria-selected=true]{background:#111;color:#fff}
+body.b2 #app #detail .d3-info{padding:0 20px}
+body.b2 #app #detail .d3-nm{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:20px}
+body.b2 #app #detail .d3-nmt{min-width:0}
+body.b2 #app #detail .d3-nm .name2{padding:0;margin:0;font-size:28px;line-height:1.25;letter-spacing:-.5px;font-weight:700}
+body.b2 #app #detail .d3-nm .meta2{padding:0;margin-top:4px;font-size:14px;color:#666}
+body.b2 #app #detail .d3-share{flex:none;min-height:36px;margin-top:2px;padding:0 12px;border:1.5px solid #ddd;border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#333;cursor:pointer}
+body.b2 #app #detail .d3-info .ysw2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:0;margin-top:14px}
+body.b2 #app #detail .d3-info .ysw2[hidden]{display:none}
+body.b2 #app #detail .d3-info .ysw2 button{min-height:48px;border-radius:12px;border:1.5px solid #ddd;box-shadow:none;background:#fff;font-size:16px;font-weight:600;color:#777}
+body.b2 #app #detail .d3-info .ysw2 button[aria-pressed=true]{border-color:#111;color:#111;box-shadow:none}
+body.b2 #app #detail .d3-card{margin-top:14px;padding:18px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+body.b2 #app #detail .d3-lab{margin:0 0 8px;font-size:14px;font-weight:700;color:#111}
+body.b2 #app #detail .d3-lab span{margin-left:6px;font-weight:500;color:#767676}
+body.b2 #app #detail .d3-p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid #f0efec}
+body.b2 #app #detail .d3-p:first-child{border-top:0}
+body.b2 #app #detail .d3-p span{min-width:0;font-size:15px;color:#444}
+body.b2 #app #detail .d3-p span small{display:block;font-size:13px;color:#767676}
+body.b2 #app #detail .d3-p b{flex:none;font-size:17px;font-weight:600;white-space:nowrap}
+body.b2 #app #detail .d3-p.cash b{font-size:24px;font-weight:800;letter-spacing:-.5px;color:#111}
+body.b2 #app #detail .d3-p.fin span{color:#0b57b5}
+body.b2 #app #detail .d3-p.fin b{font-size:24px;font-weight:800;letter-spacing:-.5px;color:#0b57b5}
+body.b2 #app #detail .d3-note{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#767676}
+body.b2 #app #detail .d3-card .xlink{display:inline-flex;align-items:center;min-height:44px;margin:0 16px 0 0;font-size:14px;font-weight:600;color:#111;text-decoration:underline;text-underline-offset:3px}
+body.b2 #app #detail .d3-c{display:flex;align-items:center;gap:12px;padding:6px 0}
+body.b2 #app #detail .d3-sw{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+body.b2 #app #detail .d3-ct{min-width:0}
+body.b2 #app #detail .d3-ct b{display:block;font-size:16px;font-weight:600;line-height:1.35;word-break:keep-all}
+body.b2 #app #detail .d3-ct small{display:block;font-size:13px;color:#767676;line-height:1.45}
+body.b2 #app #detail .d3-seats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 6px 38px}
+body.b2 #app #detail .d3-sl{padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06);font-size:13px;font-weight:600;color:#555}
+body.b2 #app #detail .d3-seat{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+body.b2 #app #detail .d3-seat i{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+body.b2 #app #detail .d3-drive{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1.5px #111;font:inherit;font-size:16px;font-weight:700;color:#111;cursor:pointer}
+body.b2 #app #detail .d3-quote{display:block;width:100%;min-height:44px;margin-top:2px;border:0;background:none;font:inherit;font-size:14px;color:#666;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body.b2 #app #detail .d3-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+body.b2 #app #detail .d3-links.one{grid-template-columns:1fr}
+body.b2 #app #detail .d3-links[hidden]{display:none}
+body.b2 #app #detail .d3-links .d3-lk{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0;padding:0 8px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);font:inherit;font-size:15px;font-weight:600;color:#111;text-decoration:none;cursor:pointer;box-sizing:border-box}
+body.b2 #app #detail .d3-list{display:flex;flex-direction:column}
+body.b2 #app #detail .d3-li{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0;border:0;border-top:1px solid #f0efec;background:none;font:inherit;font-size:15px;color:#111;text-align:left;text-decoration:none;cursor:pointer}
+body.b2 #app #detail .d3-li:first-child{border-top:0}
+body.b2 #app #detail .d3-li i{font-style:normal;color:#aaa;font-size:18px}
+body.b2.pk-car .dock .btn[data-track=kakao]{flex:2}
+body.b2.pk-car .dock .btn[data-track=tel]{flex:1}
