@@ -402,7 +402,7 @@
       if (l.length) {
         var ttl = S.plainName(name) + (yy ? ' · ' + yy : ''); b = btn('pk-ap', '옵션표 보기'); b.setAttribute('aria-haspopup', 'dialog');
         b.addEventListener('click', function () {
-          var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (l.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '')));
+          var v = el('div', 'pk-apv'); v.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (l.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '') + (l.some(function (x) { return x.칸가림; }) ? ' 비어 있는 칸은 정확한 값을 확인하고 있습니다. 궁금하신 점은 상담으로 안내해 드립니다.' : '')));
           l.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (l.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); v.appendChild(a); });
           openSheet(ttl, v, true);
         });
@@ -576,7 +576,7 @@
     function openAp(name, yy, list) {
       var b = el('div', 'pk-apv'), ttl = S.plainName(name) + (yy ? ' · ' + yy : '');
       // J1208-05 2번: 옛 = 그림 누르면 그림 파일만 새 창(사이트 밖) → 누르면 같은 창 안 크게 보기(손가락 확대·이동)
-      b.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (list.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '')));
+      b.appendChild(el('p', 'pk-aph', '표를 누르면 전체 화면으로 크게 볼 수 있습니다.' + (list.some(function (x) { return x.가림; }) ? ' 옵션표의 이전 가격은 가렸습니다. 가격은 위에 적힌 금액을 봐 주세요.' : '') + (list.some(function (x) { return x.칸가림; }) ? ' 비어 있는 칸은 정확한 값을 확인하고 있습니다. 궁금하신 점은 상담으로 안내해 드립니다.' : '')));
       list.forEach(function (x, i) { var a = btn('pk-apa'); a.setAttribute('aria-label', ttl + ' 옵션표' + (list.length > 1 ? ' ' + (i + 1) + '쪽' : '') + ' 크게 보기'); var im = el('img'); im.src = x.그림; im.alt = ''; im.decoding = 'async'; a.appendChild(im); a.appendChild(el('span', 'pk-apz', '크게 보기')); a.addEventListener('click', function () { openZoom(x.그림, ttl, a); }); b.appendChild(a); });
       var ask = btn('pk-ask', '이 차 상담하기'); ask.addEventListener('click', function () { openAsk(name, yy); }); b.appendChild(ask);
       openSheet(ttl, b, true);
