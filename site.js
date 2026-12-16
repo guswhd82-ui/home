@@ -288,10 +288,10 @@
         out.push({ 계열: f.이름, 모델: t.모델, 연식: my, 가격: pr, 가격상담: hide, pm: hide ? null : promoOf(D, f, t, my), t: t, rs: rowsOf(t, my) });
       });
     }); });
-    // 재고 자료(stock.json)에는 있는데 cars.json 트림에 없는 차(12/6 = AMG GT 63 S E PERFORMANCE) — 옛 재고 쪽에 보이던 차라 그대로 보이게 · 값은 '가격 상담'(새 값 안 씀)
+    // 재고 자료(stock.json)에는 있는데 cars.json 트림에 없는 차(12/6 = AMG GT 63 S E PERFORMANCE) — 옛 재고 쪽에 보이던 차라 그대로 보이게 · 값은 '가격 상담'(새 값 안 씀) · 12/16 J1216-05: 이름 비교 = nm()(띄어쓰기·대소문자 차이로 같은 차가 두 줄 나오던 것)
     if (D.stock && D.stock.목록) {
-      var known = {}, ex = {}; D.cars.차종.forEach(function (f) { (f.트림 || []).forEach(function (t) { known[t.모델] = 1; }); });
-      D.stock.목록.forEach(function (r) { if (known[r.차종] || !r.계열 || !/^20\d\d$/.test(String(r.연식))) return; var k = r.계열 + '|' + r.차종 + '|' + r.연식; (ex[k] = ex[k] || { 계열: r.계열, 모델: r.차종, 연식: 'MY' + String(r.연식).slice(2), 가격: null, 가격상담: true, pm: null, t: null, rs: [] }).rs.push(r); });
+      var known = {}, ex = {}; D.cars.차종.forEach(function (f) { (f.트림 || []).forEach(function (t) { known[nm(t.모델)] = 1; }); });
+      D.stock.목록.forEach(function (r) { if (known[nm(r.차종)] || !r.계열 || !/^20\d\d$/.test(String(r.연식))) return; var k = r.계열 + '|' + nm(r.차종) + '|' + r.연식; (ex[k] = ex[k] || { 계열: r.계열, 모델: r.차종, 연식: 'MY' + String(r.연식).slice(2), 가격: null, 가격상담: true, pm: null, t: null, rs: [] }).rs.push(r); });
       Object.keys(ex).forEach(function (k) { out.push(ex[k]); });
     }
     return out;
