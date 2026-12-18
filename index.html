@@ -20,8 +20,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유현종 차장 사진과 E클래스 공식 사진">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=1214c">
-<link rel="stylesheet" href="c.css?v=1213c"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
+<link rel="stylesheet" href="site.css?v=1218a">
+<link rel="stylesheet" href="c.css?v=1218a"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
 <script>try{if(localStorage.getItem('bz-seen'))document.documentElement.className+=' seen';localStorage.setItem('bz-seen','1')}catch(e){}</script><!-- 10/31 A안: 첫 방문만 담당자 칸 등장 움직임(두 번째부터 끔) -->
 <link rel="alternate" type="text/html" href="ai-summary.html" title="트림별 가격 · 재고 · 시승 요약">
 <link rel="preload" href="img/hero/maybach_s_900.webp" as="image" media="(max-width:899px)"><!-- 12/13 첫 그림 먼저 받기 -->
@@ -75,10 +75,10 @@
   </script>
   <div class="aA-btns">
     <a class="aA-b cA-t" href="price.html" data-track="price"><em class="cA-ph cA-st" aria-hidden="true"><img src="img/official/fa30a256d8/e310.webp" alt="" width="1280" height="498" loading="lazy"></em><b>차량 선택</b><span>정가 · 이달 할인</span><i aria-hidden="true"></i></a>
-    <a class="aA-b cA-t" href="new.html" data-track="new"><em class="cA-ph cA-st" aria-hidden="true"><img src="img/official/66e3ba5562/e310.webp" alt="" width="1280" height="508" loading="lazy"></em><b>신차 · 사전예약</b><span>새로 나온 차</span><i aria-hidden="true"></i></a>
+    <div class="aA-rec" id="recTop" hidden><p class="aA-rh"><b>이달 추천</b><em id="recTopCap"></em></p><div id="recTopList"></div></div><!-- J1218-05(차장님 12/18 '신차메뉴는 의미가 없어' · '그렇게 바꿔'): 옛 신차 · 사전예약 칸(new.html) 자리 = 이달 추천(더 보기 안의 이달의 추천을 앞으로 · 새 값 없음 · 대수 안 씀) · new.html 파일·주소는 남김 -->
     <button class="aA-b aA-ask cA-t" type="button" data-sheet="about"><em class="cA-ph cA-me" aria-hidden="true"><img src="img/me.webp" alt="" width="240" height="240" onerror="this.remove()"></em><b>유차장에게 바로 물어보기</b><span>카톡 · 전화 · 문자</span><i aria-hidden="true"></i></button>
   </div>
-  <button class="aA-more" type="button" id="aAmore" aria-expanded="false" aria-controls="homeV">더 보기 <small>이달의 추천 · 신차 소식</small></button><!-- J1214-03(본부 12/14): 작은 글에서 '모든 차종 · ' 뺌 -->
+  <button class="aA-more" type="button" id="aAmore" aria-expanded="false" aria-controls="homeV">더 보기 <small>차종별 보기 · 이달 구매 조건</small></button><!-- J1214-03(본부 12/14): 작은 글에서 '모든 차종 · ' 뺌 -->
 </section>
 <script>document.getElementById('aAmore').addEventListener('click', function () { var a = document.getElementById('app'), o = a.classList.toggle('a-open'); this.setAttribute('aria-expanded', String(o)); this.firstChild.textContent = o ? '접기 ' : '더 보기 '; if (o) document.getElementById('homeV').scrollIntoView({ behavior: 'smooth', block: 'start' }); });</script>
 
@@ -169,7 +169,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1218a"></script>
+<script src="site.js?v=1218b"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -575,7 +575,7 @@
     var bt = String((D.cars.기준 && (D.cars.기준.재고 || D.cars.기준.가격표)) || ''), mt = bt.match(/(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{1,2}:\d{2}))?/);
     if (mt) { var now = new Date(), td = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2), dd = mt[1] + '-' + mt[2] + '-' + mt[3];
       $('meTime').textContent = (dd === td ? '오늘' : parseInt(mt[2]) + '월 ' + parseInt(mt[3]) + '일') + ' 기준'; }   /* J1206-19: 시각 안 씀 · 'M월 D일 기준' */
-    if (!pick.length) { sec.hidden = true; return; } sec.hidden = false;
+    if (!pick.length) { sec.hidden = true; $('recTop').hidden = true; return; } sec.hidden = false;
     $('recCap').textContent = ok ? parseInt(D.promo.월.slice(5)) + '월 조건' : '이달 조건 확인 중'; if (ok && dday()) $('recCap').appendChild(el('span', 'pill gold dd', '마감 ' + dday()));
     $('recNote').textContent = ok ? '현금가 · 옵션·시트에 따라 달라짐 · 등록 비용 별도' : '이달 조건은 상담으로 바로 알려 드립니다.';   /* J1206-19: 풀이 글('추천 가격 = …') 줄임 */
     pick.forEach(function (x) {
@@ -585,6 +585,14 @@
       if (ok && cc && mx > 0) b.appendChild(el('i', 'num', man(cc.최종가)));
       b.addEventListener('click', function () { navPush = true; st.grp = grp(x.f.이름); st.fam = x.f; st.trim = x.t; st.sub = family(x.t.모델); st.year = x.y; st.showAll = false; st.color = ''; st.colorPicked = false; st.seat = ''; st.qColor = ''; st.pay = ''; st.ben = {}; renderSeg(); renderTrims(); toTop(); });
       box.appendChild(b);
+    });
+    // J1218-05: 첫 화면 '이달 추천'(옛 신차 칸 자리) = 위와 같은 pick 을 '트림 이름 · N% 할인 · 재고 있음' 한 줄씩(누르면 그 트림) · 더 보기 안 옛 묶음(#rec)은 숨김(같은 것 두 번 안 보이게)
+    sec.hidden = true; var tb = $('recTopList'); tb.textContent = ''; $('recTop').hidden = false; $('recTopCap').textContent = ok ? parseInt(D.promo.월.slice(5)) + '월 조건' : '';
+    pick.forEach(function (x) {
+      var a = el('a', 'aA-rr'), ph = el('em', 'aA-rp'); a.href = '/?car=' + nm(x.t.모델) + '&y=20' + x.y.slice(2); a.setAttribute('data-track', 'rec'); ph.setAttribute('aria-hidden', 'true'); ph.appendChild(pic(trimPhoto(x.t) || x.t.사진 || famPhoto(x.f), false)); a.appendChild(ph);
+      a.appendChild(S.nameEl('b', '', x.t.모델)); var sp = el('span'); if (ok && x.rate > 0) { sp.appendChild(el('strong', 'num', x.rate + '% 할인')); sp.appendChild(document.createTextNode(' · ')); } sp.appendChild(document.createTextNode(stTxt(x.s))); a.appendChild(sp); a.appendChild(el('i'));
+      a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navPush = true; st.grp = grp(x.f.이름); st.fam = x.f; st.trim = x.t; st.sub = family(x.t.모델); st.year = x.y; st.showAll = false; st.color = ''; st.colorPicked = false; st.seat = ''; st.qColor = ''; st.pay = ''; st.ben = {}; renderSeg(); renderTrims(); toTop(); });
+      tb.appendChild(a);
     });
   }
   // 깊은 링크 ?car=E300 / ?car=GLE

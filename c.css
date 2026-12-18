@@ -117,3 +117,28 @@ body.cA #app .cA-ha .cA-bg img.cA-poster{inset:auto;top:50%;left:50%;width:100%;
   body.cA #app .cA-ha .cA-bg{left:32%}
   body.cA #app .cA-ha .cA-bg::after{background:linear-gradient(90deg,#0c1114 0%,rgba(12,17,20,.55) 14%,rgba(12,17,20,0) 34%),linear-gradient(180deg,rgba(6,7,9,0) 72%,rgba(6,7,9,.42) 100%)}
 }
+/* J1218-05(차장님 12/18): 첫 화면 '이달 추천'(옛 신차 칸 자리) — 폰 = 제목 한 줄 + 작은 줄 2~3개(작은 차 그림 · 트림 이름 · N% 할인 · 재고 있음 · >) · PC = 가운데 칸 하나에 같은 줄 */
+body.cA #app .aA-rec{padding:16px 0 8px;border-bottom:1px solid var(--c-line)}
+body.cA #app .aA-rec[hidden]{display:none}
+body.cA #app .aA-rh{display:flex;align-items:baseline;gap:8px;margin:0 0 4px}
+body.cA #app .aA-rh b{font-size:20px;font-weight:600;letter-spacing:-.015em;color:var(--c-ink)}
+body.cA #app .aA-rh em{font-style:normal;font-size:14px;color:var(--c-mute)}
+body.cA #app .aA-rr{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-content:center;min-height:64px;padding:8px 32px 8px 0;box-sizing:border-box;color:var(--c-ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+body.cA #app .aA-rp{grid-column:1;grid-row:1/3;align-self:center;display:block;width:72px;height:48px;border-radius:var(--c-rr);overflow:hidden;background:linear-gradient(180deg,#ecebe7 0%,#e2e0db 100%)}
+body.cA #app .aA-rp img{display:block;width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
+body.cA #app .aA-rr b{grid-column:2;grid-row:1;align-self:end;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em;overflow-wrap:anywhere}
+body.cA #app .aA-rr span{grid-column:2;grid-row:2;align-self:start;font-size:14px;line-height:1.4;color:var(--c-mute)}
+body.cA #app .aA-rr span strong{font-weight:600;color:var(--c-ink)}
+body.cA #app .aA-rr i{position:absolute;right:8px;top:50%;width:7px;height:7px;border-right:2px solid var(--c-ink2);border-top:2px solid var(--c-ink2);transform:translateY(-50%) rotate(45deg)}
+body.cA #app .aA-rr:active{background:rgba(17,18,20,.04)}
+body.cA #app .aA-rr:focus-visible{outline:3px solid #2f6fde;outline-offset:2px}
+@media (min-width:900px){
+  body.cA #app .aA-rec{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:14px 20px;border:0;border-radius:var(--c-rr);background:linear-gradient(180deg,#efeeea 0%,#e3e1dc 100%)}
+  body.cA #app .aA-rh{margin-bottom:4px}
+  body.cA #app .aA-rh b{font-size:22px}
+  body.cA #app .aA-rr{grid-template-columns:60px minmax(0,1fr);column-gap:14px;min-height:56px;padding:5px 28px 5px 0}
+  body.cA #app .aA-rr b{font-size:16px;line-height:1.25}
+  body.cA #app .aA-rr span{font-size:13.5px}
+  body.cA #app .aA-rp{width:60px;height:40px;background:rgba(255,255,255,.55)}
+}
+@media (hover:hover) and (pointer:fine){body.cA #app .aA-rr:hover b{text-decoration:underline;text-underline-offset:3px}}

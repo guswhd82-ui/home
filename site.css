@@ -1669,5 +1669,5 @@ html body.sub .pk-t .pk-go:active{transform:scale(.98)}
 .pk-t a.pk-ap.pk-pdf{text-decoration:none}/* J1214-03 본부 2차: 카탈로그 = 큰 단추 한 줄 + 그 밑 작은 글 링크 'PDF 받기' · 메뉴 4칸('모든 차종' 뺌 · 되살리면 이 메뉴 두 줄 지움) */
 .pk-t .pk-docs .pk-pdf{justify-self:center;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;font-size:14px;font-weight:600;color:var(--c-ink2,#555);text-decoration:underline;text-underline-offset:3px}
 .pk-t .pk-docs .pk-pdf::after{content:"\2193";font-size:13px;text-decoration:none}
-html body.sub .menu{grid-template-columns:repeat(4,minmax(0,1fr))}
-.ptop .menu{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body.sub .menu{grid-template-columns:repeat(3,minmax(0,1fr))}/* J1218-05: 메뉴 3칸('신차' 뺌) */
+.ptop .menu{grid-template-columns:repeat(3,minmax(0,1fr))}

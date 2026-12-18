@@ -9,7 +9,7 @@
     // 12/6 J1206-11 숨김(내용 찰 때까지 · 되살릴 땐 아래 줄 그대로 menu 에 다시): ['report.html', '이달 리포트'], ['cards.html', '카드혜택'], ['mou.html', '제휴 확인'] — 쪽 파일은 남김(주소로만 열림)
     // J1206-19(본부): 폰 위 메뉴 = 한 줄 4칸(가로 넘김 없음) · 차 값+재고 = '차 고르기' 하나(price.html · stock.html 은 이리로 넘김) · 홈 = 왼쪽 위 이름·얼굴 · 옛 6칸 = [['index.html', '홈'], ['new.html', '신차·사전예약'], ['models.html', '차종 가이드'], ['price.html', '가격·조건'], ['stock.html', '재고'], ['about.html', '상담']]
     // J1214-03(본부 12/14 · 차장님 '모든차종은 사실상 차량선택하고 중복'): '모든 차종' 칸 뺌(4칸) · models.html 파일·주소는 남김 · 되살리기 = ['models.html', '모든 차종'] 를 '신차' 뒤에 다시 + site.css 끝 J1214-03 메뉴 4칸 줄 지움
-    menu: [['price.html', '차량 선택'], ['stock.html', '재고'], ['new.html', '신차'], ['about.html', '상담']],   /* 12/13 차장님 '재고도 지금 안보이네' = 재고 칸 되살림 */
+    menu: [['price.html', '차량 선택'], ['stock.html', '재고'], ['about.html', '상담']],   /* J1218-05(차장님 12/18 '신차메뉴는 의미가 없어'): '신차' 칸 뺌(3칸) · new.html 파일·주소는 남김 · 되살리기 = ['new.html', '신차'] 를 '재고' 뒤에 다시 + site.css 끝 메뉴 칸 수 4로 */   /* 12/13 차장님 '재고도 지금 안보이네' = 재고 칸 되살림 */
     tabs: [['index.html', '홈', 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['models.html', '차종', 'M3 13l2-5h14l2 5v6H3zM6 17h.01M18 17h.01M5 13h14'], ['stock.html', '재고', 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10'], ['price.html', '가격', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'], ['about.html', '상담', 'M4 5h16v11H8l-4 4z']]
   };
   var $ = S.$ = function (id) { return document.getElementById(id); };
