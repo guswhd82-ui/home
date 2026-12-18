@@ -385,9 +385,9 @@
     // 연식 2칸(고른 것 = 테두리)
     var ysw = $('ysw'); ysw.textContent = ''; ysw.hidden = ys.length < 2; if (ys.length > 1) ys.forEach(function (v) { var b = btn('', '20' + v.slice(2) + '년식', v); if (t.재고 && !(rows(t, v) || []).length) b.appendChild(el('small', '', '재고 없음'));   /* J1213-03 되살림 */ b.setAttribute('aria-pressed', String(v === y)); b.addEventListener('click', function () { st.year = v; renderDetail(); }); ysw.appendChild(b); });
     // 가격 카드(접지 않음 · 3줄): 정가 / 현금 구매 / 벤츠파이낸셜 할부
-    var rb = $('dRows'), lab = $('dLab'), mo = (D.promo && D.promo.월) ? parseInt(D.promo.월.slice(5)) + '월' : '이달', gd = S.asofDay(D.cars.기준 && D.cars.기준.가격표); rb.textContent = ''; lab.textContent = ''; $('dYr').textContent = '';
+    var rb = $('dRows'), lab = $('dLab'), mo = (D.promo && D.promo.월) ? parseInt(D.promo.월.slice(5)) + '월' : '이달'; rb.textContent = ''; lab.textContent = ''; $('dYr').textContent = '';
     function prow(cls, name, sub, val) { var r = el('div', 'd3-p' + (cls ? ' ' + cls : '')), l = el('span', '', name); if (sub) l.appendChild(el('small', '', sub)); r.appendChild(l); r.appendChild(el('b', '', val)); rb.appendChild(r); }
-    lab.appendChild(document.createTextNode('가격')); lab.appendChild(el('span', '', (pm ? mo + ' 조건' : yy) + (gd ? ' · ' + gd + ' 기준' : '')));
+    lab.appendChild(document.createTextNode('가격')); lab.appendChild(el('span', '', pm ? mo + ' 조건' : yy));   // J1218-03(차장님 12/18 '일자를 빼 그냥12월 조건 이정도만 표기'): 옛 '12월 조건 · 12월 10일 기준' → 날짜 뺌(재고 조회 시각은 그대로)
     if (pm) {
       prow('', '정가', '', man(pm.정가));
       prow('cash', '현금 구매', pm.할인율 ? '정가에서 ' + pm.할인율 + '% 할인' : mo + ' 기본 할인 없음', man(pm.최종가));
