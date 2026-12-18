@@ -542,6 +542,7 @@
       else if (x && x.할인율) pr.appendChild(el('span', 'pk-base num', '정가 ' + S.man(r.가격)));   // J1206-19: 값은 아래 두 칸(현금 · 할부)에 크게
       else { pr.appendChild(el('span', 'pk-lab', '정가')); pr.appendChild(el('b', 'pk-big num', S.man(r.가격))); }
       c.appendChild(pr);
+      if (!r.가격상담 && !(x && x.할인율)) c.appendChild(el('p', 'pk-cond', '이달 조건은 상담으로 확인'));   // J1218-04(차장님 12/18 'ㅇㅇ'): 할인 없는 트림(정가만 뜸)에 안내 한 줄 · 새 값 없음
       if (!r.가격상담 && x && x.할인율) {   // 현금 칸 = 옛 S.priceRow 와 같은 값(S.after(정가, 할인율) · 할인율) · 할부 칸 = 홈 차 한 대 화면 calc() 금융최종가 · 할인율 + 금융할인율(소수 한 자리)
         var rt = el('div', 'pk-rates two'), cs = el('div', 'cash'); cs.appendChild(el('span', '', '현금 구매')); cs.appendChild(el('b', 'num', S.man(S.after(r.가격, x.할인율)))); cs.appendChild(el('em', '', x.할인율 + '% 할인')); rt.appendChild(cs);
         if (k && k.금융최종가) { var fn = el('div', 'fin'); fn.appendChild(el('span', '', '벤츠파이낸셜 할부')); fn.appendChild(el('b', 'num', S.man(k.금융최종가))); fn.appendChild(el('em', '', Math.round((k.할인율 + k.금융할인율) * 10) / 10 + '% 할인')); rt.appendChild(fn); }

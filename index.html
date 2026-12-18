@@ -169,7 +169,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1216a"></script>
+<script src="site.js?v=1218a"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -393,7 +393,7 @@
       prow('cash', '현금 구매', pm.할인율 ? '정가에서 ' + pm.할인율 + '% 할인' : mo + ' 기본 할인 없음', man(pm.최종가));
       if (pm.금융최종가) prow('fin', '벤츠파이낸셜 할부', '정가 기준 ' + pm.금융할인율 + '% 추가 할인', man(pm.금융최종가));
     } else prow('cash', '정가', '권장 소비자가격 · 이달 조건은 상담으로 확인', pr ? man(pr) : '상담');
-    $('dBase').textContent = (pm && pm.금융최종가 ? '할부는 심사 후 · ' : '') + '등록비 별도';
+    $('dBase').textContent = (pm && pm.금융최종가 ? '할부는 심사 후 · ' : pm && !pm.할인율 ? '이달 조건은 상담으로 확인 · ' : '') + '등록비 별도';   // J1218-04: 할인 없는 트림(현금·할부 할인 둘 다 0)에 안내 한 줄
     var oy = pm ? null : promoYear(st.fam, t); if (oy) { var yl = el('a', 'xlink', '20' + oy.slice(2) + '년식 ' + mo + ' 조건 보기'); yl.href = '#'; yl.addEventListener('click', function (e) { e.preventDefault(); st.year = oy; renderDetail(); }); $('dYr').appendChild(yl); }
     // 재고 있는 색: 외장 이름 + 시트 대표색(S.seatTone · 차 고르기 쪽과 같은 묶음) · 조회 시각 = 자료 기준 시각 · 이 연식 재고 없으면 '고를 수 있는 색'(같은 트림 다른 연식 재고 · 11/1 대기 문의)
     var cc = $('dStockCol'), cap = $('dColCap'), rs = rows(t, y), rate = pm0 && pm0.할인율 ? pm0.할인율 : 0, mf = rate && pm && pm.금융최종가 ? pm.금융할인율 : 0; cc.textContent = ''; cap.textContent = '';
