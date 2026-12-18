@@ -1671,3 +1671,19 @@ html body.sub .pk-t .pk-go:active{transform:scale(.98)}
 .pk-t .pk-docs .pk-pdf::after{content:"\2193";font-size:13px;text-decoration:none}
 html body.sub .menu{grid-template-columns:repeat(3,minmax(0,1fr))}/* J1218-05: 메뉴 3칸('신차' 뺌) */
 .ptop .menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* J1218-07(차장님 12/18 '차량은 전체차량 … 재고없음 문의'): 재고 없는 가장 새 연식 트림 = '입고 일정 문의' 줄 — 조금 흐리게(글 대비는 지킴) · 재고 있는 차 꼴은 그대로 */
+html body.sub .pk-card.inq .pk-im{opacity:.6}
+html body.sub .pk-card.inq .pk-cl{color:var(--c-mute)}
+html body.sub .pk-t.inq{background:transparent;box-shadow:inset 0 0 0 1px rgba(17,18,20,.14)}
+html body.sub .pk-t.inq .pk-tn{color:var(--c-ink2)}
+html body.sub .pk-t.inq .pk-big,html body.sub .pk-t.inq .pk-rates b{color:var(--c-ink2)}
+html body.sub .pk-ty.pk-inqt{background:var(--c-ink);color:#fff}
+html body.sub .pk-cond.pk-inqp{margin-top:var(--s3);font-size:var(--t2);font-weight:600;color:var(--c-ink)}
+html body.sub .pk-t.inq .pk-inqb{flex:1.2;background:var(--c-ink);color:#fff}
+html body.sub .pk-t.inq .pk-go.pk-go2{flex:1;background:var(--c-soft);color:var(--c-ink)}
+@media (hover:hover) and (pointer:fine){html body.sub .pk-t.inq .pk-go.pk-go2:hover{background:#e4e3df}}
+body.b2 #app #detail .d3-inq{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border-radius:12px;background:#111;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+body.b2 #app #detail #dInq:empty{display:none}
+#app #trims .li.inq .t b{color:#555}
+#app #trims .li.inq .p b{color:#555}
+#app #rail .mc2.inq img{opacity:.6}

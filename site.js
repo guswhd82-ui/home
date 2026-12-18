@@ -278,14 +278,22 @@
   // J1206-19 ④: 모델군 이름 = index.html family() 글자 그대로(이름 지어내지 않음) — 고르기판 카드에서 재고 트림이 한 모델군뿐이면 카드 이름을 그 모델군으로
   function family(model) { return String(model).replace(/Mercedes-AMG|M-AMG/g, 'AMG').replace(/with EQ Hybrid Technology|EQ Hybrid Technology/g, '').replace(/Mercedes-Maybach/g, '마이바흐').replace(/\(.*?\)/g, '').replace(/\b(4MATIC\+?|AMG Line\+?|AVANTGARDE|EXCLUSIVE|Progressive|Essential|Advanced|Premium|Long|Special Edition|Limited Edition|Launch Edition|Final Edition|Edition 1|Edition ONE|Hatch|Sedan|MANUFAKTUR|Performance|Limited|with EQ Technology|HYBRID)\b/g, '').replace(/ \+/g, '').replace(/\s+/g, ' ').trim(); }
   // 줄 만들기 = 옛 price.html build() 그대로(재고 있는 트림 × 재고 연식 · 가격표에 그 연식이 있어야 · 가격숨김 = '가격 상담') + 줄마다 트림·재고 줄을 붙임
-  function build(D) {
+  function build(D, mode) {   // J1218-07: mode 'stock'(재고 메뉴) = 재고 있는 줄만 · 그 밖 = 재고 없는 가장 새 연식 트림도 '입고 일정 문의' 줄로
     var out = [];
     D.cars.차종.forEach(function (f) { (f.트림 || []).forEach(function (t) {
       var ys = {}; (t.재고 || []).forEach(function (r) { if (r.연식) ys[String(r.연식)] = 1; });
       Object.keys(ys).forEach(function (y) {
         var my = 'MY' + y.slice(2), has = (t.가격 || []).some(function (x) { return x.연식 === my; }); if (!has) return;
         var pr = priceOf(t, my), hide = pr == null || (t.가격숨김 || []).indexOf(my) >= 0;
-        out.push({ 계열: f.이름, 모델: t.모델, 연식: my, 가격: pr, 가격상담: hide, pm: hide ? null : promoOf(D, f, t, my), t: t, rs: rowsOf(t, my) });
+        var sale = (t.판매문의 || []).indexOf(my) >= 0; if (sale && mode === 'stock') return;   // J1218-07 판매 일정 문의(site_config 판매일정문의) = 재고 메뉴에서 뺌 · 차량 선택에선 색 칸 없이 '판매 일정 문의'
+        out.push({ 계열: f.이름, 모델: t.모델, 연식: my, 가격: pr, 가격상담: hide, pm: hide ? null : promoOf(D, f, t, my), t: t, rs: sale ? [] : rowsOf(t, my), 문의: sale ? '판매 일정 문의' : '' });
+      });
+      // J1218-07(차장님 12/18 '차량은 전체차량 현재 판매하는 기준으로 가되 누르면 재고없음 문의' · '재고가 없는것도 현재 할인가로'): cars.json 트림 '문의':[연식] = 그 계열 가격표의 가장 새 연식 줄인데 그 연식 재고가 없는 트림(홈페이지_구성.py · site_config 전체차량)
+      //   값 = 재고 줄과 같은 길(정가 = 가격표 · 조건 = promoOf) · 새 값 없음 · 그 연식 재고가 있으면(자료가 어긋나도) 문의 줄을 안 만듦
+      if (mode !== 'stock') (t.문의 || []).forEach(function (my) {
+        if (ys['20' + my.slice(2)] || !(t.가격 || []).some(function (x) { return x.연식 === my; })) return;
+        var pr = priceOf(t, my), hide = pr == null || (t.가격숨김 || []).indexOf(my) >= 0;
+        out.push({ 계열: f.이름, 모델: t.모델, 연식: my, 가격: pr, 가격상담: hide, pm: hide ? null : promoOf(D, f, t, my), t: t, rs: [], 문의: '입고 일정 문의' });
       });
     }); });
     // 재고 자료(stock.json)에는 있는데 cars.json 트림에 없는 차(12/6 = AMG GT 63 S E PERFORMANCE) — 옛 재고 쪽에 보이던 차라 그대로 보이게 · 값은 '가격 상담'(새 값 안 씀) · 12/16 J1216-05: 이름 비교 = nm()(띄어쓰기·대소문자 차이로 같은 차가 두 줄 나오던 것)
@@ -457,13 +465,13 @@
       // 12/13: 카드 = 차종 × 갈래(subOf) · 한 차종이 세단·AMG·마이바흐 카드로 나뉠 수 있음(예 S클래스 · 마이바흐 S클래스)
       var by = {}, keys = []; P.rows.forEach(function (r) { var g = subOf(r.계열, r.모델), k = r.계열 + '|' + g; if (!by[k]) { by[k] = []; keys.push(k); } by[k].push(r); });
       if (P.mode === 'guide') P.D.cars.차종.forEach(function (f) { var gs = {}; (f.트림 || []).forEach(function (t) { gs[subOf(f.이름, t.모델)] = 1; }); if (!Object.keys(gs).length) gs[subOf(f.이름, '')] = 1; Object.keys(gs).forEach(function (g) { var k = f.이름 + '|' + g; if (keys.indexOf(k) < 0) keys.push(k); }); });
-      return keys.map(function (k) { var n = k.split('|')[0], g = k.split('|')[1], rs = by[k] || [], lo = null, fm = {}; rs.forEach(function (r) { var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm);
+      return keys.map(function (k) { var n = k.split('|')[0], g = k.split('|')[1], rs = by[k] || [], lo = null, fm = {}; rs.forEach(function (r) { if (r.문의) return;   /* J1218-07: '…부터' = 재고 있는 줄만(옛 값 그대로) */ var v = cash(r); if (v != null && (lo == null || v < lo)) lo = v; fm[family(r.모델)] = 1; }); var one = Object.keys(fm), inq = rs.length > 0 && rs.every(function (r) { return r.문의; });
           // J1206-19 ④(차장님): 재고 트림이 한 모델군뿐이면 카드 이름 = 그 모델군(예 A클래스 → AMG A 45 S · 'A클래스 8,230만원부터'가 비싸 보이는 오해 방지) · 이름 = family() 결과만
           var f0 = famObj(n), tr = (f0.트림 || []).filter(function (t) { return subOf(n, t.모델) === g; });
-          return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: tr.length && famPhoto(P.D.OFF, { 이름: n, 트림: tr }, false) ? { 이름: n, 트림: tr } : f0,   /* 그 갈래 트림에 사진이 없으면(예 CLA 220) 차종 전체 사진 */ rows: rs, lo: lo, has: rs.length > 0 }; })
-        .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });
+          return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: inq || (tr.length && famPhoto(P.D.OFF, { 이름: n, 트림: tr }, false)) ? { 이름: n, 트림: tr } : f0,   /* J1218-07: 문의뿐인 카드는 제 갈래 사진만(없으면 실루엣) */   /* 그 갈래 트림에 사진이 없으면(예 CLA 220) 차종 전체 사진 */ rows: rs, lo: lo, has: rs.length > 0, inq: inq ? (rs.every(function (r) { return r.문의 === '판매 일정 문의'; }) ? '판매 일정 문의' : '입고 일정 문의') : '' }; })
+        .sort(function (a, b) { return (a.inq ? 1 : 0) - (b.inq ? 1 : 0) || ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });   // J1218-07: 재고 있는 차 먼저 · 문의 줄뿐인 차는 뒤
     }
-    function lineOf(x) { return !x.has ? '주문 상담' : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
+    function lineOf(x) { return !x.has ? '주문 상담' : x.inq ? x.inq : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
     function findFam(q) { if (!q) return null; var l = famList(), hit = function (x) { return x.이름 === q || S.famKey(x.이름) === S.famKey(q); }, s = l.filter(hit);   // 12/13: ?g=<갈래> 가 있으면 그 갈래 카드 · 없으면(옛 주소) 그 차종 첫 카드
       return s.filter(function (x) { return x.g === P.g; })[0] || s.filter(function (x) { return x.이름 === q; })[0] || s[0] || null; }
     function go(name, g) {
@@ -482,7 +490,7 @@
       used.forEach(function (g) {
         var sec = el('div', 'pk-g'), grid = el('div', 'pk-grid'); secs.push({ g: g, e: sec }); sec.appendChild(el('h3', 'pk-gh', g));
         gs[g].forEach(function (x, i) {
-          var b = btn('pk-card' + (x.has ? '' : ' off')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam && (!P.g || x.g === P.g)) b.setAttribute('aria-current', 'true');
+          var b = btn('pk-card' + (x.has ? '' : ' off') + (x.inq ? ' inq' : '')), im = el('span', 'pk-im'); if (inSheet && x.이름 === P.fam && (!P.g || x.g === P.g)) b.setAttribute('aria-current', 'true');
           im.appendChild(pic(famPhoto(P.D.OFF, x.f, false), !inSheet && i < 4)); b.appendChild(im); b.appendChild(el('b', 'pk-cn', x.표시)); if (x.표시 !== x.이름) b.setAttribute('aria-label', x.이름 + ' · ' + x.표시 + ' · ' + lineOf(x)); b.appendChild(el('span', 'pk-cl num', lineOf(x)));
           b.addEventListener('click', function () { go(x.이름, x.g); }); grid.appendChild(b);
         });
@@ -497,8 +505,8 @@
       var cur = b.querySelector('[aria-current]'); if (cur) setTimeout(function () { var r = cur.getBoundingClientRect(), br = bd.getBoundingClientRect(); if (r.bottom > br.bottom) bd.scrollTop += r.top - br.top - 96; }, 0);
     }
     // ── 이 차 상담하기: 카톡 · 문자(차 이름 담김) · 전화 — 주소·번호는 S.kakao · S.tel 그대로 ──
-    function openAsk(name, yy) {
-      var b = el('div', 'pk-askb'), t = el('span'), first = S.askText(name, yy); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
+    function openAsk(name, yy, inq) {   // J1218-07: inq = '입고 일정 문의' · '판매 일정 문의'(첫 글만 바뀜)
+      var b = el('div', 'pk-askb'), t = el('span'), first = inq ? '안녕하세요, ' + S.plainName(name) + (yy ? ' ' + yy : '') + ' ' + inq + '드립니다.' : S.askText(name, yy); S.nameEl(t, null, name); if (yy) t.appendChild(el('small', 'pk-shy', yy));
       // J1208-05 3번: 카톡 = 첫 글 복사 + 카톡 열기(오픈채팅 주소는 글 미리 넣기 못 함) · 문자 = 첫 글이 손님 말로 들어감(옛 '상담 신청: … 원하는 색 · 희망 시기를 남겨 주세요.' = 우리 말이 손님 이름으로 나가던 것)
       var hint = el('p', 'pk-askh'); hint.appendChild(el('span', '', '카톡 상담을 누르면 이 메시지가 복사됩니다 · 카톡 창에 붙여넣기만 하세요')); hint.appendChild(el('b', '', first)); b.appendChild(hint);
       b.appendChild(S.kakaoCopy(S.a(S.kakao, 'pk-btn p', '카톡으로 상담하기', 'kakao'), function () { return first; }));
@@ -533,10 +541,11 @@
     function cell(a, b, cls) { var c = el('div', cls || ''); c.appendChild(el('span', '', a)); c.appendChild(el('b', 'num', b)); return c; }
     // 트림 카드: 이름 → 값(현금가 · 정가 작게) → 할인 % 두 칸 → 있는 색 → 이 차 상담하기 · 자세히
     function trimCard(r, rs, showYear) {
-      var c = el('article', 'pk-t'), yy = yLab(r.연식);
+      var c = el('article', 'pk-t' + (r.문의 ? ' inq' : '')), yy = yLab(r.연식);
       if (showYear && yy) c.appendChild(el('span', 'pk-ty', yy));
+      if (r.문의) c.appendChild(el('span', 'pk-ty pk-inqt', r.문의));   // J1218-07 표시
       c.appendChild(S.nameEl('h3', 'pk-tn', r.모델));
-      var mu = r.t && muiOf(P.D, r.t, r.연식); if (mu) c.appendChild(el('span', 'pill gold mui pk-mui', muiTxt(mu)));
+      var mu = !r.문의 && r.t && muiOf(P.D, r.t, r.연식); if (mu) c.appendChild(el('span', 'pill gold mui pk-mui', muiTxt(mu)));
       var pr = el('div', 'pk-pr'), x = r.pm, k = !r.가격상담 && x && x.할인율 && r.t ? calc(r.t, r.연식, x) : null;
       if (r.가격상담) pr.appendChild(el('b', 'pk-big', '가격 상담'));
       else if (x && x.할인율) pr.appendChild(el('span', 'pk-base num', '정가 ' + S.man(r.가격)));   // J1206-19: 값은 아래 두 칸(현금 · 할부)에 크게
@@ -549,8 +558,9 @@
         else rt.classList.remove('two');
         c.appendChild(rt);
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
-        c.appendChild(calcBox(r, x, k));
+        if (!r.문의) c.appendChild(calcBox(r, x, k));   // J1218-07: 문의 줄은 '○일까지 적용' 풀이를 안 붙임(출고하는 달 조건이 적용되므로)
       }
+      if (r.문의) c.appendChild(el('p', 'pk-cond pk-inqp', '출고하는 달 조건이 적용됩니다 · ' + r.문의));   // J1218-07 한 줄(차장님 글귀)
       // J1214-03(차장님 12/14 '이차 상담하기는 사실상 안쓰일것' · '색상, 시트색상 자세히 확인 이런느낌' · '댓수는 적지마'):
       //   옛 = 색상·시트 보기(펼침) · 옵션표 보기 · [이 차 상담하기 | 자세히] → 새 = [옵션표 보기 | 공식 카탈로그] 한 줄 · 큰 단추 '색상·시트 자세히 보기 >' 하나(자세히 화면 맨 위 겉모습·실내 360 으로)
       //   상담 = 화면 맨 아래 카톡·전화 줄 그대로 · 자세히 화면이 없는 트림(r.t 없음)만 옛 색상·시트 펼침을 남김
@@ -566,7 +576,10 @@
         c.appendChild(cr);
       }
       var ap = apOf(r.모델, r.연식); if (ap) { var ab = btn('pk-ap', '옵션표 보기');   /* 12/8 차장님 '옵션표 보기로 변경' */ ab.setAttribute('aria-haspopup', 'dialog'); ab.addEventListener('click', function () { openAp(r.모델, yy, ap); }); var ar = el('div', 'pk-docs'); ar.appendChild(ab); c.appendChild(ar); }   // J1208-03: 그 트림·그 연식 어프로치 쪽이 있을 때만
-      if (det) { var act = el('div', 'pk-act'); act.appendChild(S.a(det, 'pk-go', '색상·시트 자세히 보기')); c.appendChild(act); }
+      if (r.문의) {   // J1218-07: [입고 일정 문의(상담 판 · 차 이름 담김)] [자세히 보기]
+        var act2 = el('div', 'pk-act'), ib = btn('pk-ask pk-inqb', r.문의); ib.setAttribute('aria-haspopup', 'dialog'); ib.addEventListener('click', function () { openAsk(r.모델, yy, r.문의); }); act2.appendChild(ib);
+        if (det) act2.appendChild(S.a(det, 'pk-go pk-go2', '자세히 보기')); c.appendChild(act2);
+      } else if (det) { var act = el('div', 'pk-act'); act.appendChild(S.a(det, 'pk-go', '색상·시트 자세히 보기')); c.appendChild(act); }
       return c;
     }
     // ── J1208-03(차장님 12/8 "차종별 어프로치 볼수있게 버튼만들어서 … 한장한장 다 짤라서 해당되는 차종에 붙여") ──
@@ -594,9 +607,9 @@
         var no = el('div', 'pk-none'), a = btn('pk-ask', '이 차 상담하기'); no.appendChild(el('b', '', '주문 상담')); no.appendChild(el('p', '', '지금 재고가 없는 차입니다.'));
         a.addEventListener('click', function () { openAsk(x.이름, ''); }); no.appendChild(a); v.appendChild(no);
       } else {
-        var ys = {}; x.rows.forEach(function (r) { ys[r.연식] = 1; }); var yl = Object.keys(ys).sort().reverse(); if (yl.indexOf(P.y) < 0) { var lo = x.rows.filter(function (r) { return cash(r) === x.lo; }).map(function (r) { return r.연식; }).sort().reverse()[0]; P.y = lo || yl[0]; }   /* 처음 연식 = 고르기판 '…부터' 값이 있는 연식(카드의 값이 바로 보이게) · 같으면 새 연식 */
+        var ys = {}; x.rows.forEach(function (r) { ys[r.연식] = 1; }); var yl = Object.keys(ys).sort().reverse(); if (yl.indexOf(P.y) < 0) { var lo = x.rows.filter(function (r) { return !r.문의 && cash(r) === x.lo; }).map(function (r) { return r.연식; }).sort().reverse()[0]; P.y = lo || yl[0]; }   /* 처음 연식 = 고르기판 '…부터' 값이 있는 연식(카드의 값이 바로 보이게) · 같으면 새 연식 */
         var list = el('div', 'pk-trims');
-        var fill = function () { list.textContent = ''; x.rows.filter(function (r) { return r.연식 === P.y; }).sort(sortRows).forEach(function (r) { list.appendChild(trimCard(r, r.rs, false)); }); };
+        var fill = function () { list.textContent = ''; x.rows.filter(function (r) { return r.연식 === P.y; }).sort(function (a, b) { return (a.문의 ? 1 : 0) - (b.문의 ? 1 : 0) || sortRows(a, b); }).forEach(function (r) { list.appendChild(trimCard(r, r.rs, false)); }); };   // J1218-07: 재고 있는 트림 위 · 문의 트림 아래
         if (yl.length > 1) {
           var seg = el('div', 'pk-seg pk-ys'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '연식'); seg.style.setProperty('--n', yl.length);
           yl.forEach(function (y) { var b = btn('', yLab(y)); b.setAttribute('aria-pressed', String(y === P.y)); b.addEventListener('click', function () { P.y = y; [].forEach.call(seg.children, function (k) { k.setAttribute('aria-pressed', String(k === b)); }); fill(); }); seg.appendChild(b); });
@@ -635,7 +648,7 @@
     window.addEventListener('popstate', function () { closeSheet(); P.fam = S.param('car'); P.g = S.param('g') || ''; P.y = ''; render(); });
     if (o.search && $(o.search)) { $(o.search).value = P.text; $(o.search).addEventListener('input', function (e) { P.text = e.target.value.trim(); if (P.D) render(); }); }
     Promise.all([S.getJSON('cars.json'), S.getJSON('promo.json').catch(function () { return null; }), S.getJSON('official.json').catch(function () { return null; }), S.getJSON('stock.json').catch(function () { return null; }), S.getJSON('approach.json').catch(function () { return null; }), catData()]).then(function (a) {
-      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {}, CAT: a[5] }; P.rows = build(P.D);   // J1211 CAT = catalog_pages.json(없거나 '공개' false 면 null)
+      P.D = { cars: a[0], promo: a[1], OFF: (a[2] && a[2].모델) || {}, stock: a[3], AP: (a[4] && a[4].모델) || {}, CAT: a[5] }; P.rows = build(P.D, P.mode);   // J1211 CAT = catalog_pages.json(없거나 '공개' false 면 null)
       if (o.ready) o.ready(P.D); render();
     }).catch(function () { if (o.fail) o.fail(); });
     return P;
