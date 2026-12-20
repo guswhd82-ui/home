@@ -469,7 +469,7 @@
           // J1206-19 ④(차장님): 재고 트림이 한 모델군뿐이면 카드 이름 = 그 모델군(예 A클래스 → AMG A 45 S · 'A클래스 8,230만원부터'가 비싸 보이는 오해 방지) · 이름 = family() 결과만
           var f0 = famObj(n), tr = (f0.트림 || []).filter(function (t) { return subOf(n, t.모델) === g; });
           return { 이름: n, g: g, key: k, 표시: subName(n, g),   /* 12/13 차장님 'c200 이렇게 말고 c, e 이렇게' = 카드 이름은 늘 차종(옛 '모델군 하나면 그 이름' 끔 · one 은 안 씀) */ f: inq || (tr.length && famPhoto(P.D.OFF, { 이름: n, 트림: tr }, false)) ? { 이름: n, 트림: tr } : f0,   /* J1218-07: 문의뿐인 카드는 제 갈래 사진만(없으면 실루엣) */   /* 그 갈래 트림에 사진이 없으면(예 CLA 220) 차종 전체 사진 */ rows: rs, lo: lo, has: rs.length > 0, inq: inq ? (rs.every(function (r) { return r.문의 === '판매 일정 문의'; }) ? '판매 일정 문의' : '입고 일정 문의') : '' }; })
-        .sort(function (a, b) { return (a.inq ? 1 : 0) - (b.inq ? 1 : 0) || ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });   // J1218-07: 재고 있는 차 먼저 · 문의 줄뿐인 차는 뒤
+        .sort(function (a, b) { return ord(a.이름) - ord(b.이름) || (a.이름 < b.이름 ? -1 : 1); });   // J1220-04(차장님 12/20 '재고가 없어도 순서를 지켜 · 뒤로 빼지 말고'): 문의 줄뿐인 차종도 원래 차종 순서 자리(12/18 '재고 있는 차 먼저' 뺌)
     }
     function lineOf(x) { return !x.has ? '주문 상담' : x.inq ? x.inq : x.lo != null ? S.man(x.lo) + '부터' : '가격 상담'; }
     function findFam(q) { if (!q) return null; var l = famList(), hit = function (x) { return x.이름 === q || S.famKey(x.이름) === S.famKey(q); }, s = l.filter(hit);   // 12/13: ?g=<갈래> 가 있으면 그 갈래 카드 · 없으면(옛 주소) 그 차종 첫 카드
@@ -609,7 +609,7 @@
       } else {
         var ys = {}; x.rows.forEach(function (r) { ys[r.연식] = 1; }); var yl = Object.keys(ys).sort().reverse(); if (yl.indexOf(P.y) < 0) { var lo = x.rows.filter(function (r) { return !r.문의 && cash(r) === x.lo; }).map(function (r) { return r.연식; }).sort().reverse()[0]; P.y = lo || yl[0]; }   /* 처음 연식 = 고르기판 '…부터' 값이 있는 연식(카드의 값이 바로 보이게) · 같으면 새 연식 */
         var list = el('div', 'pk-trims');
-        var fill = function () { list.textContent = ''; x.rows.filter(function (r) { return r.연식 === P.y; }).sort(function (a, b) { return (a.문의 ? 1 : 0) - (b.문의 ? 1 : 0) || sortRows(a, b); }).forEach(function (r) { list.appendChild(trimCard(r, r.rs, false)); }); };   // J1218-07: 재고 있는 트림 위 · 문의 트림 아래
+        var fill = function () { list.textContent = ''; x.rows.filter(function (r) { return r.연식 === P.y; }).sort(sortRows).forEach(function (r) { list.appendChild(trimCard(r, r.rs, false)); }); };   // J1220-04: 재고 없는(문의) 트림도 값 낮은 순 제자리(12/18 '문의 트림 아래' 뺌)
         if (yl.length > 1) {
           var seg = el('div', 'pk-seg pk-ys'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '연식'); seg.style.setProperty('--n', yl.length);
           yl.forEach(function (y) { var b = btn('', yLab(y)); b.setAttribute('aria-pressed', String(y === P.y)); b.addEventListener('click', function () { P.y = y; [].forEach.call(seg.children, function (k) { k.setAttribute('aria-pressed', String(k === b)); }); fill(); }); seg.appendChild(b); });

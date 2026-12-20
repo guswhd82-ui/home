@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유현종 차장 사진과 E클래스 공식 사진">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=1218g">
+<link rel="stylesheet" href="site.css?v=1220a">
 <link rel="stylesheet" href="c.css?v=1218a"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
 <script>try{if(localStorage.getItem('bz-seen'))document.documentElement.className+=' seen';localStorage.setItem('bz-seen','1')}catch(e){}</script><!-- 10/31 A안: 첫 방문만 담당자 칸 등장 움직임(두 번째부터 끔) -->
 <link rel="alternate" type="text/html" href="ai-summary.html" title="트림별 가격 · 재고 · 시승 요약">
@@ -170,7 +170,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1218h"></script>
+<script src="site.js?v=1220a"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -269,7 +269,7 @@
   function toTop() { window.scrollTo(0, 0); }
   function renderRail(anim) {
     var rail = $('rail'); rail.textContent = ''; if (anim) setTimeout(function () { enter([].slice.call(rail.children)); }, 0);
-    D.cars.차종.filter(function (c) { return grp(c.이름) === st.grp && c.트림.some(shown); }).sort(function (a, b) { return (a.트림.some(hasStock) ? 0 : 1) - (b.트림.some(hasStock) ? 0 : 1) || ord(a.이름) - ord(b.이름); }).forEach(function (c, i) {   // J1218-07: 재고 있는 차종 먼저
+    D.cars.차종.filter(function (c) { return grp(c.이름) === st.grp && c.트림.some(shown); }).sort(function (a, b) { return ord(a.이름) - ord(b.이름); }).forEach(function (c, i) {   // J1220-04(차장님 12/20): 재고 없는 차종도 원래 순서 자리
       var b = btn('mc2', null, c.이름), n = c.트림.filter(hasStock).length, drv = c.트림.some(function (t) { return hasStock(t) && t.시승; });
       b.appendChild(pic(famPhoto(c), i < 4)); b.appendChild(el('b', 'fn', en(c.이름)));
       // 12/6 본부: 셈 글('트림 n개') 뺌(차장님 "댓수는 적지말구" 결) · 시승 가능만
@@ -287,7 +287,7 @@
   function renderTrims() {
     var box = $('trims'); box.textContent = ''; $('trimAsk').textContent = ''; view(); if (!st.fam || st.trim) { renderDetail(); return; }
     var list = st.fam.트림.filter(hasStock).sort(function (a, b) { return (priceOf(a, stockYear(a)) || 0) - (priceOf(b, stockYear(b)) || 0); });
-    var list0 = list; list = list.concat(st.fam.트림.filter(inqOnly).sort(function (a, b) { return (priceOf(a, a.문의[0]) || 0) - (priceOf(b, b.문의[0]) || 0); }));   // J1218-07: 재고 있는 트림 위 · 문의 트림 아래(list0 = 재고 있는 트림만)
+    var list0 = list, lp = function (t) { return (hasStock(t) ? priceOf(t, stockYear(t)) : priceOf(t, t.문의[0])) || 0; }; list = list.concat(st.fam.트림.filter(inqOnly)).map(function (t, i) { return [t, i]; }).sort(function (a, b) { return lp(a[0]) - lp(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });   // J1220-04(차장님 12/20): 문의 트림도 값 낮은 순 제자리(값이 같으면 옛 차례) · list0 = 재고 있는 트림만(모델군 단추 기준 그대로)
     // 2단계: 모델군(GLE 450 · GLE 450 d · AMG GLE 53 …) — 트림이 5개 넘을 때만
     var fams = []; list.forEach(function (t) { var f = family(t.모델); if (fams.indexOf(f) < 0) fams.push(f); });
     fams.sort(function (a, b) { var x = famKeyOrder(a), y = famKeyOrder(b); return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : 1); });
