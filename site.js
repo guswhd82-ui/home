@@ -541,7 +541,7 @@
     function cell(a, b, cls) { var c = el('div', cls || ''); c.appendChild(el('span', '', a)); c.appendChild(el('b', 'num', b)); return c; }
     // 트림 카드: 이름 → 값(현금가 · 정가 작게) → 할인 % 두 칸 → 있는 색 → 이 차 상담하기 · 자세히
     // J1221-04 시안: 할부 칸 이름 3안(?lab=1·2·3) · 차종 머리 자료 한 번(카탈로그 갈래마다)
-    var FL = '할부 이용 시 할인가';   // J1221-05(차장님 12/21): 문구 ① 고정
+    var FL = '벤츠파이낸셜 할부';   // J1221-05(차장님 12/21): 문구 ① 고정
     function famDocs(box, rows) {
       box.textContent = ''; var C = P.D.CAT, seen = {}, n = 0;
       rows.forEach(function (r) {
