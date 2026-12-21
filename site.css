@@ -1687,3 +1687,26 @@ body.b2 #app #detail #dInq:empty{display:none}
 #app #trims .li.inq .t b{color:#555}
 #app #trims .li.inq .p b{color:#555}
 #app #rail .mc2.inq img{opacity:.6}
+
+/* J1221-04 시안: 차종 머리 자료 한 번 · 재고 표시 · 문의 카드 작게 */
+.pk-fdocs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-card);background:var(--c-card);box-shadow:inset 0 0 0 1px var(--c-line)}
+.pk-fdi{display:flex;align-items:center;gap:10px}
+.pk-fcat{min-height:44px;padding:0 16px;border:1px solid #1a1a1a;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#1a1a1a;cursor:pointer}
+.pk-fcat:hover{background:#1a1a1a;color:#fff}
+.pk-fpdf{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--c-ink2);text-decoration:underline;text-underline-offset:3px}
+.pk-fpdf::after{content:"\2193";font-size:13px;text-decoration:none}
+.pk-fnote{flex-basis:100%;margin:0;font-size:var(--t1);color:var(--c-mute)}
+@media (min-width:768px){.pk-fnote{flex-basis:auto;margin-left:auto;text-align:right}}
+.pk-stk{align-self:flex-start;margin:6px 0 0;font-size:var(--t1);font-weight:600;color:#1a7f37}
+.pk-stk::before{content:"";display:inline-block;width:7px;height:7px;margin:0 6px 1px 0;border-radius:50%;background:currentColor}
+/* J1221-06: 재고 없는 카드도 잘 보이게(흰 카드 · 글·값 색 = 재고 있는 카드와 같음 · 다름은 '입고 일정 문의' 표시와 단추만) */
+html body.sub .pk-t.inq{background:var(--c-card);box-shadow:var(--sh-card)}
+html body.sub .pk-t.inq .pk-tn,html body.sub .pk-t.inq .pk-big,html body.sub .pk-t.inq .pk-rates b{color:var(--c-ink)}
+html body.sub .pk-t.inq .pk-rates .fin b{color:var(--c-acc)}
+html body.sub .pk-cond.pk-inqp{font-size:var(--t1);font-weight:600}
+body.b2 #app #detail .d3-links.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body.sub .pk-t .pk-pr .pk-rates{width:100%;flex:1 1 100%}
+html body.sub .pk-t .pk-act.pk-act2{flex-direction:column;gap:4px}
+html body.sub .pk-t.inq .pk-inqb{flex:none;width:100%}
+html body.sub .pk-t .pk-go3{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;font-weight:600;color:var(--c-ink);text-decoration:underline;text-underline-offset:3px}
+html body.sub .pk-t .pk-go3::after{content:"\203A";font-size:17px;text-decoration:none}

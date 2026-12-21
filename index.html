@@ -20,7 +20,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="유현종 차장 사진과 E클래스 공식 사진">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=1220a">
+<link rel="stylesheet" href="site.css?v=1221a">
 <link rel="stylesheet" href="c.css?v=1218a"><!-- J1209-03 C안 시안: 첫 화면만 새 꾸밈(살펴보기 = 고급 차 사이트 4곳 공통점) · 덧붙이기만 -->
 <script>try{if(localStorage.getItem('bz-seen'))document.documentElement.className+=' seen';localStorage.setItem('bz-seen','1')}catch(e){}</script><!-- 10/31 A안: 첫 방문만 담당자 칸 등장 움직임(두 번째부터 끔) -->
 <link rel="alternate" type="text/html" href="ai-summary.html" title="트림별 가격 · 재고 · 시승 요약">
@@ -124,13 +124,13 @@
       <div id="dYr"></div>
       <div id="dInq"></div><!-- J1218-07 문의 단추(문의 연식일 때만) -->
     </section>
+    <div class="d3-links" id="dLinks" hidden></div><!-- J1221-07: 가격 바로 아래(옵션표·카탈로그·실차 사진) -->
     <section class="d3-card d3-col" aria-label="색">
       <p class="d3-lab" id="dColCap"></p>
       <div id="dStockCol"></div>
     </section>
     <button class="d3-drive" type="button" id="bDrive">시승 신청</button>
     <button class="d3-quote" type="button" id="bQuote">문자로 견적 받기</button>
-    <div class="d3-links" id="dLinks" hidden></div>
     <section class="d3-card d3-more" aria-label="더 알아보기"><p class="d3-lab">더 알아보기</p><div class="d3-list" id="dMore"></div></section>
   </div>
 </section>
@@ -170,7 +170,7 @@
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet"><div id="sheet" role="dialog" aria-modal="true"></div></div>
 
-<script src="site.js?v=1220a"></script>
+<script src="site.js?v=1221a"></script>
 <script>
 (function () {
   var S = window.SITE, $ = S.$, el = S.el;
@@ -436,7 +436,7 @@
     var lk = $('dLinks'); lk.textContent = ''; lk.hidden = true;
     var cl = D.cat && D.cat.목록, ckk = st.fam.이름 + (/maybach/i.test(t.모델) ? '|마이바흐' : /^(Mercedes-AMG|M-AMG)/.test(t.모델) ? '|AMG' : ''), cg = cl && (cl[ckk] || cl[st.fam.이름]);
     function pdf() { if (!cg) return null; var ca = S.a(cg.주소, 'd3-lk', '카탈로그', 'catalog'); ca.referrerPolicy = 'no-referrer'; ca.rel = 'noopener noreferrer'; ca.setAttribute('aria-label', '카탈로그 (PDF' + (cg.날짜 ? ' · ' + cg.날짜 + ' 판' : '') + ')'); return ca; }   // 10/30 공식 PDF는 다른 사이트 referer면 404 → no-referrer
-    function fill(ap, cat) { lk.textContent = ''; [ap, cat].forEach(function (x) { if (x) { x.classList.add('d3-lk'); lk.appendChild(x); } }); lk.hidden = !lk.children.length; lk.classList.toggle('one', lk.children.length === 1); }
+    function fill(ap, cat) { lk.textContent = ''; [ap, cat].forEach(function (x) { if (x) { x.classList.add('d3-lk'); lk.appendChild(x); } }); if (window.__addReal) window.__addReal(lk); lk.hidden = !lk.children.length; lk.classList.toggle('one', lk.children.length === 1); lk.classList.toggle('three', lk.children.length === 3); }
     fill(null, pdf());
     if (S.apButton) S.apButton(t.모델, y, yy).then(function (b) { if (!b || st.trim !== t || st.year !== y) return; var bs = b.classList.contains('pk-apw') ? [].slice.call(b.children) : [b], ap = null, cat = null; bs.forEach(function (x) { if (x.classList.contains('pk-catd')) { cat = x; x.textContent = '카탈로그'; } else { ap = x; x.textContent = '옵션표'; } }); fill(ap, cat || pdf()); });   // 12/8 본부: 옵션표(같은 트림·연식 쪽 있을 때만)
     // 더 알아보기(접지 않음): 다른 트림 비교 · 출고 순서 안내 · 사용 설명서(있는 8개 차종만)
@@ -467,6 +467,8 @@
     $('lInt').addEventListener('click', function () { if (window.__color) window.__color.open('int'); });
     $('lReal').addEventListener('click', function () { $('bReal').click(); });
     new MutationObserver(function () { $('lReal').hidden = $('bReal').hidden; }).observe($('bReal'), { attributes: true, attributeFilter: ['hidden'] });
+    window.__addReal = function (lk) { lk = lk || $('dLinks'); var o = lk.querySelector('.d3-real'); if (o) o.remove(); if (!$('bReal').hidden) { var b = document.createElement('button'); b.type = 'button'; b.className = 'd3-lk d3-real'; b.textContent = '실차 사진'; b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', function () { $('bReal').click(); }); lk.appendChild(b); } lk.hidden = !lk.children.length; lk.classList.toggle('one', lk.children.length === 1); lk.classList.toggle('three', lk.children.length === 3); };   // J1221-06: 실차 사진 입구(옵션표·카탈로그 줄)
+    new MutationObserver(function () { window.__addReal(); }).observe($('bReal'), { attributes: true, attributeFilter: ['hidden'] });
     window.addEventListener('resize', function () { var i = [].map.call($('dDots').children, function (x) { return x.className; }).indexOf('on'); if (i > 0) sp.scrollLeft = i * sp.clientWidth; });
   })();
   $('bShare').addEventListener('click', share);
