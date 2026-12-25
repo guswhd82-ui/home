@@ -206,7 +206,7 @@
   // 모델군(2단계): 'GLE 450 4MATIC AMG Line' → 'GLE 450' · 'GLE 450 d 4MATIC Coupé AMG Line' → 'GLE 450 d Coupé' · 'Mercedes-AMG GLE 53 4MATIC+' → 'AMG GLE 53'
   function family(model) { return String(model).replace(/Mercedes-AMG|M-AMG/g, 'AMG').replace(/with EQ Hybrid Technology|EQ Hybrid Technology/g, '').replace(/Mercedes-Maybach/g, '마이바흐').replace(/\(.*?\)/g, '').replace(/\b(4MATIC\+?|AMG Line\+?|AVANTGARDE|EXCLUSIVE|Progressive|Essential|Advanced|Premium|Long|Special Edition|Limited Edition|Launch Edition|Final Edition|Edition 1|Edition ONE|Hatch|Sedan|MANUFAKTUR|Performance|Limited|with EQ Technology|HYBRID)\b/g, '').replace(/ \+/g, '').replace(/\s+/g, ' ').trim(); }
   function famKeyOrder(f) { var m = f.match(/(\d+)/); return [(/^AMG|마이바흐/.test(f) ? 1 : 0), m ? parseInt(m[1]) : 999, f]; }   // 모델군 순서: 숫자 작은 것부터 · AMG·마이바흐는 뒤
-  function years(t) { var ys = (t.가격 || []).map(function (p) { return p.연식; }); var cur = ys.filter(function (y) { return y >= 'MY26'; }); return (cur.length ? cur : ys).sort().reverse(); }
+  function years(t) { var sm = t.같은차 || {}; var ys = (t.가격 || []).map(function (p) { return p.연식; }).filter(function (y) { return !sm[y]; });   /* J1218-08: 같은 차가 다른 이름 트림에 재고로 있는 연식(cars.json '같은차')은 뺌 — '○○년식 · 재고 없음'이 안 뜸 */ var cur = ys.filter(function (y) { return y >= 'MY26'; }); return (cur.length ? cur : ys).sort().reverse(); }
   function priceOf(t, y) { var p = (t.가격 || []).filter(function (x) { return x.연식 === y; })[0]; return p ? p.원 : null; }
   // 이달 조건: cars.json 트림의 '조건'(제작방이 합침 · 기준.조건월이 이번 달일 때만) → 없으면 promo.json에서 이름으로
   function promoOf(fam, t, y) {
@@ -216,7 +216,7 @@
       || D.promo.목록.filter(function (x) { return x.계열 === fam.이름 && x.연식 === y && pr && x.정가 === pr && nm(x.모델).indexOf(k.slice(0, 6)) === 0 && S.engOf(x.모델) === S.engOf(t.모델); })[0] || null;   // 이름이 달라도 같은 계열·연식·정가면(S 450 표준/롱처럼 가격표가 이름을 가른 경우) · 12/8 J1208-11 엔진 표시 같을 때만(GLS 450 d ≠ GLS 450)
   }
   function rows(t, y) { if (!t.재고) return t.재고; return t.재고.filter(function (r) { return !y || !r.연식 || r.연식 === '20' + y.slice(2); }); }
-  function hasStock(t) { return (t.재고 || []).length > 0; }   // 재고 있는 트림만 화면에 (차장님 10/26 "재고가 있는 차만 띄워")
+  function hasStock(t) { return (t.재고 || []).length > 0 && (t.가격 || []).length > 0; }   /* J1218-08: 가격표 줄이 없는 트림은 안 냄(차량 선택 화면과 같은 규칙 · 누르면 멈추던 것) */   // 재고 있는 트림만 화면에 (차장님 10/26 "재고가 있는 차만 띄워")
   function pickYear(fam, t) { var ys = years(t).filter(function (y) { return (rows(t, y) || []).length; }); for (var i = 0; i < ys.length; i++) if (promoOf(fam, t, ys[i])) return ys[i]; return ys[0] || years(t)[0]; }   // 재고 있는 연식 중 이달 조건 있는 가장 새 연식
   function stockYear(t) { var ys = years(t); for (var i = 0; i < ys.length; i++) if ((rows(t, ys[i]) || []).length) return ys[i]; return ys[0]; }
   // ★재고 상태 한 곳(10/29 차장님 "재고 떠 있으면 이달 거의 다 나간다 · 날짜 표시 쓰지 마"): 재고 목록에 있으면 '재고 있음' 하나 · 없으면 '재고 없음'
@@ -292,7 +292,7 @@
     var fams = []; list.forEach(function (t) { var f = family(t.모델); if (fams.indexOf(f) < 0) fams.push(f); });
     fams.sort(function (a, b) { var x = famKeyOrder(a), y = famKeyOrder(b); return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : 1); });
     var sfams = fams.filter(function (f) { return list0.some(function (t) { return family(t.모델) === f; }); });   // J1218-07: 모델군 단추가 생기는 기준·처음 고른 모델군 = 재고 있는 트림만(옛 그대로 · 문의 트림 때문에 재고 트림이 가려지지 않게)
-    var sub = $('subChips'); sub.textContent = ''; sub.style.display = (list0.length > 5 && sfams.length > 1) ? '' : 'none';
+    var sub = $('subChips'); sub.textContent = ''; sub.style.display = (st.fam.트림.filter(function (t) { return (t.재고 || []).length > 0; }).length > 5 && sfams.length > 1) ? '' : 'none';   /* J1218-08: 단추가 생기는 기준 수는 가격표 줄이 없어 숨긴 재고 트림도 셈(그 트림을 숨겨도 화면 틀이 안 바뀌게) */
     if (sub.style.display !== 'none') { if (!st.sub || fams.indexOf(st.sub) < 0) st.sub = sfams[0]; fams.forEach(function (f) { var b = btn('opt', f, f); b.setAttribute('aria-pressed', String(st.sub === f)); b.addEventListener('click', function () { st.sub = f; renderTrims(); syncURL(); }); sub.appendChild(b); }); }
     else st.sub = '';
     var pool = st.sub ? list.filter(function (t) { return family(t.모델) === st.sub; }) : list;
