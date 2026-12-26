@@ -18,13 +18,13 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [CLA 200 electric Essential](https://benzyoo.kr/?car=CLA%20200%20electric%20Essential&y=MY27) | 2027 | 5,290만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 제트 블랙, 폴라 화이트 |
-| [CLA 200 electric Advanced](https://benzyoo.kr/?car=CLA%20200%20electric%20Advanced&y=MY27) | 2027 | 5,580만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
-| [CLA 200 electric AMG Line](https://benzyoo.kr/?car=CLA%20200%20electric%20AMG%20Line&y=MY27) | 2027 | 5,890만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 시어 블루 |
+| [CLA 200 electric Essential](https://benzyoo.kr/?car=CLA%20200%20electric%20Essential&y=MY27) | 2027 | 5,290만원 | 5,180만원 (−110만원) | — | 재고 있음 | 상담 후 | 제트 블랙, 폴라 화이트 |
+| [CLA 200 electric Advanced](https://benzyoo.kr/?car=CLA%20200%20electric%20Advanced&y=MY27) | 2027 | 5,580만원 | 5,470만원 (−110만원) | — | 재고 있음 | 상담 후 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
+| [CLA 200 electric AMG Line](https://benzyoo.kr/?car=CLA%20200%20electric%20AMG%20Line&y=MY27) | 2027 | 5,890만원 | 5,780만원 (−110만원) | — | 재고 있음 | 상담 후 | 시어 블루 |
 | [CLA 220](https://benzyoo.kr/?car=CLA%20220&y=MY27) | 2027 | 5,990만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
 | [CLA 220 AMG Line](https://benzyoo.kr/?car=CLA%20220%20AMG%20Line&y=MY27) | 2027 | 6,290만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 시어 블루, 하이 테크 실버, 파타고니아 레드 |
-| [CLA 250+ electric](https://benzyoo.kr/?car=CLA%20250%2B%20electric&y=MY27) | 2027 | 6,370만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
-| [CLA 250+ electric AMG Line](https://benzyoo.kr/?car=CLA%20250%2B%20electric%20AMG%20Line&y=MY27) | 2027 | 6,770만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 시어 블루 |
+| [CLA 250+ electric](https://benzyoo.kr/?car=CLA%20250%2B%20electric&y=MY27) | 2027 | 6,370만원 | 6,260만원 (−110만원) | — | 재고 있음 | 가능 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
+| [CLA 250+ electric AMG Line](https://benzyoo.kr/?car=CLA%20250%2B%20electric%20AMG%20Line&y=MY27) | 2027 | 6,770만원 | 6,660만원 (−110만원) | — | 재고 있음 | 가능 | 시어 블루 |
 
 ## C클래스
 
@@ -79,7 +79,7 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [V 300 d 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=V%20300%20d%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 1억 2,400만원 | 12월 기본 할인 없음 | — | 재고 있음 | 상담 후 | 그라파이트 그레이(메탈릭), 락 크리스탈 화이트(메탈릭), 옵시디안 블랙(메탈릭), 하이 테크 실버(메탈릭) |
+| [V 300 d 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=V%20300%20d%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 1억 2,400만원 | 12월 기본 할인 없음 | 1억 2,152만원 | 재고 있음 | 상담 후 | 그라파이트 그레이(메탈릭), 락 크리스탈 화이트(메탈릭), 옵시디안 블랙(메탈릭), 하이 테크 실버(메탈릭) |
 
 ## GLA
 
@@ -91,7 +91,7 @@
 
 | 트림 | 연식 | 정가 | 현금가 | 벤츠 파이낸셜 | 재고 | 시승 | 지금 있는 외장색 |
 |---|---|---|---|---|---|---|---|
-| [GLB 250+ electric](https://benzyoo.kr/?car=GLB%20250%2B%20electric&y=MY27) | 2027 | 6,990만원 | 12월 기본 할인 없음 | — | 재고 있음 | 가능 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
+| [GLB 250+ electric](https://benzyoo.kr/?car=GLB%20250%2B%20electric&y=MY27) | 2027 | 6,990만원 | 6,880만원 (−110만원) | — | 재고 있음 | 가능 | 아쿠아 민트, 제트 블랙, 폴라 화이트 |
 | [Mercedes-AMG GLB 35 4MATIC](https://benzyoo.kr/?car=Mercedes-AMG%20GLB%2035%204MATIC&y=MY26) | 2026 | 7,950만원 | 7,234만원 (−9%) | 6,916만원 | 재고 있음 | 상담 후 | 마운틴 그레이 메탈릭, 제트 블랙, 코스모스 블랙, 폴라 화이트 |
 
 ## GLC

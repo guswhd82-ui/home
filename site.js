@@ -166,13 +166,19 @@
   };
   // ★할인 후 가격 수식 한 곳(10/31 · 가격계산 할인후() 와 같음): 정가 × (100 − Σ%) ÷ 100 → 원 단위 반올림 · 화면은 S.man 이 만 원 아래 버림 · 전산 견적값은 안 씀
   S.after = function (p) { var s = 0; for (var i = 1; i < arguments.length; i++) s += Number(arguments[i]) || 0; return Math.round(p * (100 - s) / 100); };
+  // ★12/26 J1226-08 정액 할인: 조건표 현금 칸이 % 가 아니라 '100만원' 인 차(27년식 전기 CLA·GLB) = 조건 줄에 '정액만원'(조건표 글자) · '할인율' 은 0 그대로 · 실제로 내려가는 금액 = 그 줄 '할인액'(부가세까지 가격계산.py 한 곳이 셈)
+  //   → '할인 있나'·'얼마 할인'·할인 후 값은 할인율로만 보지 않고 아래 넷만 씀(글도 할인액에서 · 금액을 여기서 다시 셈하지 않음) · AI층_만들기.py flat·cut_txt 와 같게
+  S.flat = function (x) { return x && x.정액만원 ? Math.max(0, (Number(x.할인액) || 0) - (x.할인율 ? x.정가 - S.after(x.정가, x.할인율) : 0)) : 0; };   // 정액 할인(원)
+  S.cut = function (x) { return !!(x && (x.할인율 || S.flat(x))); };   // 이달 기본(현금) 할인이 있나
+  S.cutTxt = function (x, m) { var r = Number(x.할인율) || 0, f = S.flat(x) / 10000; if (m) r = Math.round((r + Number(m)) * 10) / 10; return (f ? f.toLocaleString('ko-KR') + '만원' : '') + (f && r ? ' + ' : '') + (r || !f ? r + '%' : ''); };   // '11%' · '110만원' · m(금융할인율)을 주면 '12%' · '110만원 + 2%'
+  S.net = function (p, x, m) { return S.after(p, x && x.할인율, m) - S.flat(x); };   // 할인 후(원) = 현금가 · m 을 주면 할부가
   // 12/8 J1208-11: 엔진 표시 = 첫 2~3자리 숫자 + 바로 뒤 한 글자(d·e·s) — 'GLS 450 d 4MATIC' = 450d · 'GLS 450 4MATIC' = 450 · 같은 정가 짝 맞추기에서 다른 엔진끼리 안 붙게(AI층_만들기.py·가격계산.py 와 같은 규칙)
   S.engOf = function (s) { var m = String(s || '').match(/(\d{2,3})(?:\s*([a-zA-Z])(?![a-zA-Z]))?/); return m ? m[1] + (m[2] || '').toLowerCase() : ''; };
   S.priceRow = function (r, promo, given) {   // 정가 줄 + (있으면) 이달 조건 → .row · given = 이미 고른 조건 줄(A안 시안 12/6 J1206-13: 차 값 쪽이 cars.json 트림 조건을 넘김 · 없으면 옛길 promoFor)
     if (r.가격상담) { var rw = el('div', 'row'), nn = el('div', 'n'); nn.appendChild(el('b', '', '가격 상담')); rw.appendChild(S.nameEl('div', 'c', r.모델)); rw.appendChild(nn); return rw; }   // 12/2 J1202-08: site_config '가격숨김' 줄(홈페이지_구성.py 가 prices.json 에 표시) = 금액 없이 '가격 상담'
     var row = el('div', 'row'), c = S.nameEl('div', 'c', r.모델), n = el('div', 'n', S.man(r.가격)), x = given !== undefined ? given : S.promoFor(promo, r);
-    n.textContent = ''; n.appendChild(el('i', 'plab', x && x.할인율 ? '현금가' : '정가')); n.appendChild(el('b', '', S.man(r.가격)));   // 11/12 시인성 2: 값마다 이름표(현금가 = 정가 × (1−이달 기본 할인율) · 정가 = 권장 소비자가격)
-    if (x && x.할인율) { var bd = el('span', 's'), fin = Number(x.금융할인율) || 0; bd.appendChild(el('em', 'rate', '현금으로 사면 ' + x.할인율 + '%')); if (fin) bd.appendChild(el('em', 'rate fin', '벤츠파이낸셜 할부면 ' + Math.round((Number(x.할인율) + fin) * 10) / 10 + '%')); /* A안 시안 12/6: 할인 한 줄 쉬운 말 · 숫자 = promo.json 할인율·금융할인율 그대로(새 숫자 X) */ if (x.조건) bd.appendChild(document.createTextNode(' · ' + x.조건)); c.appendChild(bd); n.lastChild.textContent = S.man(S.after(r.가격, x.할인율)); /* 10/31 차장님 "공식 가격표가 맞아": 가격표 정가 × (1−%) 수식만(전산값 안 씀) · 원 단위 반올림 뒤 만원 절삭 = 가격계산.py */ }
+    n.textContent = ''; n.appendChild(el('i', 'plab', S.cut(x) ? '현금가' : '정가')); n.appendChild(el('b', '', S.man(r.가격)));   // 11/12 시인성 2: 값마다 이름표(현금가 = 정가 × (1−이달 기본 할인율) · 정가 = 권장 소비자가격)
+    if (S.cut(x)) { var bd = el('span', 's'), fin = Number(x.금융할인율) || 0; bd.appendChild(el('em', 'rate', '현금으로 사면 ' + S.cutTxt(x))); if (fin) bd.appendChild(el('em', 'rate fin', '벤츠파이낸셜 할부면 ' + S.cutTxt(x, fin))); /* A안 시안 12/6: 할인 한 줄 쉬운 말 · 숫자 = promo.json 할인율·금융할인율 그대로(새 숫자 X) */ if (x.조건) bd.appendChild(document.createTextNode(' · ' + x.조건)); c.appendChild(bd); n.lastChild.textContent = S.man(S.net(r.가격, x)); /* 10/31 차장님 "공식 가격표가 맞아": 가격표 정가 × (1−%) 수식만(전산값 안 씀) · 원 단위 반올림 뒤 만원 절삭 = 가격계산.py */ }
     row.appendChild(c); row.appendChild(n); return row;
   };
 
@@ -272,8 +278,8 @@
   function muiTxt(m) { return '무이자 ' + (m.선수 ? m.개월.map(function (k) { return k + '개월 · 선수금 ' + m.선수[k] + '%'; }).join(' / ') : m.개월.join('·') + '개월'); }
   // J1206-19: 할부 값 = 홈 '차 한 대' 화면과 같은 값 → index.html calc() 글자 그대로(새 수식 없음 · 홈 calc 를 고치면 여기도)
   function calc(t, y, pm) {
-    var pr = priceOf(t, y) || (pm && pm.정가) || null; if (!pr) return null; var r = pm ? (pm.할인율 || 0) : 0, m = pm ? (pm.금융할인율 || 0) : 0, o = { 정가: pr, 할인율: r, 최종가: S.after(pr, r), 금융할인율: m, 금융최종가: m ? S.after(pr, r, m) : null }; o.할인액 = pr - o.최종가;
-    if (pm && pm.최대할인율 && (!pm.정가 || pm.정가 === pr) && pm.최대할인율 > r) { o.금융할인율 = Math.round((pm.최대할인율 - r) * 10) / 10; o.금융최종가 = S.after(pr, r, o.금융할인율); }
+    var pr = priceOf(t, y) || (pm && pm.정가) || null; if (!pr) return null; var r = pm ? (pm.할인율 || 0) : 0, m = pm ? (pm.금융할인율 || 0) : 0, o = { 정가: pr, 할인율: r, 정액만원: (pm && pm.정액만원) || 0, 최종가: S.net(pr, pm), 금융할인율: m, 금융최종가: m ? S.net(pr, pm, m) : null }; o.할인액 = pr - o.최종가;
+    if (pm && pm.최대할인율 && (!pm.정가 || pm.정가 === pr) && pm.최대할인율 > r) { o.금융할인율 = Math.round((pm.최대할인율 - r) * 10) / 10; o.금융최종가 = S.net(pr, pm, o.금융할인율); }
     return o; }
   // J1206-19 ④: 모델군 이름 = index.html family() 글자 그대로(이름 지어내지 않음) — 고르기판 카드에서 재고 트림이 한 모델군뿐이면 카드 이름을 그 모델군으로
   function family(model) { return String(model).replace(/Mercedes-AMG|M-AMG/g, 'AMG').replace(/with EQ Hybrid Technology|EQ Hybrid Technology/g, '').replace(/Mercedes-Maybach/g, '마이바흐').replace(/\(.*?\)/g, '').replace(/\b(4MATIC\+?|AMG Line\+?|AVANTGARDE|EXCLUSIVE|Progressive|Essential|Advanced|Premium|Long|Special Edition|Limited Edition|Launch Edition|Final Edition|Edition 1|Edition ONE|Hatch|Sedan|MANUFAKTUR|Performance|Limited|with EQ Technology|HYBRID)\b/g, '').replace(/ \+/g, '').replace(/\s+/g, ' ').trim(); }
@@ -304,7 +310,7 @@
     }
     return out;
   }
-  function cash(r) { return r.가격상담 ? null : (r.pm && r.pm.할인율 ? S.after(r.가격, r.pm.할인율) : r.가격); }   // = S.priceRow 큰 숫자(현금가 · 할인 없으면 정가)
+  function cash(r) { return r.가격상담 ? null : S.net(r.가격, r.pm); }   // = S.priceRow 큰 숫자(현금가 · 할인 없으면 정가)
   function yLab(y) { return /^MY\d\d$/.test(y) ? '20' + y.slice(2) + '년식' : ''; }
 
   // 사진: 홈 famPhoto 와 같은 순서 · 색은 그 트림 재고에 있는 색의 공식 사진을 먼저(손님이 살 수 있는 색)
@@ -528,12 +534,12 @@
     // J1208-05 6번(차장님 12/8 '가격 풀이 펼침'): 정가 → 이달 할인 → 벤츠파이낸셜 → 기준 날짜를 영수증처럼 한 줄씩
     //   값 = 홈 '자세히' 화면 '가격 내역 보기'(index.html renderDetail line())와 같은 수식·같은 값만(정가 · −할인액 = 정가 − 현금가 · −(현금가 − 할부가)) · 날짜 = cars.json 기준.재고(바닥 'M월 D일 기준'과 같음) · 조건 끝 = promo.json 유효기간(자세히 'M월 D일까지 적용'과 같음) · 새 숫자 없음
     function calcBox(r, x, k) {
-      var d = el('details', 'pk-calc'), sm = el('summary', '', '가격 내역 보기'), ls = el('div', 'pk-cl2'), mo = P.D.promo && P.D.promo.월 ? parseInt(P.D.promo.월.slice(5), 10) + '월' : '이달', cash0 = S.after(r.가격, x.할인율);
+      var d = el('details', 'pk-calc'), sm = el('summary', '', '가격 내역 보기'), ls = el('div', 'pk-cl2'), mo = P.D.promo && P.D.promo.월 ? parseInt(P.D.promo.월.slice(5), 10) + '월' : '이달', cash0 = S.net(r.가격, x);
       function ln(a, b, cls) { var q = el('div', cls || ''); q.appendChild(el('span', '', a)); q.appendChild(el('b', 'num', b)); ls.appendChild(q); }
       ln('정가 (권장 소비자가격)', S.man(r.가격));
-      ln(mo + ' 할인 ' + x.할인율 + '%', '−' + S.man(r.가격 - cash0));
+      if (S.cut(x)) ln(mo + ' 할인' + (x.할인율 ? ' ' + S.cutTxt(x) : ''), '−' + S.man(r.가격 - cash0)); else ln(mo + ' 기본 할인', '없음');
       ln('현금 구매', S.man(cash0), 'tot');
-      if (k && k.금융최종가) { ln('벤츠파이낸셜 할부 이용 시 ' + k.금융할인율 + '% 추가 할인', '−' + S.man(cash0 - k.금융최종가)); ln(FL, S.man(k.금융최종가), 'tot fin'); }
+      if (k && k.금융최종가) { ln('벤츠파이낸셜 할부 이용 시 ' + k.금융할인율 + (S.cut(x) ? '% 추가 할인' : '% 할인'), '−' + S.man(cash0 - k.금융최종가)); ln(FL, S.man(k.금융최종가), 'tot fin'); }
       var day = S.asofDay(P.D.cars.기준 && P.D.cars.기준.재고), end = P.D.promo && P.D.promo.유효기간 ? S.asofDay(P.D.promo.유효기간) : '';
       var nt = [day ? day + ' 기준' : '', end ? end + '까지 적용' : '', k && k.금융최종가 ? '벤츠파이낸셜은 심사 후' : '', '등록비 별도'].filter(Boolean).join(' · ');
       ls.appendChild(el('p', 'pk-cln', nt)); d.appendChild(sm); d.appendChild(ls); return d;
@@ -562,15 +568,15 @@
       c.appendChild(S.nameEl('h3', 'pk-tn', r.모델));
       if (!r.문의) c.appendChild(el('span', 'pk-stk', '재고 있음'));   // J1221-04 시안: 대수는 안 씀(차장님 12/14)
       var mu = !r.문의 && r.t && muiOf(P.D, r.t, r.연식); if (mu) c.appendChild(el('span', 'pill gold mui pk-mui', muiTxt(mu)));
-      var pr = el('div', 'pk-pr'), x = r.pm, k = !r.가격상담 && x && x.할인율 && r.t ? calc(r.t, r.연식, x) : null;
+      var pr = el('div', 'pk-pr'), x = r.pm, k = !r.가격상담 && x && (S.cut(x) || x.금융할인율) && r.t ? calc(r.t, r.연식, x) : null, on = S.cut(x) || !!(k && k.금융최종가);
       if (r.가격상담) pr.appendChild(el('b', 'pk-big', '가격 상담'));
-      else if (x && x.할인율) pr.appendChild(el('span', 'pk-base num', '정가 ' + S.man(r.가격)));   // J1206-19: 값은 아래 두 칸(현금 · 할부)에 크게
+      else if (on) pr.appendChild(el('span', 'pk-base num', '정가 ' + S.man(r.가격)));   // J1206-19: 값은 아래 두 칸(현금 · 할부)에 크게
       else { var nb = el('div', 'pk-rates'), nc = el('div', 'cash'); nc.appendChild(el('span', '', '정가')); nc.appendChild(el('b', 'num', S.man(r.가격))); nc.appendChild(el('em', '', '이달 조건은 상담으로 확인')); nb.appendChild(nc); pr.appendChild(nb); }   // J1221-06
       c.appendChild(pr);
       /* J1221-06: '이달 조건은 상담으로 확인' = 위 정가 상자 안으로 옮김 */   // J1218-04(차장님 12/18 'ㅇㅇ'): 할인 없는 트림(정가만 뜸)에 안내 한 줄 · 새 값 없음
-      if (!r.가격상담 && x && x.할인율) {   // 현금 칸 = 옛 S.priceRow 와 같은 값(S.after(정가, 할인율) · 할인율) · 할부 칸 = 홈 차 한 대 화면 calc() 금융최종가 · 할인율 + 금융할인율(소수 한 자리)
-        var rt = el('div', 'pk-rates two'), cs = el('div', 'cash'); cs.appendChild(el('span', '', '현금 구매')); cs.appendChild(el('b', 'num', S.man(S.after(r.가격, x.할인율)))); cs.appendChild(el('em', '', x.할인율 + '% 할인')); rt.appendChild(cs);
-        if (k && k.금융최종가) { var fn = el('div', 'fin'); fn.appendChild(el('span', '', FL)); fn.appendChild(el('b', 'num', S.man(k.금융최종가))); fn.appendChild(el('em', '', Math.round((k.할인율 + k.금융할인율) * 10) / 10 + '% 할인')); rt.appendChild(fn); }
+      if (!r.가격상담 && on) {   // 현금 칸 = 옛 S.priceRow 와 같은 값(S.net(정가, 조건 줄) · 할인율 또는 정액) · 할부 칸 = 홈 차 한 대 화면 calc() 금융최종가 · 할인율 + 금융할인율(소수 한 자리)
+        var rt = el('div', 'pk-rates two'), cs = el('div', 'cash'); cs.appendChild(el('span', '', '현금 구매')); cs.appendChild(el('b', 'num', S.man(S.net(r.가격, x)))); cs.appendChild(el('em', '', S.cut(x) ? S.cutTxt(x) + ' 할인' : '기본 할인 없음')); rt.appendChild(cs);
+        if (k && k.금융최종가) { var fn = el('div', 'fin'); fn.appendChild(el('span', '', FL)); fn.appendChild(el('b', 'num', S.man(k.금융최종가))); fn.appendChild(el('em', '', S.cutTxt(k, k.금융할인율) + ' 할인')); rt.appendChild(fn); }
         else rt.classList.remove('two');
         c.appendChild(rt);
         if (x.조건) c.appendChild(el('p', 'pk-cond', x.조건));
