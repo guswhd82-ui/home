@@ -56,7 +56,7 @@
 | [E 450 4MATIC AMG Line (KR9)](https://benzyoo.kr/?car=E%20450%204MATIC%20AMG%20Line%20(KR9)&y=MY27) | 2027 | 1억 1,220만원 | 1억 98만원 (−10%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
 | [E 450 4MATIC AMG Line (KR7)](https://benzyoo.kr/?car=E%20450%204MATIC%20AMG%20Line%20(KR7)&y=MY27) | 2027 | 1억 1,720만원 | 1억 548만원 (−10%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이 메탈릭, 노틱 블루, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버 |
 | [E 450 4MATIC EXCLUSIVE](https://benzyoo.kr/?car=E%20450%204MATIC%20EXCLUSIVE&y=MY27) | 2027 | 1억 2,950만원 | 1억 1,655만원 (−10%) | — | 재고 있음 | 상담 후 | 폴라 화이트 |
-| [Mercedes-AMG E 53 HYBRID 4MATIC+ (KR4)](https://benzyoo.kr/?car=Mercedes-AMG%20E%2053%20HYBRID%204MATIC%2B%20(KR4)&y=MY26) | 2026 | 1억 4,840만원 | — | — | 재고 있음 | 상담 후 | 그라파이트 그레이, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
+| [Mercedes-AMG E 53 HYBRID 4MATIC+ (KR4)](https://benzyoo.kr/?car=Mercedes-AMG%20E%2053%20HYBRID%204MATIC%2B%20(KR4)&y=MY26) | 2026 | 1억 4,840만원 | 1억 3,356만원 (−10%) | — | 재고 있음 | 상담 후 | 그라파이트 그레이, 옵시디안 블랙, 폴라 화이트, 하이 테크 실버, 알파인 그레이 |
 
 ## S클래스
 
